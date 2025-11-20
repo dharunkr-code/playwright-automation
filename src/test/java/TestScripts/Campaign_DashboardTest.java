@@ -9,23 +9,26 @@ import POM_Class.LoginScreen;
 
 public class Campaign_DashboardTest extends Base {
 
-	LoginScreen login = new LoginScreen(driver);
+	LoginScreen login;
 	Campaign_Dashboard Cdashboard;
 
     @BeforeClass
     public void loginTo() {
+    	login = new LoginScreen(driver);
         login.login("Buzzuser3", "Password@123");
+        Cdashboard = new Campaign_Dashboard(driver);
+        Cdashboard.valid_Toast();
     }
 
     @BeforeMethod
     public void init() {
-        Cdashboard = new Campaign_Dashboard(driver);
+        
     }
     
     @Test(priority = 1)
-    	public void Validation()
+    	public void CustomerEngagementGraph()
     	{
-    		Cdashboard.Validation();
+    	Cdashboard.CustomerEngagement();
     	}
 
    
