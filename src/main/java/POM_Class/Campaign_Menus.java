@@ -112,8 +112,8 @@ public class Campaign_Menus {
 	{
 		wait.until(ExpectedConditions.visibilityOf(aboutus));
 		aboutus.click();
-		wait.until(ExpectedConditions.urlContains("about-us"));
-		Assert.assertTrue(driver.getCurrentUrl().contains("aboutus"),
+		wait.until(ExpectedConditions.urlContains("/about-us"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/about-us"),
 		        "User not navigated to aboutus!");
 	}
 	
