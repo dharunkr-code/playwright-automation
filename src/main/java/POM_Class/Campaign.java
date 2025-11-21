@@ -144,6 +144,42 @@ public class Campaign {
 //		CloseRuleCriteriaPOPUP.click();
 //	}
 	
+	public void ClickDetailedRecordsQuicklink()
+	{
+		wait.until(ExpectedConditions.visibilityOf(DetailedRecordsQuicklink));
+		Assert.assertTrue(DetailedRecordsQuicklink.isDisplayed(),"DetailedRecords Quicklink is not displayed");
+		DetailedRecordsQuicklink.click();
+	}
+	
+	public void DetailedRecordsPOPUPisdisplayed()
+	{
+		wait.until(ExpectedConditions.visibilityOf(DetailedRecordsPOPUP));
+		Assert.assertTrue(DetailedRecordsPOPUP.isDisplayed(),"DetailedRecords POPUP is not displayed");
+	}
+	
+	public void CloseDetailedRecordsPOPUP()
+	{
+		wait.until(ExpectedConditions.visibilityOf(CloseDetailedRecordsPOPUP));
+		Assert.assertTrue(CloseDetailedRecordsPOPUP.isDisplayed(),"CloseDetailed RecordsPOPUP is not displayed");
+		CloseDetailedRecordsPOPUP.click();
+	}
+	
+	public void ClickMoreStatsQuicklink()
+	{
+		wait.until(ExpectedConditions.visibilityOf(MoreStatsQuicklink));
+		Assert.assertTrue(MoreStatsQuicklink.isDisplayed(),"MoreStats Quicklink is not displayed");
+		MoreStatsQuicklink.click();
+	}
+	
+	public void ClickReports()
+	{
+		wait.until(ExpectedConditions.visibilityOf(CampaignStatisticsBreadgrumsTEXT));
+		Assert.assertTrue(CampaignStatisticsBreadgrumsTEXT.isDisplayed(),"CampaignStatistics BreadgrumsTEXT is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CampaignStatisticsReports));
+		Assert.assertTrue(CampaignStatisticsReports.isDisplayed(),"CampaignStatistics Reports is not displayed");
+		CampaignStatisticsReports.click();
+	}
+	
 	public void ClickModifyButton()
 	{
 		wait.until(ExpectedConditions.visibilityOf(Modify));
@@ -151,11 +187,11 @@ public class Campaign {
 		Modify.click();
 	}
 	
-	public void ClickCampaigngroupsBreadgrums()
+	public void ClickCampaignsBreadgrums()
 	{
-		wait.until(ExpectedConditions.visibilityOf(CampaigngroupsBreadgrums));
-		Assert.assertTrue(CampaigngroupsBreadgrums.isDisplayed(),"Campaigngroups Breadgrums is not displayed");
-		CampaigngroupsBreadgrums.click();
+		wait.until(ExpectedConditions.visibilityOf(CampaignsBreadgrums));
+		Assert.assertTrue(CampaignsBreadgrums.isDisplayed(),"Campaigngroups Breadgrums is not displayed");
+		CampaignsBreadgrums.click();
 	}
 	
 	public void Clickandselect_Itemperpage(int number)

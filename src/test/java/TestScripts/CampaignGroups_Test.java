@@ -2,6 +2,7 @@ package TestScripts;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
@@ -16,11 +17,11 @@ public class CampaignGroups_Test extends Base {
 	Campaign_Dashboard Cam_Dash;
 	CampaignGroups Cam_Group;
 	
-	
+	@Parameters({"username", "password"})
 	@BeforeClass
-    public void loginTo() {
+    public void loginTo(String username, String password) {
 		login = new LoginScreen(driver);
-        login.login("Buzzuser3", "Password@123");
+		login.login(username, password);
         Cam_Dash = new Campaign_Dashboard(driver);
         Cam_Dash.valid_Toast();
         
@@ -46,8 +47,8 @@ public class CampaignGroups_Test extends Base {
     
     @Test(priority = 3)
     public void Approved() {
-    	Cam_Group.Searchrecord("Dharun");
     	Cam_Group.ClickApprovedRecordStatuscard();
+    	Cam_Group.Searchrecord("Dharun");
     	Cam_Group.ClickRecord1();
     	Cam_Group.ClickStatus();
     	Cam_Group.ClickRuleCriteriaQuicklink();
@@ -70,8 +71,8 @@ public class CampaignGroups_Test extends Base {
     //Pending
     @Test(priority = 6)
     public void Pending() {
-    	Cam_Group.Searchrecord("Dharun");
     	Cam_Group.ClickPendingRecordsStatuscard();
+    	Cam_Group.Searchrecord("Dharun");
     	Cam_Group.ClickRecord1();
     	Cam_Group.ClickStatus();
     	Cam_Group.ClickCampaigngroupsBreadgrums();
@@ -79,6 +80,7 @@ public class CampaignGroups_Test extends Base {
     
     @Test(priority = 7)
     public void Pagination2() throws Exception{
+    	Cam_Group.ClickPendingRecordsStatuscard();
     	Cam_Group.ClickPaginationRight();
     	Cam_Group.Clickandselect_Itemperpage(1);
     }

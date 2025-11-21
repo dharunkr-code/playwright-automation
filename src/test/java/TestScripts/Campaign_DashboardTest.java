@@ -12,10 +12,11 @@ public class Campaign_DashboardTest extends Base {
 	LoginScreen login;
 	Campaign_Dashboard Cdashboard;
 
+	@Parameters({"username", "password"})
     @BeforeClass
-    public void loginTo() {
+    public void loginTo(String username, String password) {
     	login = new LoginScreen(driver);
-        login.login("Buzzuser3", "Password@123");
+    	login.login(username, password);
         Cdashboard = new Campaign_Dashboard(driver);
         Cdashboard.valid_Toast();
     }
