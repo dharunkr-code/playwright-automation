@@ -1,6 +1,7 @@
 package TestScripts;
 
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
@@ -26,9 +27,10 @@ public class LoginScreenTest extends Base {
     	login.ClickCarisail();
     }
 
+    @Parameters({"username", "password"})
     @Test(priority = 2)
-    public void ValidLogin() {
-    	login.login("Buzzuser3", "Password@123");
+    public void ValidLogin(String username, String password) {
+    	login.login(username, password);
     	Cam_Dash.valid_Toast();
     	Cam_Menu.ClickonSignout();
     	login.LogOut_Toast();

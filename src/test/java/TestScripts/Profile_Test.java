@@ -2,6 +2,7 @@ package TestScripts;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
@@ -17,11 +18,11 @@ public class Profile_Test extends Base{
 	Profile profile;
 	Campaign_Dashboard Cam_Dash;
 	
-	
+	@Parameters({"username", "password"})
 	@BeforeClass
-    public void loginTo() {
+    public void loginTo(String username, String password) {
 		login = new LoginScreen(driver);
-        login.login("Buzzuser3", "Password@123");
+		login.login(username, password);
         Cam_Dash = new Campaign_Dashboard(driver);
         Cam_Dash.valid_Toast();
         
