@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -24,8 +25,14 @@ public class Base {
             System.out.println("Video recording failed: " + e.getMessage());
         }
     }
-
     
+    @BeforeTest
+    public void resetForNewTest() {
+        if (driver != null) {
+            resetBrowserState();   // reset browser before second user
+        }
+    }
+
     @BeforeClass
     public void launchBrowser() {
 
@@ -79,13 +86,28 @@ public class Base {
         driver.get("http://192.168.0.70:8080/buzz-demo/#/login");
     }
 
-    // REUSABLE LOGIN METHOD FOR ALL MODULES
-//    public void login(String username, String password) {
-//        POM_Class.LoginScreen login = new POM_Class.LoginScreen(driver);
-//        login.enterUsername(username);
-//        login.enterPassword(password);
-//        login.clickLogin();
-//    }
+ // ----------------------------------------------------------
+    //  RESET METHOD — This is the correct place
+    // ----------------------------------------------------------
+    public void resetBrowserState() {
+        try {
+            driver.manage().deleteAllCookies();
+
+            ((JavascriptExecutor) driver).executeScript("window.sessionStorage.clear();");
+            ((JavascriptExecutor) driver).executeScript("window.localStorage.clear();");
+
+            ((JavascriptExecutor) driver).executeScript(
+                "indexedDB.databases().then(dbs => { dbs.forEach(db => indexedDB.deleteDatabase(db.name)); });"
+            );
+
+        } catch (Exception e) {
+            System.out.println("Browser state reset failed: " + e.getMessage());
+        }
+
+        // Load login page again
+        driver.navigate().to("http://192.168.0.70:8080/buzz-demo/#/login");
+    }
+    //--------------------------------------------------------------------------
 
     @AfterClass
     public void quitDriver() {
