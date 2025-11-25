@@ -35,19 +35,19 @@ public class Admin_Menus {
 	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='account_circle']")
 	WebElement User_icon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//a[@class='menuNav relative flex items-center px-2 py-1 rounded-md hover:bg-gray-100 transition']")
+	@FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[1]/we-menu[1]/div[1]/div[1]/aside[1]/nav[1]/ul[1]/li[2]/ul[1]/li[1]/a[1]")
 	WebElement User;
 	
 	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='user_attributes']")
 	WebElement Role_icon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//a[@class='menuNav relative flex items-center px-2 py-1 rounded-md hover:bg-gray-100 transition']")
+	@FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[1]/we-menu[1]/div[1]/div[1]/aside[1]/nav[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]")
 	WebElement Role;
 	
 	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='notification_settings']")
 	WebElement AppConfiguration_icon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//button[@class='menuNav flex items-center justify-between w-full rounded-md transition hover:bg-gray-100 ng-star-inserted']//span[@class='flex items-center']")
+	@FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[1]/we-menu[1]/div[1]/div[1]/aside[1]/nav[1]/ul[1]/li[3]/button[1]/span[1]")
 	WebElement AppConfiguration;
 	
 	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='group']")
@@ -83,7 +83,7 @@ public class Admin_Menus {
 	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='info']")
 	WebElement aboutus_Icon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//li[3]//a[1]")
+	@FindBy(xpath = "(//a[text()=' About Us '])[1]")
 	WebElement aboutus;
 	
 	@FindBy(xpath = "//img[@alt='Profile']")
@@ -111,9 +111,9 @@ public class Admin_Menus {
 		wait.until(ExpectedConditions.visibilityOf(Dashboard));
 		Assert.assertTrue(Dashboard.isDisplayed(),"Dashboard text is not displayed");
 		Dashboard.click();
-		wait.until(ExpectedConditions.urlContains("dashboard-campaign"));
-		Assert.assertTrue(driver.getCurrentUrl().contains("dashboard-campaign"),
-		        "User not navigated to campaign dashboard!");
+		wait.until(ExpectedConditions.urlContains("/dashboard/admin-dashboard"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/dashboard/admin-dashboard"),
+		        "User not navigated to dashboard!");
 	}
 	
 	public void Click_User_Management()

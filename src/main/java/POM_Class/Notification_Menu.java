@@ -87,7 +87,7 @@ public class Notification_Menu {
     @FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//a[@class='menuNav relative flex items-center px-2 py-1 rounded-md hover:bg-gray-100 transition']")
     WebElement Ntfnotificationlog;
 
-    @FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//li[6]//a[1]")
+    @FindBy(xpath = "(//a[text()=' About Us '])[1]")
     WebElement Ntfaboutus;
     
     @FindBy(xpath = "//img[@alt='Profile']")
