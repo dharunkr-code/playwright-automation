@@ -19,7 +19,7 @@ public class Campaign {
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
-		wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+		wait = new WebDriverWait(driver, Duration.ofSeconds(50));
 	}
 	
 	@FindBy(xpath="//span[normalize-space()='Approved Records :']")

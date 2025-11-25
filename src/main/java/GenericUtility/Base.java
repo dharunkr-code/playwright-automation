@@ -25,6 +25,7 @@ public class Base {
         }
     }
 
+    
     @BeforeClass
     public void launchBrowser() {
 
@@ -32,13 +33,33 @@ public class Base {
         new File(downloadFilepath).mkdirs();
 
         ChromeOptions options = new ChromeOptions();
-        options.setAcceptInsecureCerts(true);
 
+        String uniqueProfile = "C:/temp/chromeProfile_" + System.currentTimeMillis();
+        options.addArguments("user-data-dir=" + uniqueProfile);
+
+        // Disable Chrome password manager completely (NEW METHOD)
+        options.addArguments("--disable-features=PasswordManagerEnabledForDomains");
+        options.addArguments("--disable-features=PasswordManagerOnAuthentication");
+        options.addArguments("--disable-features=CredentialProviders");
+
+        // legacy disable (still good to keep)
+        options.addArguments("--disable-features=PasswordManager,PasswordLeakDetection");
+        options.addArguments("--disable-save-password-bubble");
+        options.addArguments("--disable-features=SafetyCheck");
+        options.addArguments("--disable-features=AutofillServerCommunication");
+
+        // Disable notifications
+        options.addArguments("--disable-popup-blocking");
+        options.addArguments("--disable-notifications");
+
+        // Preferences
         Map<String, Object> prefs = new HashMap<>();
-        prefs.put("download.default_directory", downloadFilepath);
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("autofill.profile_enabled", false);
+        prefs.put("autofill.credit_card_enabled", false);
         prefs.put("profile.default_content_setting_values.notifications", 2);
-        prefs.put("plugins.always_open_pdf_externally", true);
-        prefs.put("download.prompt_for_download", false);
+
         options.setExperimentalOption("prefs", prefs);
 
         boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"));

@@ -133,6 +133,11 @@ public class Ntfm_Emailtheme {
 		etcustprofile1stmodify.click();
 	}
 	
+	public WebElement Passmodify()
+	{
+		return etcustprofile1stmodify;
+	}
+	
 	public void ClickDownloadButton()
 	{
 		wait.until(ExpectedConditions.visibilityOf(etdownloadtheme));
