@@ -74,7 +74,7 @@ public class Ntfm_Emailtheme_Test extends Base{
     	Ntf_ETheme.Searchrecord("Dharun");
     	Ntf_ETheme.ClickRecord1();
     	Ntf_ETheme.ClickStatus();
-    	Ntf_ETheme.ClickEmailThemeBreadgrums();
+    	Ntf_Menu.Click_EmailTheme();
     }
     
     @Test(priority = 6)
