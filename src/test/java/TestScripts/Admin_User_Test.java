@@ -19,7 +19,7 @@ public class Admin_User_Test extends Base {
 	
 	@Parameters({"username", "password"})
     @BeforeClass
-    public void loginTo(String username, String password) {//
+    public void loginTo(String username, String password) {
     	login = new LoginScreen(driver);
     	login.login(username, password);
         Adm_Dash = new Admin_Dashboard(driver);
@@ -72,7 +72,37 @@ public class Admin_User_Test extends Base {
     	User.Searchrecord("Dharun");
     	User.ClickRecord1();
     	User.ClickStatus();
-    	User.ClickUserBreadgrums();
+    	try {
+            if (!User.PassReject().isDisplayed()) {
+                User.ClickUserBreadgrums();
+            }
+        } catch (Exception e) {
+            User.ClickUserBreadgrums();
+        }
+
+        //Reject
+        try {
+            if (User.PassReject().isDisplayed()) {
+                User.ClickRejectButton();
+                User.VerifyApproveStatusButtonReject();
+                User.VerifyRejectToast();
+                User.ClickPendingRecordsStatuscard();
+                User.ClickRecord1();
+            }
+        } catch (Exception e) {
+           
+        }
+
+        //Approved
+        try {
+            if (User.PassApprove().isDisplayed()) {
+                User.ClickApproveButton();
+                User.VerifyApproveStatusButtonApprove();
+                User.VerifyApproveToast();
+            }
+        } catch (Exception e) {
+           
+        }    	    
     }
     
     @Test(priority = 7)

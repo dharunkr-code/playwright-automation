@@ -51,9 +51,7 @@ public class LoginScreen {
     @FindBy(xpath = "//div[text()='Log Out Successfully']")
     WebElement LogOutSuccessfully_toastmsg;
   
-    @FindBy(xpath="//html[1]/body[1]/app-root[1]/p-toast[1]/div[1]/p-toastitem[1]/div[1]/div[1]/div[2]/button[1]/timesicon[1]/*[name()='svg'][1]/*[name()='path'][1]")
-  //html[1]/body[1]/app-root[1]/p-toast[1]/div[1]/p-toastitem[1]/div[1]/div[1]/div[2]/button[1]/timesicon[1]/*[name()='svg'][1]/*[name()='path'][1]
-  //timesicon[contains(@class,'p-toast-close-icon')]//*[name()='svg']
+    @FindBy(xpath="timesicon[contains(@class,'p-toast-close-icon')]//*[name()='svg']")
 	WebElement  CancelLogoutToast;
     
     //Error toast
@@ -107,6 +105,7 @@ public class LoginScreen {
     	wait.until(ExpectedConditions.visibilityOf(Error));
     	Assert.assertTrue(Error.isDisplayed(), "Error toast is not displayed");
     	Assert.assertTrue(Invalidmsg.isDisplayed(), "Invalid msg toast is not displayed");
+    	wait.until(ExpectedConditions.visibilityOf(CancelErrorToast));
     	CancelErrorToast.click();
     }
     
@@ -115,6 +114,7 @@ public class LoginScreen {
     	wait.until(ExpectedConditions.visibilityOf(LogOut_toasttext));
     	Assert.assertTrue(LogOut_toasttext.isDisplayed(), "Logout toast is not displayed");
     	Assert.assertTrue(LogOutSuccessfully_toastmsg.isDisplayed(), "LogOut Successfully toast msg toast is not displayed");
+    	wait.until(ExpectedConditions.visibilityOf(CancelLogoutToast));
     	CancelLogoutToast.click();
     }
 
