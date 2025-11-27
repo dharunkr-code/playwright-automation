@@ -43,6 +43,49 @@ public class Admin2_AppProperties {
 	@FindBy(xpath="//span[text()='Modify']")
 	WebElement  Modify;
 	
+	//Checker
+	
+	@FindBy(xpath="//i[@class='material-symbols-outlined icon-styles icon-filled'][normalize-space()='verified']")
+	WebElement  ApproveButtonicon;
+	
+	@FindBy(xpath="//span[text()='Approve']")
+	WebElement  ApproveButtonText;
+	
+	@FindBy(xpath="//checkicon[contains(@class, 'p-component p-iconwrapper')]//*[name()='svg']")
+	WebElement  ApproveToasticon;
+	
+	@FindBy(xpath="//div[text()=' Approved ']")
+	WebElement  ApproveToasttext;
+	
+	@FindBy(xpath="//div[text()='This record has been approved']")
+	WebElement  ApproveToastmsg;
+	
+	@FindBy(xpath="//timesicon[contains(@class, 'p-component p-iconwrapper')]//*[name()='svg']")
+	WebElement  CloseApproveToast;
+	
+	@FindBy(xpath="//i[normalize-space()='close']")
+	WebElement  RejectButtonicon;
+	
+	@FindBy(xpath="//span[text()='Reject']")
+	WebElement  RejectButtonText;
+	
+	@FindBy(xpath="//timescircleicon[contains(@class, 'p-component p-iconwrapper ng-tns-')]//*[name()='svg']")
+	WebElement  RejectToasticon;
+	
+	@FindBy(xpath="//div[text()=' Rejected ']")
+	WebElement  RejectToasttext;
+	
+	@FindBy(xpath="//div[text()='This record has been rejected']")
+	WebElement  RejectToastmsg;
+	
+	@FindBy(xpath="//timesicon[contains(@class, 'p-component p-iconwrapper')]//*[name()='svg']")
+	WebElement  CloseRejectToast;
+
+	@FindBy(xpath="//div[@class='fields']//div[1]//span[2]")
+	WebElement  ApproveStatusbutton;	
+		
+	//---------------------------------------
+	
 	@FindBy(xpath="//i[text()='keyboard_arrow_right']")
 	WebElement  Statusarrowright;
 	
@@ -111,6 +154,82 @@ public class Admin2_AppProperties {
 		wait.until(ExpectedConditions.visibilityOf(Modify));
 		Assert.assertTrue(Modify.isDisplayed(),"Modify button is not displayed");
 		Modify.click();
+	}
+	
+	public WebElement PassReject()
+	{
+		return RejectButtonText;
+	}
+	
+	public WebElement PassApprove()
+	{
+		return ApproveButtonText;
+	}
+	
+	public void ClickRejectButton()
+	{
+		wait.until(ExpectedConditions.visibilityOf(RejectButtonicon));
+		Assert.assertTrue(RejectButtonicon.isDisplayed(),"Reject Button icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(RejectButtonText));
+		Assert.assertTrue(RejectButtonText.isDisplayed(),"Reject Button Text is not displayed");
+		RejectButtonText.click();
+	}
+	
+	public void VerifyApproveStatusButtonReject()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ApproveStatusbutton));
+		Assert.assertTrue(ApproveStatusbutton.isDisplayed(),"ApproveStatus button is not displayed");
+		String Reject = ApproveStatusbutton.getText();
+		Assert.assertTrue(Reject.contains("Rejected"),"ApproveStatus button is not updates as Rejected");
+	}
+	
+	public void VerifyRejectToast()
+	{
+		wait.until(ExpectedConditions.visibilityOf(RejectToasticon));
+		Assert.assertTrue(RejectToasticon.isDisplayed(),"Reject Toast icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(RejectToasttext));
+		Assert.assertTrue(RejectToasttext.isDisplayed(),"Reject Toast text is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(RejectToastmsg));
+		Assert.assertTrue(RejectToastmsg.isDisplayed(),"Reject Toast msg is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CloseRejectToast));
+		Assert.assertTrue(CloseRejectToast.isDisplayed(),"Close Reject Toast is not displayed");
+		CloseRejectToast.click();
+		wait.until(ExpectedConditions.urlContains("/app-configuration/app-properties/list"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/app-configuration/app-properties/list"),
+		        "User not navigated to app-configuration list Screen!");
+	}
+	
+	public void ClickApproveButton()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ApproveButtonicon));
+		Assert.assertTrue(ApproveButtonicon.isDisplayed(),"Approve Button icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(ApproveButtonText));
+		Assert.assertTrue(ApproveButtonText.isDisplayed(),"Approve Button Text is not displayed");
+		ApproveButtonText.click();
+	}
+	
+	public void VerifyApproveStatusButtonApprove()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ApproveStatusbutton));
+		Assert.assertTrue(ApproveStatusbutton.isDisplayed(),"ApproveStatus button is not displayed");
+		String Reject = ApproveStatusbutton.getText();
+		Assert.assertTrue(Reject.contains("Approved"),"ApproveStatus button is not updates as Approved");
+	}
+	
+	public void VerifyApproveToast()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ApproveToasticon));
+		Assert.assertTrue(ApproveToasticon.isDisplayed(),"Approve Toast icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(ApproveToasttext));
+		Assert.assertTrue(ApproveToasttext.isDisplayed(),"Approve Toast text is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(ApproveToastmsg));
+		Assert.assertTrue(ApproveToastmsg.isDisplayed(),"Approve Toast msg is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CloseApproveToast));
+		Assert.assertTrue(CloseApproveToast.isDisplayed(),"Close Approve Toast is not displayed");
+		CloseApproveToast.click();
+		wait.until(ExpectedConditions.urlContains("/app-configuration/app-properties/list"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/app-configuration/app-properties/list"),
+		        "User not navigated to app-configuration List Screen!");
 	}
 	
 	public void ClickAppPropertiesBreadgrums()

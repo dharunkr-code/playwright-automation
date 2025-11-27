@@ -15,6 +15,7 @@ dist/
 
 # Log files
 *.log
+chromeProfile/
 
 # Package files
 *.jar
