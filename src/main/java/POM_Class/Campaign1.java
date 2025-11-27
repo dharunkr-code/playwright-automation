@@ -75,7 +75,61 @@ public class Campaign1 {
 	
 	@FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
 	WebElement  CampaignsBreadgrums;
-	
+
+    //Create Forms
+
+    @FindBy(xpath = "//div[@class='main-fields three-fields-cont']//div[1]//we-input[1]//div[1]//div[1]//div[2]//input[1]")
+    WebElement EntReferencenum;
+
+    @FindBy(xpath = "//div[@class='content']//div[2]//we-select[1]//div[1]//div[1]//div[2]//select[1]")
+    WebElement Selectprocess;
+
+    @FindBy(xpath = "//div[3]//we-input[1]//div[1]//div[1]//div[2]//input[1]")
+    WebElement Entcmpname;
+
+    @FindBy(xpath = "//div[4]//we-select[1]//div[1]//div[1]//div[2]//select[1]")
+    WebElement Selectcmpcat;
+
+    //Notification To Radio button
+
+    @FindBy(xpath = "//div[5]//we-radio[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
+    WebElement selectcustomer;
+    @FindBy(xpath = "//div[5]//we-radio[1]//div[1]//div[1]//div[2]//div[2]//input[1]")
+    WebElement selectgroup;
+
+    //Notification Channel Radio Button
+
+    @FindBy(xpath = "//div[6]//we-radio[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
+    WebElement Selectemail;
+
+    @FindBy(xpath = "//div[6]//we-radio[1]//div[1]//div[1]//div[2]//div[2]//input[1]")
+    WebElement Selectsms;
+
+    @FindBy(xpath = "//body//app-root//div[@class='main-fields three-fields-cont']//div//div[3]//input[1]")
+    WebElement SelectWhatsapp;
+
+    //Notification Status Radio Button
+
+    @FindBy(xpath = "//div[7]//we-radio[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
+    WebElement Selectenable;
+    @FindBy(xpath = "//div[7]//we-radio[1]//div[1]//div[1]//div[2]//div[2]//input[1]")
+    WebElement SelectDisable;
+
+    //Schedule To Radio button
+
+    @FindBy(xpath = "//div[8]//we-radio[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
+    WebElement Selectnow;
+    @FindBy(xpath = "//div[8]//we-radio[1]//div[1]//div[1]//div[2]//div[2]//input[1]")
+    WebElement Selectlater;
+
+
+
+
+
+
+
+
+
 	public void ClickNewCampaign()
 	{
 		wait.until(ExpectedConditions.visibilityOf(NewCampaign));

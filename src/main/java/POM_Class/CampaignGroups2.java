@@ -66,6 +66,22 @@ public class CampaignGroups2 {
 	
 	@FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
 	WebElement  CampaigngroupsBreadgrums;
+
+    //Create New forms
+    @FindBy(xpath = "//div[@class='main-fields three-fields-cont']//div[1]//we-input[1]//div[1]//div[1]//div[2]//input[1]")
+    WebElement EnterGroupId;
+
+    @FindBy(xpath = "//div[@class='content']//div[2]//we-input[1]//div[1]//div[1]//div[2]//input[1]")
+    WebElement EnterGroupdescp;
+
+    @FindBy(xpath = "//div[@class='we-radio']//div[1]//input[1]")
+    WebElement SelectFixed;
+
+    @FindBy(xpath = "//div[@class='field row']//div[2]//input[1]")
+    WebElement SelectRulebased;
+
+    @FindBy(xpath = "//body//app-root//div[@class='main-fields three-fields-cont']//div//div[3]//input[1]")
+    WebElement Selectuploap;
 	
 	public void ClickNewgroup()
 	{
