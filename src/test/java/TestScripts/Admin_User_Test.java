@@ -24,9 +24,8 @@ public class Admin_User_Test extends Base {
 	Admin2_User User2;
 	WindowHandling Wind_Handle;
 	
-	//@Parameters({"username", "password"})
     @BeforeClass
-    public void loginTo() {//String username, String password
+    public void loginTo() {
     	login = new LoginScreen(driver);
     	login.login(ConfigReader.get("Admin1"), ConfigReader.get("Password"));
         Adm1_Dash = new Admin1_Dashboard(driver);
@@ -102,7 +101,6 @@ public class Admin_User_Test extends Base {
     
     @Test(priority = 9)
     public void login2() {
-    	login = new LoginScreen(driver);
     	login.login(ConfigReader.get("Admin2"), ConfigReader.get("Password"));
         Adm2_Dash = new Admin2_Dashboard(driver);
         Adm2_Dash.valid_Toast();
@@ -111,7 +109,7 @@ public class Admin_User_Test extends Base {
     //second user
     @Test(priority = 10)
     public void Navigation2() {
-    	Adm1_Dash.HandlePasswordtoast();
+    	//Adm1_Dash.HandlePasswordtoast();
     	Adm_Menu.Click_User_Management();
     	Adm_Menu.Click_User();
     }
