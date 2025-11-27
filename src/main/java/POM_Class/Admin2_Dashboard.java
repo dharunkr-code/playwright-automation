@@ -10,11 +10,11 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Admin_Dashboard {
+public class Admin2_Dashboard {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Admin_Dashboard(WebDriver driver)
+	public Admin2_Dashboard(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
@@ -30,7 +30,6 @@ public class Admin_Dashboard {
 	@FindBy(xpath="//timesicon[contains(@class,'p-toast-close-icon')]//*[name()='svg']")
 	WebElement  CancelLoginToast;
 	
-	//
 	
 	@FindBy(xpath = "//div[@id='users-cont']//div[@class='header']")
 	WebElement UsersTab;

@@ -11,11 +11,11 @@ import org.testng.Assert;
 
 import java.time.Duration;
 
-public class Ntfm_Specialday {
+public class Ntfm1_Specialday {
     WebDriver driver;
     WebDriverWait wait;
 
-    public Ntfm_Specialday(WebDriver driver) {
+    public Ntfm1_Specialday(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));

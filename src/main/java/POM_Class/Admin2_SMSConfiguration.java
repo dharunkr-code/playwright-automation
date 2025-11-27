@@ -11,11 +11,11 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Admin_AppProperties {
+public class Admin2_SMSConfiguration {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Admin_AppProperties(WebDriver driver)
+	public Admin2_SMSConfiguration(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
@@ -34,10 +34,10 @@ public class Admin_AppProperties {
 	@FindBy(xpath="//i[text()='close']")
 	WebElement  CloseSearchField;
 	
-	@FindBy(xpath="//span[text()='New Properties']")
-	WebElement  NewProperties;
+	@FindBy(xpath="//span[text()='New Config']")
+	WebElement  NewSMSConfig;
 	
-	@FindBy(xpath="//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='content']/div[@class='content-main']/app-list-app-properties[@class='ng-star-inserted']/div[@id='list-app-properties']/div[@id='records-cont']/we-section/div[@id='we-section']/div[@class='section-cont']/div[1]")
+	@FindBy(xpath="(//div[@class='each-section clickable-row ng-star-inserted'])[1]")
 	WebElement  Record1;
 	
 	@FindBy(xpath="//span[text()='Modify']")
@@ -56,13 +56,13 @@ public class Admin_AppProperties {
 	WebElement  Itemperpage;
 	
 	@FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
-	WebElement  AppPropertiesBreadgrums;
+	WebElement  SMSConfigBreadgrums;
 	
-	public void ClickNewProperties()
+	public void ClickNewSMSConfig()
 	{
-		wait.until(ExpectedConditions.visibilityOf(NewProperties));
-		Assert.assertTrue(NewProperties.isDisplayed(),"NewProperties button is not displayed");
-		NewProperties.click();
+		wait.until(ExpectedConditions.visibilityOf(NewSMSConfig));
+		Assert.assertTrue(NewSMSConfig.isDisplayed(),"NewSMSConfig button is not displayed");
+		NewSMSConfig.click();
 	}
 	
 	public void ClickApprovedRecordStatuscard()
@@ -113,11 +113,11 @@ public class Admin_AppProperties {
 		Modify.click();
 	}
 	
-	public void ClickAppPropertiesBreadgrums()
+	public void ClickSMSConfigBreadgrums()
 	{
-		wait.until(ExpectedConditions.visibilityOf(AppPropertiesBreadgrums));
-		Assert.assertTrue(AppPropertiesBreadgrums.isDisplayed(),"AppProperties Breadgrums is not displayed");
-		AppPropertiesBreadgrums.click();
+		wait.until(ExpectedConditions.visibilityOf(SMSConfigBreadgrums));
+		Assert.assertTrue(SMSConfigBreadgrums.isDisplayed(),"SMSConfig Breadgrums is not displayed");
+		SMSConfigBreadgrums.click();
 	}
 	
 	public void Clickandselect_Itemperpage(int number)

@@ -11,11 +11,11 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Admin_SMSConfiguration {
+public class Admin1_SMSConfiguration {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Admin_SMSConfiguration(WebDriver driver)
+	public Admin1_SMSConfiguration(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);

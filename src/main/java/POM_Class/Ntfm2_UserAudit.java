@@ -11,11 +11,11 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Ntfm_UserAudit {
+public class Ntfm2_UserAudit {
 	WebDriver driver;
     WebDriverWait wait;
 
-    public Ntfm_UserAudit(WebDriver driver) {
+    public Ntfm2_UserAudit(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));

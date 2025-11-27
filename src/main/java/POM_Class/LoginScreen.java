@@ -100,6 +100,12 @@ public class LoginScreen {
         clickLogin();
     }
     
+    public void Logout_Toast()
+    {
+    	wait.until(ExpectedConditions.visibilityOf(CancelErrorToast));
+    	CancelErrorToast.click();
+    }
+    
     public void invalid_Toast()
     {
     	wait.until(ExpectedConditions.visibilityOf(Error));

@@ -12,11 +12,11 @@ import org.testng.Assert;
 
 import java.time.Duration;
 
-public class Ntfm_Emailtheme {
+public class Ntfm2_Emailtheme {
     WebDriver driver;
     WebDriverWait wait;
 
-    public Ntfm_Emailtheme(WebDriver driver) {
+    public Ntfm2_Emailtheme(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));

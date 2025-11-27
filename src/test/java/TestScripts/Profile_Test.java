@@ -6,7 +6,7 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
-import POM_Class.Campaign_Dashboard;
+import POM_Class.Campaign1_Dashboard;
 import POM_Class.Campaign_Menus;
 import POM_Class.LoginScreen;
 import POM_Class.Profile;
@@ -16,14 +16,14 @@ public class Profile_Test extends Base{
 	LoginScreen login;
 	Campaign_Menus Cam_Menu;
 	Profile profile;
-	Campaign_Dashboard Cam_Dash;
+	Campaign1_Dashboard Cam_Dash;
 	
 	@Parameters({"username", "password"})
 	@BeforeClass
     public void loginTo(String username, String password) {
 		login = new LoginScreen(driver);
 		login.login(username, password);
-        Cam_Dash = new Campaign_Dashboard(driver);
+        Cam_Dash = new Campaign1_Dashboard(driver);
         Cam_Dash.valid_Toast();
         
     }

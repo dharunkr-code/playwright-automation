@@ -11,26 +11,32 @@ import org.testng.Assert;
 
 import java.time.Duration;
 
-public class Ntfm_CustomerJourney  {
+public class Ntfm2_Notificationtemplete {
     WebDriver driver;
     WebDriverWait wait;
 
-    public Ntfm_CustomerJourney (WebDriver driver) {
+    public Ntfm2_Notificationtemplete(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));
     }
 
     @FindBy(xpath = "//span[@class='btn-text']")
-    WebElement CjNewJourney;
+    WebElement NcNewTemplate;
     
     @FindBy(xpath = "//input[@placeholder='Search Here...']")
-    WebElement Cjsearch;
+    WebElement Ncsearch;
     
     @FindBy(xpath="//i[text()='close']")
    	WebElement  CloseSearchField;
+    
+    @FindBy(xpath = "//span[normalize-space()='Approved Records :']")
+    WebElement ntpapproved;
+    
+    @FindBy(xpath = "//span[normalize-space()='Pending Records :']")
+    WebElement ntppendingrecords;
 
-    @FindBy(xpath = "(//tr[@class='each-table-row row-clickable ng-star-inserted'])[1]")
+    @FindBy(xpath = "//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='content']/div[@class='content-main']/app-list-notification-templates[@class='ng-star-inserted']/div[@id='list-noti-temp']/div[@id='rcrds-content']/we-section/div[@id='we-section']/div[@class='section-cont']/div[1]")
     WebElement ntp1stelement;
 
   //Expand profile
@@ -55,9 +61,12 @@ public class Ntfm_CustomerJourney  {
 //
 //    @FindBy(xpath = "//span[normalize-space()='Cancel']")
 //    WebElement ntpcancel;
+
+    @FindBy(xpath = "//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='content']/div[@class='content-main']/app-list-notification-controls[@class='ng-star-inserted']/div[@id='list-noti-ctrl']/div[@id='rcrds-content']/we-section/div[@id='we-section']/div[@class='section-cont']/div[1]/div[1]")
+    WebElement ntppending1st;
     
     @FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
-   	WebElement  CustomerJourneyBreadgrums;
+   	WebElement  NotificationControlBreadgrums;
        
       @FindBy(xpath="//button[contains(@class,'next-btn')]")
    	WebElement  Paginationgreaterthanarrow;
@@ -68,9 +77,33 @@ public class Ntfm_CustomerJourney  {
    	
    	public void ClickNewTemplate()
 	{
-		wait.until(ExpectedConditions.visibilityOf(CjNewJourney));
-		Assert.assertTrue(CjNewJourney.isDisplayed(),"New Journey button is not displayed");
-		CjNewJourney.click();
+		wait.until(ExpectedConditions.visibilityOf(NcNewTemplate));
+		Assert.assertTrue(NcNewTemplate.isDisplayed(),"New Template button is not displayed");
+		NcNewTemplate.click();
+	}
+	
+	public void ClickApprovedRecordStatuscard()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ntpapproved));
+		Assert.assertTrue(ntpapproved.isDisplayed(),"Approved Records Statuscard is not displayed");
+		ntpapproved.click();
+	}
+	
+	public void ClickPendingRecordsStatuscard()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ntppendingrecords));
+		Assert.assertTrue(ntppendingrecords.isDisplayed(),"Pending Records Statuscard is not displayed");
+		ntppendingrecords.click();
+	}
+	
+	public void Searchrecord(String data)
+	{
+		wait.until(ExpectedConditions.visibilityOf(Ncsearch));
+		Assert.assertTrue(Ncsearch.isDisplayed(),"SearchField is not displayed");
+		Ncsearch.sendKeys(data);
+		wait.until(ExpectedConditions.visibilityOf(CloseSearchField));
+		Assert.assertTrue(CloseSearchField.isDisplayed(),"Close SearchField is not displayed");
+		CloseSearchField.click();
 	}
 	
 	public void ClickRecord1()
@@ -97,11 +130,11 @@ public class Ntfm_CustomerJourney  {
 		ntpcustprofile1stmodify.click();
 	}
 	
-	public void ClickCustomerJourneyBreadgrums()
+	public void ClickNotificationControlBreadgrums()
 	{
-		wait.until(ExpectedConditions.visibilityOf(CustomerJourneyBreadgrums));
-		Assert.assertTrue(CustomerJourneyBreadgrums.isDisplayed(),"Customer Journey Breadgrums is not displayed");
-		CustomerJourneyBreadgrums.click();
+		wait.until(ExpectedConditions.visibilityOf(NotificationControlBreadgrums));
+		Assert.assertTrue(NotificationControlBreadgrums.isDisplayed(),"Notification Control Breadgrums is not displayed");
+		NotificationControlBreadgrums.click();
 	}
 	
 	public void Clickandselect_Itemperpage(int number)

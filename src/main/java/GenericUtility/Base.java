@@ -38,35 +38,35 @@ public class Base {
 
         downloadFilepath = System.getProperty("user.dir") + "/downloads";
         new File(downloadFilepath).mkdirs();
+        
+        
 
         ChromeOptions options = new ChromeOptions();
 
-        String uniqueProfile = "C:/temp/chromeProfile_" + System.currentTimeMillis();
-        options.addArguments("user-data-dir=" + uniqueProfile);
-
-        // Disable Chrome password manager completely (NEW METHOD)
-        options.addArguments("--disable-features=PasswordManagerEnabledForDomains");
-        options.addArguments("--disable-features=PasswordManagerOnAuthentication");
-        options.addArguments("--disable-features=CredentialProviders");
-
-        // legacy disable (still good to keep)
-        options.addArguments("--disable-features=PasswordManager,PasswordLeakDetection");
+        // Disable password manager + security alerts
         options.addArguments("--disable-save-password-bubble");
+        options.addArguments("--disable-features=PasswordLeakDetection");
+        options.addArguments("--disable-features=PasswordManagerOnAuthentication");
+        options.addArguments("--disable-features=PasswordManagerEnabledForDomains");
+        options.addArguments("--disable-features=CredentialProviders");
         options.addArguments("--disable-features=SafetyCheck");
         options.addArguments("--disable-features=AutofillServerCommunication");
+        options.addArguments("--disable-features=SafeBrowsing");
+        options.addArguments("--disable-features=SafeBrowsingEnhancedProtection");
+        options.addArguments("--disable-features=SafeBrowsingSecurityEventReporting");
+        options.addArguments("--disable-features=EncryptedClientHello");
+        options.addArguments("--disable-features=AdvancedProtectionAllowed");
+        options.addArguments("--disable-features=SecurityKeyAttestationPrompt");
 
-        // Disable notifications
+        // Disable common popups
         options.addArguments("--disable-popup-blocking");
         options.addArguments("--disable-notifications");
 
-        // Preferences
+        // Chrome preferences
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
-        prefs.put("autofill.profile_enabled", false);
-        prefs.put("autofill.credit_card_enabled", false);
         prefs.put("profile.default_content_setting_values.notifications", 2);
-
         options.setExperimentalOption("prefs", prefs);
 
         boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"));
@@ -82,8 +82,9 @@ public class Base {
         try {
             driver.manage().window().maximize();
         } catch (Exception ignored) {}
-
-        driver.get("http://192.168.0.70:8080/buzz-demo/#/login");
+        
+        ConfigReader.loadProperties();
+        driver.get(ConfigReader.get("app.url"));
     }
 
  // ----------------------------------------------------------
