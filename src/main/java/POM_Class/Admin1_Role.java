@@ -11,15 +11,15 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Campaign {
+public class Admin1_Role {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Campaign(WebDriver driver)
+	public Admin1_Role(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
-		wait = new WebDriverWait(driver, Duration.ofSeconds(50));
+		wait = new WebDriverWait(driver, Duration.ofSeconds(40));
 	}
 	
 	@FindBy(xpath="//span[normalize-space()='Approved Records :']")
@@ -34,8 +34,8 @@ public class Campaign {
 	@FindBy(xpath="//i[text()='close']")
 	WebElement  CloseSearchField;
 	
-	@FindBy(xpath="//span[text()='New Campaign']")
-	WebElement  NewCampaign;
+	@FindBy(xpath="//span[text()='New Role']")
+	WebElement  NewRole;
 	
 	@FindBy(xpath="(//tr[@class='each-table-row row-clickable ng-star-inserted'])[1]")
 	WebElement  Record1;
@@ -49,24 +49,6 @@ public class Campaign {
 	@FindBy(xpath="//i[text()='keyboard_arrow_down']")
 	WebElement  Statusarrowdown;
 	
-	@FindBy(xpath="//span[normalize-space()='Detailed Records']")
-	WebElement  DetailedRecordsQuicklink;
-	
-	@FindBy(xpath="//div[contains(@class,'p-dialog-content ng-star-inserted')]")
-	WebElement  DetailedRecordsPOPUP;
-	
-	@FindBy(xpath="//span[text()='close']")
-	WebElement  CloseDetailedRecordsPOPUP;
-	
-	@FindBy(xpath="//span[normalize-space()='More Stats']")
-	WebElement  MoreStatsQuicklink;
-	
-	@FindBy(xpath="//span[text()='Campaign Statistics']")
-	WebElement  CampaignStatisticsBreadgrumsTEXT;
-	
-	@FindBy(xpath="//span[text()='Reports']")
-	WebElement  CampaignStatisticsReports;
-	
 	@FindBy(xpath="//button[contains(@class,'next-btn')]")
 	WebElement  Paginationgreaterthanarrow;
 	
@@ -74,13 +56,13 @@ public class Campaign {
 	WebElement  Itemperpage;
 	
 	@FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
-	WebElement  CampaignsBreadgrums;
+	WebElement  RoleBreadgrums;
 	
-	public void ClickNewCampaign()
+	public void ClickNewRole()
 	{
-		wait.until(ExpectedConditions.visibilityOf(NewCampaign));
-		Assert.assertTrue(NewCampaign.isDisplayed(),"New Campaign button is not displayed");
-		NewCampaign.click();
+		wait.until(ExpectedConditions.visibilityOf(NewRole));
+		Assert.assertTrue(NewRole.isDisplayed(),"New Role button is not displayed");
+		NewRole.click();
 	}
 	
 	public void ClickApprovedRecordStatuscard()
@@ -124,62 +106,6 @@ public class Campaign {
 		Statusarrowdown.click();
 	}
 	
-//	public void ClickRuleCriteriaQuicklink()
-//	{
-//		wait.until(ExpectedConditions.visibilityOf(RuleCriteriaQuicklink));
-//		Assert.assertTrue(RuleCriteriaQuicklink.isDisplayed(),"RuleCriteria Quicklink is not displayed");
-//		RuleCriteriaQuicklink.click();
-//	}
-//	
-//	public void RuleCriteriaPOPUPisdisplayed()
-//	{
-//		wait.until(ExpectedConditions.visibilityOf(RuleCriteriaPOPUP));
-//		Assert.assertTrue(RuleCriteriaPOPUP.isDisplayed(),"RuleCriteria POPUP is not displayed");
-//	}
-//	
-//	public void CloseRuleCriteriaPOPUP()
-//	{
-//		wait.until(ExpectedConditions.visibilityOf(CloseRuleCriteriaPOPUP));
-//		Assert.assertTrue(CloseRuleCriteriaPOPUP.isDisplayed(),"Close RuleCriteriaPOPUP is not displayed");
-//		CloseRuleCriteriaPOPUP.click();
-//	}
-	
-	public void ClickDetailedRecordsQuicklink()
-	{
-		wait.until(ExpectedConditions.visibilityOf(DetailedRecordsQuicklink));
-		Assert.assertTrue(DetailedRecordsQuicklink.isDisplayed(),"DetailedRecords Quicklink is not displayed");
-		DetailedRecordsQuicklink.click();
-	}
-	
-	public void DetailedRecordsPOPUPisdisplayed()
-	{
-		wait.until(ExpectedConditions.visibilityOf(DetailedRecordsPOPUP));
-		Assert.assertTrue(DetailedRecordsPOPUP.isDisplayed(),"DetailedRecords POPUP is not displayed");
-	}
-	
-	public void CloseDetailedRecordsPOPUP()
-	{
-		wait.until(ExpectedConditions.visibilityOf(CloseDetailedRecordsPOPUP));
-		Assert.assertTrue(CloseDetailedRecordsPOPUP.isDisplayed(),"CloseDetailed RecordsPOPUP is not displayed");
-		CloseDetailedRecordsPOPUP.click();
-	}
-	
-	public void ClickMoreStatsQuicklink()
-	{
-		wait.until(ExpectedConditions.visibilityOf(MoreStatsQuicklink));
-		Assert.assertTrue(MoreStatsQuicklink.isDisplayed(),"MoreStats Quicklink is not displayed");
-		MoreStatsQuicklink.click();
-	}
-	
-	public void ClickReports()
-	{
-		wait.until(ExpectedConditions.visibilityOf(CampaignStatisticsBreadgrumsTEXT));
-		Assert.assertTrue(CampaignStatisticsBreadgrumsTEXT.isDisplayed(),"CampaignStatistics BreadgrumsTEXT is not displayed");
-		wait.until(ExpectedConditions.visibilityOf(CampaignStatisticsReports));
-		Assert.assertTrue(CampaignStatisticsReports.isDisplayed(),"CampaignStatistics Reports is not displayed");
-		CampaignStatisticsReports.click();
-	}
-	
 	public void ClickModifyButton()
 	{
 		wait.until(ExpectedConditions.visibilityOf(Modify));
@@ -187,11 +113,11 @@ public class Campaign {
 		Modify.click();
 	}
 	
-	public void ClickCampaignsBreadgrums()
+	public void ClickRoleBreadgrums()
 	{
-		wait.until(ExpectedConditions.visibilityOf(CampaignsBreadgrums));
-		Assert.assertTrue(CampaignsBreadgrums.isDisplayed(),"Campaigngroups Breadgrums is not displayed");
-		CampaignsBreadgrums.click();
+		wait.until(ExpectedConditions.visibilityOf(RoleBreadgrums));
+		Assert.assertTrue(RoleBreadgrums.isDisplayed(),"User Breadgrums is not displayed");
+		RoleBreadgrums.click();
 	}
 	
 	public void Clickandselect_Itemperpage(int number)
@@ -217,4 +143,5 @@ public class Campaign {
 		}
 
 	}
+
 }

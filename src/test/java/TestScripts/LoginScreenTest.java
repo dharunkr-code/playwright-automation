@@ -5,7 +5,7 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
-import POM_Class.Campaign_Dashboard;
+import POM_Class.Campaign1_Dashboard;
 import POM_Class.Campaign_Menus;
 import POM_Class.LoginScreen;
 
@@ -13,13 +13,13 @@ public class LoginScreenTest extends Base {
 
 	LoginScreen login;
 	Campaign_Menus Cam_Menu;
-	Campaign_Dashboard Cam_Dash;
+	Campaign1_Dashboard Cam_Dash;
 
     @BeforeMethod
     public void init() {
         login = new LoginScreen(driver);
         Cam_Menu = new Campaign_Menus(driver);
-        Cam_Dash = new Campaign_Dashboard(driver);
+        Cam_Dash = new Campaign1_Dashboard(driver);
     }
     
     @Test(priority = 1)

@@ -6,13 +6,13 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
-import POM_Class.Admin_Dashboard;
+import POM_Class.Admin1_Dashboard;
 import POM_Class.Admin_Menus;
 import POM_Class.LoginScreen;
 
 public class Admin_Dashboard_Test extends Base {
 	LoginScreen login;
-	Admin_Dashboard Adashboard;
+	Admin1_Dashboard Adashboard;
 	Admin_Menus AMenu;
 
 	@Parameters({"username", "password"})
@@ -20,7 +20,7 @@ public class Admin_Dashboard_Test extends Base {
     public void loginTo(String username, String password) {//
     	login = new LoginScreen(driver);
     	login.login(username, password);
-        Adashboard = new Admin_Dashboard(driver);
+        Adashboard = new Admin1_Dashboard(driver);
         Adashboard.valid_Toast();
     }
 

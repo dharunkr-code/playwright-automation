@@ -11,11 +11,11 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Admin_User {
+public class Admin2_User {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Admin_User(WebDriver driver)
+	public Admin2_User(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);

@@ -11,11 +11,11 @@ import org.testng.Assert;
 
 import java.time.Duration;
 
-public class Ntfm_Customerprofile {
+public class Ntfm1_Customerprofile {
     WebDriver driver;
     WebDriverWait wait;
 
-    public Ntfm_Customerprofile(WebDriver driver)
+    public Ntfm1_Customerprofile(WebDriver driver)
     {
         this.driver = driver;
         PageFactory.initElements(driver, this);

@@ -6,23 +6,23 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
-import POM_Class.Admin_Dashboard;
+import POM_Class.Admin1_Dashboard;
 import POM_Class.Admin_Menus;
-import POM_Class.Admin_SMSConfiguration;
+import POM_Class.Admin1_SMSConfiguration;
 import POM_Class.LoginScreen;
 
 public class Admin_SMSConfig_Test extends Base{
 	LoginScreen login;
 	Admin_Menus Adm_Menu;
-	Admin_Dashboard Adm_Dash;
-	Admin_SMSConfiguration SMSConfig;
+	Admin1_Dashboard Adm_Dash;
+	Admin1_SMSConfiguration SMSConfig;
 	
 	@Parameters({"username", "password"})
     @BeforeClass
     public void loginTo(String username, String password) {//
     	login = new LoginScreen(driver);
     	login.login(username, password);
-        Adm_Dash = new Admin_Dashboard(driver);
+        Adm_Dash = new Admin1_Dashboard(driver);
         Adm_Dash.valid_Toast();
         
     }
@@ -30,7 +30,7 @@ public class Admin_SMSConfig_Test extends Base{
     @BeforeMethod
     public void init() {
     	Adm_Menu = new Admin_Menus(driver);
-    	SMSConfig = new Admin_SMSConfiguration(driver);
+    	SMSConfig = new Admin1_SMSConfiguration(driver);
     }
 
     @Test(priority = 1)

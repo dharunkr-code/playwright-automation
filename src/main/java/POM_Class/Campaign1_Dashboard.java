@@ -12,12 +12,12 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Campaign_Dashboard {
+public class Campaign1_Dashboard {
 	
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Campaign_Dashboard(WebDriver driver)
+	public Campaign1_Dashboard(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);

@@ -10,11 +10,11 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Ntf_Dashboard {
+public class Ntf1_Dashboard {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Ntf_Dashboard(WebDriver driver)
+	public Ntf1_Dashboard(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);

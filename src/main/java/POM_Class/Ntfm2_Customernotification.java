@@ -11,11 +11,11 @@ import org.testng.Assert;
 
 import java.time.Duration;
 
-public class Ntfm_Customernotification {
+public class Ntfm2_Customernotification {
     WebDriver driver;
     WebDriverWait wait;
 
-    public Ntfm_Customernotification(WebDriver driver) {
+    public Ntfm2_Customernotification(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));

@@ -11,11 +11,11 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Admin_Role {
+public class Admin1_AppProperties {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Admin_Role(WebDriver driver)
+	public Admin1_AppProperties(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
@@ -34,10 +34,10 @@ public class Admin_Role {
 	@FindBy(xpath="//i[text()='close']")
 	WebElement  CloseSearchField;
 	
-	@FindBy(xpath="//span[text()='New Role']")
-	WebElement  NewRole;
+	@FindBy(xpath="//span[text()='New Properties']")
+	WebElement  NewProperties;
 	
-	@FindBy(xpath="(//tr[@class='each-table-row row-clickable ng-star-inserted'])[1]")
+	@FindBy(xpath="//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='content']/div[@class='content-main']/app-list-app-properties[@class='ng-star-inserted']/div[@id='list-app-properties']/div[@id='records-cont']/we-section/div[@id='we-section']/div[@class='section-cont']/div[1]")
 	WebElement  Record1;
 	
 	@FindBy(xpath="//span[text()='Modify']")
@@ -56,13 +56,13 @@ public class Admin_Role {
 	WebElement  Itemperpage;
 	
 	@FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
-	WebElement  RoleBreadgrums;
+	WebElement  AppPropertiesBreadgrums;
 	
-	public void ClickNewRole()
+	public void ClickNewProperties()
 	{
-		wait.until(ExpectedConditions.visibilityOf(NewRole));
-		Assert.assertTrue(NewRole.isDisplayed(),"New Role button is not displayed");
-		NewRole.click();
+		wait.until(ExpectedConditions.visibilityOf(NewProperties));
+		Assert.assertTrue(NewProperties.isDisplayed(),"NewProperties button is not displayed");
+		NewProperties.click();
 	}
 	
 	public void ClickApprovedRecordStatuscard()
@@ -113,11 +113,11 @@ public class Admin_Role {
 		Modify.click();
 	}
 	
-	public void ClickRoleBreadgrums()
+	public void ClickAppPropertiesBreadgrums()
 	{
-		wait.until(ExpectedConditions.visibilityOf(RoleBreadgrums));
-		Assert.assertTrue(RoleBreadgrums.isDisplayed(),"User Breadgrums is not displayed");
-		RoleBreadgrums.click();
+		wait.until(ExpectedConditions.visibilityOf(AppPropertiesBreadgrums));
+		Assert.assertTrue(AppPropertiesBreadgrums.isDisplayed(),"AppProperties Breadgrums is not displayed");
+		AppPropertiesBreadgrums.click();
 	}
 	
 	public void Clickandselect_Itemperpage(int number)

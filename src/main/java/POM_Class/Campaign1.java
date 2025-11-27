@@ -11,15 +11,15 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class CampaignGroups {
+public class Campaign1 {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public CampaignGroups(WebDriver driver)
+	public Campaign1(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
-		wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+		wait = new WebDriverWait(driver, Duration.ofSeconds(50));
 	}
 	
 	@FindBy(xpath="//span[normalize-space()='Approved Records :']")
@@ -34,10 +34,10 @@ public class CampaignGroups {
 	@FindBy(xpath="//i[text()='close']")
 	WebElement  CloseSearchField;
 	
-	@FindBy(xpath="//span[text()='New Group']")
-	WebElement  NewGroup;
+	@FindBy(xpath="//span[text()='New Campaign']")
+	WebElement  NewCampaign;
 	
-	@FindBy(xpath="(//div[@class='each-section clickable-row ng-star-inserted'])[1]")
+	@FindBy(xpath="(//tr[@class='each-table-row row-clickable ng-star-inserted'])[1]")
 	WebElement  Record1;
 	
 	@FindBy(xpath="//span[text()='Modify']")
@@ -49,14 +49,23 @@ public class CampaignGroups {
 	@FindBy(xpath="//i[text()='keyboard_arrow_down']")
 	WebElement  Statusarrowdown;
 	
-	@FindBy(xpath="//span[text()='Rule Criteria']")
-	WebElement  RuleCriteriaQuicklink;
+	@FindBy(xpath="//span[normalize-space()='Detailed Records']")
+	WebElement  DetailedRecordsQuicklink;
 	
 	@FindBy(xpath="//div[contains(@class,'p-dialog-content ng-star-inserted')]")
-	WebElement  RuleCriteriaPOPUP;
+	WebElement  DetailedRecordsPOPUP;
 	
 	@FindBy(xpath="//span[text()='close']")
-	WebElement  CloseRuleCriteriaPOPUP;
+	WebElement  CloseDetailedRecordsPOPUP;
+	
+	@FindBy(xpath="//span[normalize-space()='More Stats']")
+	WebElement  MoreStatsQuicklink;
+	
+	@FindBy(xpath="//span[text()='Campaign Statistics']")
+	WebElement  CampaignStatisticsBreadgrumsTEXT;
+	
+	@FindBy(xpath="//span[text()='Reports']")
+	WebElement  CampaignStatisticsReports;
 	
 	@FindBy(xpath="//button[contains(@class,'next-btn')]")
 	WebElement  Paginationgreaterthanarrow;
@@ -65,13 +74,13 @@ public class CampaignGroups {
 	WebElement  Itemperpage;
 	
 	@FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
-	WebElement  CampaigngroupsBreadgrums;
+	WebElement  CampaignsBreadgrums;
 	
-	public void ClickNewgroup()
+	public void ClickNewCampaign()
 	{
-		wait.until(ExpectedConditions.visibilityOf(NewGroup));
-		Assert.assertTrue(NewGroup.isDisplayed(),"New Group button is not displayed");
-		NewGroup.click();
+		wait.until(ExpectedConditions.visibilityOf(NewCampaign));
+		Assert.assertTrue(NewCampaign.isDisplayed(),"New Campaign button is not displayed");
+		NewCampaign.click();
 	}
 	
 	public void ClickApprovedRecordStatuscard()
@@ -115,24 +124,60 @@ public class CampaignGroups {
 		Statusarrowdown.click();
 	}
 	
-	public void ClickRuleCriteriaQuicklink()
+//	public void ClickRuleCriteriaQuicklink()
+//	{
+//		wait.until(ExpectedConditions.visibilityOf(RuleCriteriaQuicklink));
+//		Assert.assertTrue(RuleCriteriaQuicklink.isDisplayed(),"RuleCriteria Quicklink is not displayed");
+//		RuleCriteriaQuicklink.click();
+//	}
+//	
+//	public void RuleCriteriaPOPUPisdisplayed()
+//	{
+//		wait.until(ExpectedConditions.visibilityOf(RuleCriteriaPOPUP));
+//		Assert.assertTrue(RuleCriteriaPOPUP.isDisplayed(),"RuleCriteria POPUP is not displayed");
+//	}
+//	
+//	public void CloseRuleCriteriaPOPUP()
+//	{
+//		wait.until(ExpectedConditions.visibilityOf(CloseRuleCriteriaPOPUP));
+//		Assert.assertTrue(CloseRuleCriteriaPOPUP.isDisplayed(),"Close RuleCriteriaPOPUP is not displayed");
+//		CloseRuleCriteriaPOPUP.click();
+//	}
+	
+	public void ClickDetailedRecordsQuicklink()
 	{
-		wait.until(ExpectedConditions.visibilityOf(RuleCriteriaQuicklink));
-		Assert.assertTrue(RuleCriteriaQuicklink.isDisplayed(),"RuleCriteria Quicklink is not displayed");
-		RuleCriteriaQuicklink.click();
+		wait.until(ExpectedConditions.visibilityOf(DetailedRecordsQuicklink));
+		Assert.assertTrue(DetailedRecordsQuicklink.isDisplayed(),"DetailedRecords Quicklink is not displayed");
+		DetailedRecordsQuicklink.click();
 	}
 	
-	public void RuleCriteriaPOPUPisdisplayed()
+	public void DetailedRecordsPOPUPisdisplayed()
 	{
-		wait.until(ExpectedConditions.visibilityOf(RuleCriteriaPOPUP));
-		Assert.assertTrue(RuleCriteriaPOPUP.isDisplayed(),"RuleCriteria POPUP is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(DetailedRecordsPOPUP));
+		Assert.assertTrue(DetailedRecordsPOPUP.isDisplayed(),"DetailedRecords POPUP is not displayed");
 	}
 	
-	public void CloseRuleCriteriaPOPUP()
+	public void CloseDetailedRecordsPOPUP()
 	{
-		wait.until(ExpectedConditions.visibilityOf(CloseRuleCriteriaPOPUP));
-		Assert.assertTrue(CloseRuleCriteriaPOPUP.isDisplayed(),"Close RuleCriteriaPOPUP is not displayed");
-		CloseRuleCriteriaPOPUP.click();
+		wait.until(ExpectedConditions.visibilityOf(CloseDetailedRecordsPOPUP));
+		Assert.assertTrue(CloseDetailedRecordsPOPUP.isDisplayed(),"CloseDetailed RecordsPOPUP is not displayed");
+		CloseDetailedRecordsPOPUP.click();
+	}
+	
+	public void ClickMoreStatsQuicklink()
+	{
+		wait.until(ExpectedConditions.visibilityOf(MoreStatsQuicklink));
+		Assert.assertTrue(MoreStatsQuicklink.isDisplayed(),"MoreStats Quicklink is not displayed");
+		MoreStatsQuicklink.click();
+	}
+	
+	public void ClickReports()
+	{
+		wait.until(ExpectedConditions.visibilityOf(CampaignStatisticsBreadgrumsTEXT));
+		Assert.assertTrue(CampaignStatisticsBreadgrumsTEXT.isDisplayed(),"CampaignStatistics BreadgrumsTEXT is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CampaignStatisticsReports));
+		Assert.assertTrue(CampaignStatisticsReports.isDisplayed(),"CampaignStatistics Reports is not displayed");
+		CampaignStatisticsReports.click();
 	}
 	
 	public void ClickModifyButton()
@@ -142,11 +187,11 @@ public class CampaignGroups {
 		Modify.click();
 	}
 	
-	public void ClickCampaigngroupsBreadgrums()
+	public void ClickCampaignsBreadgrums()
 	{
-		wait.until(ExpectedConditions.visibilityOf(CampaigngroupsBreadgrums));
-		Assert.assertTrue(CampaigngroupsBreadgrums.isDisplayed(),"Campaigngroups Breadgrums is not displayed");
-		CampaigngroupsBreadgrums.click();
+		wait.until(ExpectedConditions.visibilityOf(CampaignsBreadgrums));
+		Assert.assertTrue(CampaignsBreadgrums.isDisplayed(),"Campaigngroups Breadgrums is not displayed");
+		CampaignsBreadgrums.click();
 	}
 	
 	public void Clickandselect_Itemperpage(int number)
@@ -172,6 +217,4 @@ public class CampaignGroups {
 		}
 
 	}
-	
-	
 }

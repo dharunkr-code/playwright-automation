@@ -5,23 +5,23 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
-import POM_Class.Admin_Dashboard;
-import POM_Class.Admin_EmailConfiguration;
+import POM_Class.Admin1_Dashboard;
+import POM_Class.Admin1_EmailConfiguration;
 import POM_Class.Admin_Menus;
 import POM_Class.LoginScreen;
 
 public class Admin_EmailConfiguration_Test extends Base{
 	LoginScreen login;
 	Admin_Menus Adm_Menu;
-	Admin_Dashboard Adm_Dash;
-	Admin_EmailConfiguration EmailConfig;
+	Admin1_Dashboard Adm_Dash;
+	Admin1_EmailConfiguration EmailConfig;
 	
 	//@Parameters({"EmailConfigname", "password"})
 	@BeforeClass
     public void loginTo() { //String EmailConfigname, String password
 		login = new LoginScreen(driver);
         login.login("ADMIN1", "Password@123");
-        Adm_Dash = new Admin_Dashboard(driver);
+        Adm_Dash = new Admin1_Dashboard(driver);
         Adm_Dash.valid_Toast();
         
     }
@@ -29,7 +29,7 @@ public class Admin_EmailConfiguration_Test extends Base{
     @BeforeMethod
     public void init() {
     	Adm_Menu = new Admin_Menus(driver);
-    	EmailConfig = new Admin_EmailConfiguration(driver);
+    	EmailConfig = new Admin1_EmailConfiguration(driver);
     }
 
     @Test(priority = 1)

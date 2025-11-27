@@ -11,11 +11,11 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class Admin_SecurityParameter {
+public class Admin1_SecurityParameter {
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	public Admin_SecurityParameter(WebDriver driver)
+	public Admin1_SecurityParameter(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
