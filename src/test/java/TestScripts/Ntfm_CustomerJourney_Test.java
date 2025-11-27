@@ -8,28 +8,28 @@ import org.testng.annotations.Test;
 import GenericUtility.Base;
 import POM_Class.LoginScreen;
 import POM_Class.Notification_Menu;
-import POM_Class.Ntf_Dashboard;
-import POM_Class.Ntfm_CustomerJourney;
+import POM_Class.Ntf1_Dashboard;
+import POM_Class.Ntfm1_CustomerJourney;
 
 public class Ntfm_CustomerJourney_Test extends Base {
 	LoginScreen login;
-	Ntf_Dashboard Ntf_Dash;
+	Ntf1_Dashboard Ntf_Dash;
 	Notification_Menu Ntf_Menu;
-	Ntfm_CustomerJourney Ntfm_CustJourney;
+	Ntfm1_CustomerJourney Ntfm_CustJourney;
 
 	@Parameters({"username", "password"})
     @BeforeClass
     public void loginTo(String username, String password) {//
     	login = new LoginScreen(driver);
     	login.login(username, password);
-    	Ntf_Dash = new Ntf_Dashboard(driver);
+    	Ntf_Dash = new Ntf1_Dashboard(driver);
     	Ntf_Dash.valid_Toast();
     }
 
 	@BeforeMethod
     public void init() {
 		Ntf_Menu = new Notification_Menu(driver);
-		Ntfm_CustJourney = new Ntfm_CustomerJourney(driver);
+		Ntfm_CustJourney = new Ntfm1_CustomerJourney(driver);
     }
     
     @Test(priority = 1)

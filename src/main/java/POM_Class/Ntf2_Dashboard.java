@@ -1,0 +1,42 @@
+package POM_Class;
+
+import java.time.Duration;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+
+public class Ntf2_Dashboard {
+	WebDriver driver;
+	WebDriverWait wait;
+	
+	public Ntf2_Dashboard(WebDriver driver)
+	{
+		this.driver = driver;
+		PageFactory.initElements(driver, this);
+		wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+	}
+	
+	@FindBy(xpath="//div[text()=' Login ']")
+	WebElement  LoginToastText;
+	
+	@FindBy(xpath="//div[text()='Login Successfully']")
+	WebElement  LoginSuccessfullymsg;
+	
+	@FindBy(xpath="//timesicon[contains(@class,'p-toast-close-icon')]//*[name()='svg']")
+	WebElement  CancelLoginToast;
+	
+	public void valid_Toast()
+    {
+    	wait.until(ExpectedConditions.visibilityOf(LoginToastText));
+    	Assert.assertTrue(LoginToastText.isDisplayed(), "Login toast is not displayed");
+    	Assert.assertTrue(LoginSuccessfullymsg.isDisplayed(), "Login Successfully msg toast is not displayed");
+    	Assert.assertTrue(CancelLoginToast.isDisplayed(), "Cancel Login Toast is not displayed");
+    	CancelLoginToast.click();
+    }
+
+}
