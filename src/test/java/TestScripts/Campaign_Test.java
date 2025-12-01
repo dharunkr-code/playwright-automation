@@ -6,7 +6,6 @@ import POM_Class.*;
 import org.openqa.selenium.WindowType;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
@@ -14,18 +13,18 @@ import GenericUtility.Base;
 public class Campaign_Test extends Base{
 	LoginScreen login;
 	Campaign_Menus Cam_Menu;
-	Campaign1_Dashboard Cam_Dash;
-	Campaign1 Camp;
+	Campaign1_Dashboard Camp1_Dash;
+	Campaign1 Camp1;
     Campaign2 Camp2;
     WindowHandling Wind_Handle;
+    Campaign2_Dashboard Camp2_Dash;
 	
-	@Parameters({"username", "password"})
 	@BeforeClass
-    public void loginTo(String username, String password) {
+    public void loginTo() {
 		login = new LoginScreen(driver);
-        login.login(username, password);
-        Cam_Dash = new Campaign1_Dashboard(driver);
-        Cam_Dash.valid_Toast();
+		login.login(ConfigReader.get("Buzzuser3"), ConfigReader.get("Password"));
+        Camp1_Dash = new Campaign1_Dashboard(driver);
+        Camp1_Dash.valid_Toast();
         Wind_Handle =  new WindowHandling(driver);
         
     }
@@ -33,94 +32,119 @@ public class Campaign_Test extends Base{
     @BeforeMethod
     public void init() {
         Cam_Menu = new Campaign_Menus(driver);
-        Camp = new Campaign1(driver);
+        Camp1 = new Campaign1(driver);
         Camp2 = new Campaign2(driver);;
     }
-
+    
     @Test(priority = 1)
+    public void SelectRole_Verifymenus()
+	{
+	Camp1_Dash.SelectRole("Marketing");
+	Cam_Menu.MenuCount(3);
+	Cam_Menu.VisibilityofProfilemenu3();
+	}
+
+    @Test(priority = 2)
     public void Navigation() {
     	Cam_Menu.Click_Campaign_Management();
     	Cam_Menu.Click_Campaign();
     }
     
-    @Test(priority = 2)
-    public void New() {
-    	Camp.ClickNewCampaign();
-    	Camp.ClickCampaignsBreadgrums();
-    }
-    
     @Test(priority = 3)
-    public void Approved() {
-    	Camp.ClickApprovedRecordStatuscard();
-    	Camp.Searchrecord("Dharun");
-    	Camp.ClickRecord1();
-    	Camp.ClickStatus();
-    	Camp.ClickDetailedRecordsQuicklink();
-    	Camp.DetailedRecordsPOPUPisdisplayed();
-    	Camp.CloseDetailedRecordsPOPUP();
-    	Camp.ClickMoreStatsQuicklink();
-    	Camp.ClickReports();
-    	Camp.ClickCampaignsBreadgrums();
+    public void New() {
+    	Camp1.ClickNewCampaign();
+    	Camp1.NewCampaignDetails("Customer", "Email");
+    	Camp1.ClickSubmit("YesConfirmButton");
+    	Camp1.ValidateSuccessToast();
     }
     
     @Test(priority = 4)
-    public void Approved_Modify() {
-    	Camp.ClickRecord1();
-    	Camp.ClickModifyButton();
-    	Camp.ClickCampaignsBreadgrums();
+    public void Approved() {
+    	Camp1.ClickApprovedRecordStatuscard();
+    	Camp1.Searchrecord("Dharun");
+    	Camp1.ClickRecord1();
+    	Camp1.ClickStatus();
+    	Camp1.ClickDetailedRecordsQuicklink();
+    	Camp1.DetailedRecordsPOPUPisdisplayed();
+    	Camp1.CloseDetailedRecordsPOPUP();
+    	Camp1.ClickMoreStatsQuicklink();
+    	Camp1.ClickReports();
+    	Camp1.ClickCampaignsBreadgrums();
     }
     
     @Test(priority = 5)
+    public void Approved_Modify() {
+    	Camp1.ClickRecord1();
+    	Camp1.ClickModifyButton();
+    	Camp1.ClickCampaignsBreadgrums();
+    }
+    
+    @Test(priority = 6)
     public void Pagination1() throws Exception{
-    	Camp.ClickPaginationRight();
-    	Camp.Clickandselect_Itemperpage(1);
+    	Camp1.ClickPaginationRight();
+    	Camp1.Clickandselect_Itemperpage(1);
     }
     
     //Pending
-    @Test(priority = 6)
+    @Test(priority = 7)
     public void Pending() {
-    	Camp.ClickPendingRecordsStatuscard();
-    	Camp.Searchrecord("Dharun");
-    	Camp.ClickRecord1();
-    	Camp.ClickStatus();
-    	Camp.ClickDetailedRecordsQuicklink();
-    	Camp.DetailedRecordsPOPUPisdisplayed();
-    	Camp.CloseDetailedRecordsPOPUP();
-    	Camp.ClickMoreStatsQuicklink();
-    	Camp.ClickReports();
-    	Camp.ClickCampaignsBreadgrums();
+    	Camp1.ClickPendingRecordsStatuscard();
+    	Camp1.Searchrecord("Dharun");
+    	Camp1.ClickRecord1();
+    	Camp1.ClickStatus();
+    	Camp1.ClickDetailedRecordsQuicklink();
+    	Camp1.DetailedRecordsPOPUPisdisplayed();
+    	Camp1.CloseDetailedRecordsPOPUP();
+    	Camp1.ClickMoreStatsQuicklink();
+    	Camp1.ClickReports();
+    	Camp1.ClickCampaignsBreadgrums();
     }
     
-    @Test(priority = 7)
-    public void Pagination11() throws Exception{
-    	Camp.ClickPendingRecordsStatuscard();
-    	Camp.ClickPaginationRight();
-    	Camp.Clickandselect_Itemperpage(1);
-    }
-
     @Test(priority = 8)
-    public void WindowHandle()
-    {
-        String url = ConfigReader.get("app.url");
-        Wind_Handle.createNewWindow(WindowType.TAB);
-        driver.get(url);
-
+    public void Pagination11() throws Exception{
+    	Camp1.ClickPendingRecordsStatuscard();
+    	Camp1.ClickPaginationRight();
+    	Camp1.Clickandselect_Itemperpage(1);
     }
-
 
     @Test(priority = 9)
+    public void WindowHandle()
+    {
+    	String url = ConfigReader.get("app.url");
+    	Wind_Handle.createNewWindow(WindowType.TAB);
+    	driver.get(url);
+    	
+    }
+    
+    @Test(priority = 10)
+    public void login2() {
+    	login.login(ConfigReader.get("Buzzuser4"), ConfigReader.get("Password"));
+    	Camp2_Dash = new Campaign2_Dashboard(driver);
+    	Camp2_Dash.valid_Toast();
+    }
+    
+    @Test(priority = 11)
+    public void SelectRole_Verifymenus2()
+	{
+	Camp1_Dash.SelectRole("Marketing");
+	Cam_Menu.MenuCount(3);
+	Cam_Menu.VisibilityofProfilemenu4();
+	}
+
+    @Test(priority = 12)
     public void Navigation2() {
         Cam_Menu.Click_Campaign_Management();
         Cam_Menu.Click_Campaign();
     }
 
-    @Test(priority = 10)
+    @Test(priority = 13)
     public void New2() {
         Camp2.ClickNewCampaign();
-        Camp2.ClickCampaignsBreadgrums();
+        Camp2.NewCampaignDetails("Customer", "Email");
+    	Camp2.Clickcancelbutton("YesConfirmButton");
     }
 
-    @Test(priority = 11)
+    @Test(priority = 14)
     public void Approved2() {
         Camp2.ClickApprovedRecordStatuscard();
         Camp2.Searchrecord("Dharun");
@@ -134,21 +158,21 @@ public class Campaign_Test extends Base{
         Camp2.ClickCampaignsBreadgrums();
     }
 
-    @Test(priority = 12)
+    @Test(priority = 15)
     public void Approved_Modify2() {
         Camp2.ClickRecord1();
         Camp2.ClickModifyButton();
         Camp2.ClickCampaignsBreadgrums();
     }
 
-    @Test(priority = 13)
+    @Test(priority = 16)
     public void Pagination2() throws Exception {
         Camp2.ClickPaginationRight();
         Camp2.Clickandselect_Itemperpage(1);
 
     }
     //Pending
-    @Test(priority = 14)
+    @Test(priority = 17)
     public void Pending2() {
         Camp2.ClickPendingRecordsStatuscard();
         Camp2.Searchrecord("Dharun");
@@ -160,9 +184,33 @@ public class Campaign_Test extends Base{
         Camp2.ClickMoreStatsQuicklink();
         Camp2.ClickReports();
         Camp2.ClickCampaignsBreadgrums();
+        Camp2.ClickPendingRecordsStatuscard();
+      //Reject
+        try {
+            if (Camp2.PassReject().isDisplayed()) {
+            	Camp2.ClickRejectButton();
+            	Camp2.VerifyApproveStatusButtonReject();
+            	Camp2.VerifyRejectToast();
+            	Camp2.ClickPendingRecordsStatuscard();
+            	Camp2.ClickRecord1();
+            }
+        } catch (Exception e) {
+           
+        }
+
+        //Approved
+        try {
+            if (Camp2.PassApprove().isDisplayed()) {
+            	Camp2.ClickApproveButton();
+            	Camp2.VerifyApproveStatusButtonApprove();
+            	Camp2.VerifyApproveToast();
+            }
+        } catch (Exception e) {
+           
+        }   
     }
 
-    @Test(priority = 15)
+    @Test(priority = 18)
     public void Pagination22() throws Exception{
         Camp2.ClickPendingRecordsStatuscard();
         Camp2.ClickPaginationRight();

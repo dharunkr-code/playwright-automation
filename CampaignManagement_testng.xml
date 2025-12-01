@@ -1,29 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Suite">
-  <test thread-count="5" name="User3Login">
-        <parameter name="username" value="Buzzuser3"/>
-        <parameter name="password" value="Password@123"/>
+  <test thread-count="5" name="User">
     <classes>
       <class name="TestScripts.LoginScreenTest"/>
-      <class name="TestScripts.Profile_Test"/>
+      <class name="TestScripts.Profile_CampTest"/>
       <class name="TestScripts.Campaign_DashboardTest"/>
       <class name="TestScripts.CampaignGroups_Test"/>
       <class name="TestScripts.Campaign_Test"/>
-      <class name="TestScripts.AboutUS_Test"/>
-    </classes>
-  </test> <!-- Test -->
-  
-  <test thread-count="5" name="User4Login">
-        <parameter name="username" value="Buzzuser4"/>
-        <parameter name="password" value="Password@123"/>
-    <classes>
-      <class name="TestScripts.LoginScreenTest"/>
-      <class name="TestScripts.Profile_Test"/>
-      <class name="TestScripts.Campaign_DashboardTest"/>
-      <class name="TestScripts.CampaignGroups_Test"/>
-      <class name="TestScripts.Campaign_Test"/>
-      <class name="TestScripts.AboutUS_Test"/>
+      <class name="TestScripts.AboutUS_CampaignTest"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->

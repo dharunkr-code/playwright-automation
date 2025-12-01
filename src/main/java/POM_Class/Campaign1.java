@@ -2,6 +2,7 @@ package POM_Class;
 
 import java.time.Duration;
 
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -78,21 +79,21 @@ public class Campaign1 {
 
     //Create Forms
 
-    @FindBy(xpath = "//div[@class='main-fields three-fields-cont']//div[1]//we-input[1]//div[1]//div[1]//div[2]//input[1]")
+    @FindBy(xpath = "(//input[@type='text'])[1]")
     WebElement EntReferencenum;
 
-    @FindBy(xpath = "//div[@class='content']//div[2]//we-select[1]//div[1]//div[1]//div[2]//select[1]")
+    @FindBy(xpath = "(//select[@id='we-select'])[1]")
     WebElement Selectprocess;
 
-    @FindBy(xpath = "//div[3]//we-input[1]//div[1]//div[1]//div[2]//input[1]")
+    @FindBy(xpath = "(//input[@type='text'])[2]")
     WebElement Entcmpname;
 
-    @FindBy(xpath = "//div[4]//we-select[1]//div[1]//div[1]//div[2]//select[1]")
+    @FindBy(xpath = "(//select[@id='we-select'])[2]")
     WebElement Selectcmpcat;
 
     //Notification To Radio button
 
-    @FindBy(xpath = "//div[5]//we-radio[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
+    @FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[2]/div[1]/app-new-campaign[1]/div[1]/form[1]/div[1]/div[1]/div[5]/we-radio[1]/div[1]/div[1]/div[2]/div[1]/input[1]")
     WebElement selectcustomer;
     @FindBy(xpath = "//div[5]//we-radio[1]//div[1]//div[1]//div[2]//div[2]//input[1]")
     WebElement selectgroup;
@@ -121,9 +122,104 @@ public class Campaign1 {
     WebElement Selectnow;
     @FindBy(xpath = "//div[8]//we-radio[1]//div[1]//div[1]//div[2]//div[2]//input[1]")
     WebElement Selectlater;
+    
+    //Customer Dropdown lable
+    
+    @FindBy(xpath = "//span[text()='Customer Id']")
+    WebElement CustomeridLabel;
+    
+    @FindBy(xpath = "//span[text()='Group Id']")
+    WebElement GroupidLabel;
+    
+    @FindBy(xpath = "//div[@id='inp-cont']/input")
+    WebElement Customerid_and_Groupidsearchfield;
+    
+    @FindBy(xpath = "//span[@class='material-symbols-outlined search-icon']")
+    WebElement SearchCustomerid_and_Groupid;
+    
+    @FindBy(xpath = "//div[contains(@class, 'p-dialog-content ng-star-inserted')]")
+    WebElement popup;
+    
+    @FindBy(xpath = "//span[text()='close']")
+    WebElement CloseSearchCustomerid_and_Groupid_popup;
+  
+    @FindBy(xpath = "//div[@class='config-section ng-star-inserted']")
+    WebElement Container;
 
-
-
+    @FindBy(xpath = "//span[text()='Email Configuration']")
+    WebElement ContainerEmailText;
+  
+    //Email Configuration
+    @FindBy(xpath = "(//select[@id='we-select'])[3]")
+    WebElement Language_dropdown;
+    
+    @FindBy(xpath = "(//select[@id='we-select'])[4]")
+    WebElement Emailtheme_dropdown;
+    
+    @FindBy(xpath = "//div[@class='config-section ng-star-inserted']//div[3]//we-input[1]//div[1]//div[1]//div[2]//input[1]")
+    WebElement FromEmail;
+    
+    @FindBy(xpath = "//div[4]//we-input[1]//div[1]//div[1]//div[2]//input[1]")
+    WebElement Emailsubject;
+    
+    @FindBy(xpath = "//button[normalize-space()='Email Identifier']")
+    WebElement EmailIdentifier;
+  
+    @FindBy(xpath = "//button[normalize-space()='Meso me shume mbi ofertat']")
+    WebElement Emailclick;
+    
+    
+//-----------------------------Submit
+    
+    @FindBy(xpath = "//span[text()='Submit']")
+    WebElement Submitbutton;
+    
+    @FindBy(xpath = "//div[contains(@class, 'p-dialog-content ng-star-inserted')]")
+    WebElement Submitpopup;
+    
+    @FindBy(xpath = "//img[@src='assets/images/positive-confirmation.svg']")
+    WebElement PositiveConfirmationIcon;
+    
+    @FindBy(xpath = "//span[text()='Affirmation']")
+    WebElement Affirmationtext;
+    
+    @FindBy(xpath = "//span[text()='Do you wish to proceed?']")
+    WebElement Doyouwishtoproceedtext;
+    
+    @FindBy(xpath = "//button[text()='No, Go Back']")
+    WebElement NoGoBackButton;
+  
+    @FindBy(xpath = "//button[text()='Yes, Confirm']")
+    WebElement YesConfirmButton;
+    
+    //success toast
+    
+    
+    @FindBy(xpath = "//div[contains(@class, 'p-toast-message-content ng-star-inserted')]")
+    WebElement Toast;
+    
+    @FindBy(xpath = "//div[text()=' Created ']")
+    WebElement Successtext;
+    
+    @FindBy(xpath = "//div[text()='Campaign Created']")
+    WebElement GroupCreatedtext;
+  
+    @FindBy(xpath = "//checkicon[contains(@class,'p-component p-iconwrapper')]//*[name()='svg']")
+    WebElement Tickicon;
+    
+    @FindBy(xpath = "//timesicon[contains(@class, 'p-component p-iconwrapper ')]//*[name()='svg']")
+    WebElement Canceltoasticon;
+    
+    //----------------------Cancel
+    
+    @FindBy(xpath = "//span[text()='Cancel']")
+    WebElement Cancelbutton;
+    
+    @FindBy(xpath = "//div[contains(@class, 'p-dialog-content ng-star-inserted')]")
+    WebElement cancelpopup;
+    
+    @FindBy(xpath = "//img[@src='assets/images/negative-confirmation.svg']")
+    WebElement NegativeConfirmationIcon;
 
 
 
@@ -136,6 +232,187 @@ public class Campaign1 {
 		Assert.assertTrue(NewCampaign.isDisplayed(),"New Campaign button is not displayed");
 		NewCampaign.click();
 	}
+	
+	public void NewCampaignDetails(String NotificationTo, String Notificationchannel)
+	{
+		wait.until(ExpectedConditions.visibilityOf(EntReferencenum));
+		Assert.assertTrue(EntReferencenum.isDisplayed(),"Reference number field is not displayed");
+		EntReferencenum.sendKeys("BN2399");
+		wait.until(ExpectedConditions.visibilityOf(Selectprocess));
+		Assert.assertTrue(Selectprocess.isDisplayed(),"Selectprocess dropdown is not displayed");
+		if(Selectprocess.isEnabled())
+		{
+			Select s = new Select(Selectprocess);
+			s.selectByContainsVisibleText("Initiated");
+			Assert.assertEquals(Selectprocess.getText().trim(), "Initiated", "The selected option is not displayed for process field");
+		}
+		else {
+			
+		}
+		wait.until(ExpectedConditions.visibilityOf(Entcmpname));
+		Assert.assertTrue(Entcmpname.isDisplayed(),"campaign name is not displayed");
+		Entcmpname.sendKeys("IT Hike process info");
+		wait.until(ExpectedConditions.visibilityOf(Selectcmpcat));
+		Assert.assertTrue(Selectcmpcat.isDisplayed(),"campaign Category field is not displayed");
+		if(Selectcmpcat.isEnabled())
+		{
+			Select ss = new Select(Selectcmpcat);
+			ss.selectByContainsVisibleText("Insurance Campaign");
+			//Assert.assertEquals(Selectcmpcat.getText().trim(), "Insurance Campaign", "The selected option is not displayed for campaign category");
+		}
+		else {
+			
+		}
+		
+		switch(NotificationTo)
+		{
+		case "Customer":
+			wait.until(ExpectedConditions.visibilityOf(selectcustomer));
+			Assert.assertTrue(selectcustomer.isDisplayed(),"selectcustomer is not displayed");
+			selectcustomer.click();
+			wait.until(ExpectedConditions.visibilityOf(CustomeridLabel));
+			Assert.assertTrue(CustomeridLabel.isDisplayed(),"Customerid Label is not displayed");
+			wait.until(ExpectedConditions.visibilityOf(Customerid_and_Groupidsearchfield));
+			Assert.assertTrue(Customerid_and_Groupidsearchfield.isDisplayed(),"Customerid search field is not displayed");
+			Customerid_and_Groupidsearchfield.sendKeys("Dharun", Keys.ENTER);
+			wait.until(ExpectedConditions.visibilityOf(SearchCustomerid_and_Groupid));
+			Assert.assertTrue(SearchCustomerid_and_Groupid.isDisplayed(),"SearchCustomerid_and_Groupid is not displayed");
+			SearchCustomerid_and_Groupid.click();
+			wait.until(ExpectedConditions.visibilityOf(popup));
+			Assert.assertTrue(popup.isDisplayed(),"popup is not displayed");
+			wait.until(ExpectedConditions.visibilityOf(CloseSearchCustomerid_and_Groupid_popup));
+			Assert.assertTrue(CloseSearchCustomerid_and_Groupid_popup.isDisplayed(),"CloseSearchCustomerid_and_Groupid_popup is not displayed");
+			CloseSearchCustomerid_and_Groupid_popup.click();
+			break;
+			
+		case "Group":
+			wait.until(ExpectedConditions.visibilityOf(selectgroup));
+			Assert.assertTrue(selectgroup.isDisplayed(),"selectcustomer is not displayed");
+			selectgroup.click();
+			wait.until(ExpectedConditions.visibilityOf(GroupidLabel));
+			Assert.assertTrue(GroupidLabel.isDisplayed(),"Groupid Label is not displayed");
+			wait.until(ExpectedConditions.visibilityOf(Customerid_and_Groupidsearchfield));
+			Assert.assertTrue(Customerid_and_Groupidsearchfield.isDisplayed(),"Groupidsearch field is not displayed");
+			Customerid_and_Groupidsearchfield.sendKeys("Dharun", Keys.ENTER);
+			break;
+			
+		default:
+			break;
+		}
+		//Notification control
+		switch(Notificationchannel)
+		{
+		case "Email":
+			wait.until(ExpectedConditions.visibilityOf(Selectemail));
+			Assert.assertTrue(Selectemail.isDisplayed(),"Email radio button is not displayed");
+			Selectemail.click();
+			wait.until(ExpectedConditions.visibilityOf(Container));
+			Assert.assertTrue(Container.isDisplayed(),"Container is not displayed");
+			wait.until(ExpectedConditions.visibilityOf(ContainerEmailText));
+			Assert.assertTrue(ContainerEmailText.isDisplayed(),"Container EmailText is not displayed");
+			//Enter Details
+			wait.until(ExpectedConditions.visibilityOf(Language_dropdown));
+			Assert.assertTrue(Language_dropdown.isDisplayed(),"Language dropdown is not displayed");
+			Select s = new Select(Language_dropdown);
+			s.selectByVisibleText("English");
+			wait.until(ExpectedConditions.visibilityOf(Emailtheme_dropdown));
+			Assert.assertTrue(Emailtheme_dropdown.isDisplayed(),"Emailtheme dropdown is not displayed");
+			Select ss = new Select(Emailtheme_dropdown);
+			ss.selectByVisibleText("Current Account Theme");
+			wait.until(ExpectedConditions.visibilityOf(FromEmail));
+			Assert.assertTrue(FromEmail.isDisplayed(),"From Email field is not displayed");
+			FromEmail.sendKeys("dharunprasad.kr@wecodee.com");
+			wait.until(ExpectedConditions.visibilityOf(Emailsubject));
+			Assert.assertTrue(Emailsubject.isDisplayed(),"Emailsubject field is not displayed");
+			Emailsubject.sendKeys("Demo");
+			wait.until(ExpectedConditions.visibilityOf(EmailIdentifier));
+			Assert.assertTrue(EmailIdentifier.isDisplayed(),"EmailIdentifier button is not displayed");
+			EmailIdentifier.click();
+			wait.until(ExpectedConditions.visibilityOf(Emailclick));
+			Assert.assertTrue(Emailclick.isDisplayed(),"Emailclick button is not displayed");
+			Emailclick.click();
+			
+		default:
+			break;	
+		}
+		
+	}
+	
+	public void ClickSubmit(String Choose)
+	{
+		wait.until(ExpectedConditions.visibilityOf(Submitbutton));
+		Assert.assertTrue(Submitbutton.isDisplayed(),"Submitbutton is not displayed");
+		Submitbutton.click();
+		wait.until(ExpectedConditions.visibilityOf(Submitpopup));
+		Assert.assertTrue(Submitpopup.isDisplayed(),"Submitpopup is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(PositiveConfirmationIcon));
+		Assert.assertTrue(PositiveConfirmationIcon.isDisplayed(),"PositiveConfirmationIcon is not displayed");
+		switch(Choose)
+		{
+		case "NoGoBackButton":
+			wait.until(ExpectedConditions.visibilityOf(NoGoBackButton));
+			Assert.assertTrue(NoGoBackButton.isDisplayed(),"NoGoBackButton is not displayed");
+			NoGoBackButton.click();
+			break;
+			
+		case "YesConfirmButton":
+			wait.until(ExpectedConditions.visibilityOf(YesConfirmButton));
+			Assert.assertTrue(YesConfirmButton.isDisplayed(),"YesConfirmButton is not displayed");
+			YesConfirmButton.click();
+			break;	
+			
+		default:
+	        Assert.fail("Invalid option passed: " + Choose);	
+		}
+	}
+	
+	public void ValidateSuccessToast()
+	{
+		wait.until(ExpectedConditions.visibilityOf(Toast));
+		Assert.assertTrue(Toast.isDisplayed(),"Toast is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Successtext));
+		Assert.assertTrue(Successtext.isDisplayed(),"Successtext is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(GroupCreatedtext));
+		Assert.assertTrue(GroupCreatedtext.isDisplayed(),"GroupCreatedtext is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Tickicon));
+		Assert.assertTrue(Tickicon.isDisplayed(),"Tickicon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Canceltoasticon));
+		Assert.assertTrue(Canceltoasticon.isDisplayed(),"Canceltoasticon is not displayed");
+		Canceltoasticon.click();
+	}
+	
+	
+	public void Clickcancelbutton(String Choose)
+	{
+		wait.until(ExpectedConditions.visibilityOf(Cancelbutton));
+		Assert.assertTrue(Cancelbutton.isDisplayed(),"Cancelbutton is not displayed");
+		Cancelbutton.click();
+		wait.until(ExpectedConditions.visibilityOf(cancelpopup));
+		Assert.assertTrue(cancelpopup.isDisplayed(),"cancelpopup is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(NegativeConfirmationIcon));
+		Assert.assertTrue(NegativeConfirmationIcon.isDisplayed(),"NegativeConfirmationIcon is not displayed");
+		switch(Choose)
+		{
+		case "NoGoBackButton":
+			wait.until(ExpectedConditions.visibilityOf(NoGoBackButton));
+			Assert.assertTrue(NoGoBackButton.isDisplayed(),"NoGoBackButton is not displayed");
+			NoGoBackButton.click();
+			break;
+			
+		case "YesConfirmButton":
+			wait.until(ExpectedConditions.visibilityOf(YesConfirmButton));
+			Assert.assertTrue(YesConfirmButton.isDisplayed(),"YesConfirmButton is not displayed");
+			YesConfirmButton.click();
+			wait.until(ExpectedConditions.urlContains("/campaign-groups/list"));
+			Assert.assertTrue(driver.getCurrentUrl().contains("/campaign-groups/list"),
+			        "User not navigated to campaign-groups list!");
+			break;	
+			
+		default:
+	        Assert.fail("Invalid option passed: " + Choose);	
+		}
+	}
+	
 	
 	public void ClickApprovedRecordStatuscard()
 	{
