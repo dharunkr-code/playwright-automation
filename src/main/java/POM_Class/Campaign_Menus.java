@@ -1,6 +1,7 @@
 package POM_Class;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,50 +22,66 @@ public class Campaign_Menus {
 		wait = new WebDriverWait(driver, Duration.ofSeconds(40));
 }
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='dashboard']")
+	@FindBy(xpath = "//div[@class='family ng-star-inserted']")
+	List<WebElement> Menus;
+	
+	@FindBy(xpath = "//span[text()='dashboard']")
 	WebElement Dashboardicon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//a[@class='custom-design-menu menuNav flex items-center w-full rounded-md transition hover:bg-gray-100 active bg-[#E3F2FF] ng-star-inserted']")
+	@FindBy(xpath = "//span[text()='Dashboard']")
 	WebElement Dashboard;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='switch_account']")
+	@FindBy(xpath = "//span[text()='switch_account']")
 	WebElement Campaign_Managementicon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//span[@class='flex items-center']")
+	@FindBy(xpath = "//span[text()='Campaign Management']")
 	WebElement Campaign_Management;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='groups']")
+	@FindBy(xpath = "//span[text()='groups']")
 	WebElement Campaign_groupicon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//a[@class='custom-design-menu menuNav relative flex items-center px-2 py-1 rounded-md hover:bg-gray-100 transition sub-active font-semibold text-blue-600']")
+	@FindBy(xpath = "//div[text()='Campaign Groups']")
 	WebElement Campaign_group;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='campaign']")
+	@FindBy(xpath = "//span[text()='campaign']")
 	WebElement Campaignicon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//a[@class='menuNav relative flex items-center px-2 py-1 rounded-md hover:bg-gray-100 transition']")
+	@FindBy(xpath = "//div[text()='Campaign']")
 	WebElement Campaign;
 	
-	@FindBy(xpath = "(//a[text()=' About Us '])[1]")
+	@FindBy(xpath = "//span[text()='About Us']")
 	WebElement aboutus;
 	
 	@FindBy(xpath = "//img[@alt='Profile']")
 	WebElement ProfilePhoto;
 	
-	@FindBy(xpath = "//div[@class='menu-wrapper']//div[1]//div[2]//button[1]//span[1]//span[normalize-space()='BUZZUSER3']")
-	WebElement Profilename;
+	@FindBy(xpath = "//span[text()='BUZZUSER3']")
+	WebElement Profilename3;
+	
+	@FindBy(xpath = "//span[text()='BUZZUSER4']")
+	WebElement Profilename4;
 	
 	@FindBy(xpath = "//span[normalize-space()='buzzuser3@wecodee.com']")
-	WebElement Profileemail;
+	WebElement Profileemail3;
 	
-	@FindBy(xpath = "//i[@class='material-symbols-outlined icon-filled']")
+	@FindBy(xpath = "//span[normalize-space()='buzzuser4@wecodee.com']")
+	WebElement Profileemail4;
+	
+	@FindBy(xpath = "//i[text()='mode_edit']")
 	WebElement ProfileEditicon;
 	
-	@FindBy(xpath = "//div[@class='menu-wrapper']//div[1]//div[2]//button[1]//*[name()='svg']//*[name()='path' and contains(@d,'M12.472 6.')]")
+	@FindBy(xpath = "//i[text()='logout']")
 	WebElement Signouticon;
 	
-	@FindBy(xpath = "//div[@class='menu-wrapper']//div[1]//div[2]//button[1]//span[1]")
+	@FindBy(xpath = "//span[text()='Sign Out']")
 	WebElement Signout;
+	
+	public void MenuCount(int num)
+	{
+		wait.until(ExpectedConditions.visibilityOfAllElements(Menus));
+		int count = Menus.size();
+		Assert.assertEquals(count, num, "The Campaign menu counts are not matched");
+	}
 	
 	public void Click_Dashboard()
 	{
@@ -92,8 +109,8 @@ public class Campaign_Menus {
 		Assert.assertTrue(Campaign_groupicon.isDisplayed(),"Campaign group icon is not displayed");
 		wait.until(ExpectedConditions.visibilityOf(Campaign_group));
 		Campaign_group.click();
-		wait.until(ExpectedConditions.urlContains("campaign-groups/list"));
-		Assert.assertTrue(driver.getCurrentUrl().contains("campaign-groups/list"),
+		wait.until(ExpectedConditions.urlContains("/campaign-groups/list"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/campaign-groups/list"),
 		        "User not navigated to Campaign group list!");
 	}
 	
@@ -117,14 +134,26 @@ public class Campaign_Menus {
 		        "User not navigated to aboutus!");
 	}
 	
-	public void VisibilityofProfilemenu()
+	public void VisibilityofProfilemenu3()
 	{
 		wait.until(ExpectedConditions.visibilityOf(ProfilePhoto));
 		Assert.assertTrue(ProfilePhoto.isDisplayed(),"Profile Photo is not displayed");
-		wait.until(ExpectedConditions.visibilityOf(Profilename));
-		Assert.assertTrue(Profilename.isDisplayed(),"Profile name is not displayed");
-		wait.until(ExpectedConditions.visibilityOf(Profileemail));
-		Assert.assertTrue(Profileemail.isDisplayed(),"Profile email is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Profilename3));
+		Assert.assertTrue(Profilename3.isDisplayed(),"Profile name is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Profileemail3));
+		Assert.assertTrue(Profileemail3.isDisplayed(),"Profile email is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(ProfileEditicon));
+		Assert.assertTrue(ProfileEditicon.isDisplayed(),"Profile Edit icon is not displayed");
+	}
+	
+	public void VisibilityofProfilemenu4()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ProfilePhoto));
+		Assert.assertTrue(ProfilePhoto.isDisplayed(),"Profile Photo is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Profilename4));
+		Assert.assertTrue(Profilename4.isDisplayed(),"Profile name is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Profileemail4));
+		Assert.assertTrue(Profileemail4.isDisplayed(),"Profile email is not displayed");
 		wait.until(ExpectedConditions.visibilityOf(ProfileEditicon));
 		Assert.assertTrue(ProfileEditicon.isDisplayed(),"Profile Edit icon is not displayed");
 	}

@@ -1,6 +1,7 @@
 package POM_Class;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,6 +22,12 @@ public class Ntf2_Dashboard {
 		wait = new WebDriverWait(driver, Duration.ofSeconds(40));
 	}
 	
+	@FindBy(xpath="//div[@class='role-dropdown-cont']")
+	WebElement  RolesDropdown;
+	
+	@FindBy(xpath="//div[@class='each-opt ng-star-inserted']")
+	List<WebElement>  DropdownoptionList;
+	
 	@FindBy(xpath="//div[text()=' Login ']")
 	WebElement  LoginToastText;
 	
@@ -38,5 +45,27 @@ public class Ntf2_Dashboard {
     	Assert.assertTrue(CancelLoginToast.isDisplayed(), "Cancel Login Toast is not displayed");
     	CancelLoginToast.click();
     }
+	
+	public void SelectRole(String Role)
+	{
+		wait.until(ExpectedConditions.visibilityOf(RolesDropdown));
+    	Assert.assertTrue(RolesDropdown.isDisplayed(), "Roles Dropdown is not displayed");
+    	RolesDropdown.click();
+
+        boolean isFound = false;
+
+        for (WebElement opt : DropdownoptionList)
+        {
+            if (opt.getText().trim().contains(Role))
+            {
+                opt.click(); 
+                isFound = true;
+                break;
+            }
+        }
+    	wait.until(ExpectedConditions.visibilityOf(RolesDropdown));
+    	Assert.assertTrue(RolesDropdown.isDisplayed(), "Roles Dropdown is not displayed after selecting a option");
+    	Assert.assertTrue(RolesDropdown.getText().contains(Role), "The selected option  is not displayed");
+	}
 
 }

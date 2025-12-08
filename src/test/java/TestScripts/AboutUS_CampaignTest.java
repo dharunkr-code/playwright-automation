@@ -6,24 +6,24 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
+import GenericUtility.ConfigReader;
 import POM_Class.AboutUS;
 import POM_Class.Campaign1_Dashboard;
 import POM_Class.Campaign_Menus;
 import POM_Class.LoginScreen;
 
-public class AboutUS_Test extends Base{
+public class AboutUS_CampaignTest extends Base{
 	LoginScreen login;
 	Campaign_Menus Cam_Menu;
-	Campaign1_Dashboard Cam_Dash;
+	Campaign1_Dashboard Camp1_Dash;
 	AboutUS aboutus;
 	
-	@Parameters({"username", "password"})
 	@BeforeClass
-    public void loginTo(String username, String password) {
+    public void loginTo() {
 		login = new LoginScreen(driver);
-		login.login(username, password);
-        Cam_Dash = new Campaign1_Dashboard(driver);
-        Cam_Dash.valid_Toast();
+		login.login(ConfigReader.get("Buzzuser3"), ConfigReader.get("Password"));
+		Camp1_Dash = new Campaign1_Dashboard(driver);
+		Camp1_Dash.valid_Toast();
         
     }
 
@@ -34,11 +34,19 @@ public class AboutUS_Test extends Base{
     }
     
     @Test(priority = 1)
+    public void SelectRole_Verifymenus()
+	{
+	Camp1_Dash.SelectRole("Marketing");
+	Cam_Menu.MenuCount(3);
+	Cam_Menu.VisibilityofProfilemenu3();
+	}
+    
+    @Test(priority = 2)
     public void Navigation() {
     	Cam_Menu.Click_aboutus();
     }
     
-    @Test(priority = 2)
+    @Test(priority = 3)
     public void Aboutuspopup() {
     	aboutus.AboutusPOPUPisdisplayed();
     	aboutus.AboutusPOPUPTextisdisplayed();
