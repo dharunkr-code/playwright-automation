@@ -37,6 +37,16 @@ public class Admin1_AppProperties {
 	@FindBy(xpath="//span[text()='New Properties']")
 	WebElement  NewProperties;
 	
+	//New----------------
+	
+	@FindBy(xpath="//span[text()='Property Name']/parent::label/parent::div/following-sibling::div/input")
+	WebElement  PropertyName;
+	
+	@FindBy(xpath="//span[text()='Property Value']/parent::label/parent::div/following-sibling::div/input")
+	WebElement  PropertyValue;
+	
+	//---------------------
+	
 	@FindBy(xpath="//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='content']/div[@class='content-main']/app-list-app-properties[@class='ng-star-inserted']/div[@id='list-app-properties']/div[@id='records-cont']/we-section/div[@id='we-section']/div[@class='section-cont']/div[1]")
 	WebElement  Record1;
 	
@@ -63,6 +73,16 @@ public class Admin1_AppProperties {
 		wait.until(ExpectedConditions.visibilityOf(NewProperties));
 		Assert.assertTrue(NewProperties.isDisplayed(),"NewProperties button is not displayed");
 		NewProperties.click();
+	}
+	
+	public void NewPropertiesDetails()
+	{
+		wait.until(ExpectedConditions.visibilityOf(PropertyName));
+		Assert.assertTrue(PropertyName.isDisplayed(),"PropertyName field is not displayed");
+		PropertyName.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(PropertyValue));
+		Assert.assertTrue(PropertyValue.isDisplayed(),"PropertyValue field is not displayed");
+		PropertyValue.sendKeys("1");
 	}
 	
 	public void ClickApprovedRecordStatuscard()

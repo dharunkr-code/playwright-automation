@@ -8,6 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
@@ -21,6 +22,51 @@ public class Common_Methods {
 		PageFactory.initElements(driver, this);
 		wait = new WebDriverWait(driver, Duration.ofSeconds(50));
 	}
+	
+	//Approve and Reject
+	
+	//Checker
+	
+		@FindBy(xpath="//i[@class='material-symbols-outlined icon-styles icon-filled'][normalize-space()='verified']")
+		WebElement  ApproveButtonicon;
+		
+		@FindBy(xpath="//span[text()='Approve']")
+		WebElement  ApproveButtonText;
+		
+		@FindBy(xpath="//checkicon[contains(@class, 'p-component p-iconwrapper')]//*[name()='svg']")
+		WebElement  ApproveToasticon;
+		
+		@FindBy(xpath="//div[text()=' Approved ']")
+		WebElement  ApproveToasttext;
+		
+		@FindBy(xpath="//div[text()='This record has been approved']")
+		WebElement  ApproveToastmsg;
+		
+		@FindBy(xpath="//timesicon[contains(@class, 'p-component p-iconwrapper')]//*[name()='svg']")
+		WebElement  CloseApproveToast;
+		
+		@FindBy(xpath="//i[normalize-space()='close']")
+		WebElement  RejectButtonicon;
+		
+		@FindBy(xpath="//span[text()='Reject']")
+		WebElement  RejectButtonText;
+		
+		@FindBy(xpath="//timescircleicon[contains(@class, 'p-component p-iconwrapper ng-tns-')]//*[name()='svg']")
+		WebElement  RejectToasticon;
+		
+		@FindBy(xpath="//div[text()=' Rejected ']")
+		WebElement  RejectToasttext;
+		
+		@FindBy(xpath="//div[text()='This record has been rejected']")
+		WebElement  RejectToastmsg;
+		
+		@FindBy(xpath="//timesicon[contains(@class, 'p-component p-iconwrapper')]//*[name()='svg']")
+		WebElement  CloseRejectToast;
+
+		@FindBy(xpath="//div[@class='fields']//div[1]//span[2]")
+		WebElement  ApproveStatusbutton;
+			
+		//---------------------------------------
 	
 	@FindBy(xpath = "//span[text()='Submit']")
     WebElement Submitbutton;
@@ -68,6 +114,96 @@ public class Common_Methods {
     
     @FindBy(xpath = "//img[@src='assets/images/negative-confirmation.svg']")
     WebElement NegativeConfirmationIcon;
+    
+    //--------------popup
+    @FindBy(xpath = "//div[contains(@class, 'p-dialog-content ng-star-inserted')]")
+    WebElement popup;
+    
+    @FindBy(xpath = "//span[text()='close']")
+    WebElement closepopup;
+  
+  
+    
+    //Approve and reject
+    
+    public WebElement PassReject()
+	{
+		return RejectButtonText;
+	}
+	
+	public WebElement PassApprove()
+	{
+		return ApproveButtonText;
+	}
+    
+    public void ClickRejectButton()
+	{
+		wait.until(ExpectedConditions.visibilityOf(RejectButtonicon));
+		Assert.assertTrue(RejectButtonicon.isDisplayed(),"Reject Button icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(RejectButtonText));
+		Assert.assertTrue(RejectButtonText.isDisplayed(),"Reject Button Text is not displayed");
+		RejectButtonText.click();
+	}
+	
+	public void VerifyApproveStatusButtonReject()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ApproveStatusbutton));
+		Assert.assertTrue(ApproveStatusbutton.isDisplayed(),"ApproveStatus button is not displayed");
+		String Reject = ApproveStatusbutton.getText();
+		Assert.assertTrue(Reject.contains("Rejected"),"ApproveStatus button is not updates as Rejected");
+	}
+	
+	public void VerifyRejectToast(String URL, String URLName)
+	{
+		wait.until(ExpectedConditions.visibilityOf(RejectToasticon));
+		Assert.assertTrue(RejectToasticon.isDisplayed(),"Reject Toast icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(RejectToasttext));
+		Assert.assertTrue(RejectToasttext.isDisplayed(),"Reject Toast text is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(RejectToastmsg));
+		Assert.assertTrue(RejectToastmsg.isDisplayed(),"Reject Toast msg is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CloseRejectToast));
+		Assert.assertTrue(CloseRejectToast.isDisplayed(),"Close Reject Toast is not displayed");
+		CloseRejectToast.click();
+		wait.until(ExpectedConditions.urlContains(URL));
+		Assert.assertTrue(driver.getCurrentUrl().contains(URL),
+		        "User not navigated to "+URLName+" list Screen!");
+	}
+	
+	public void ClickApproveButton()
+	{
+//		wait.until(ExpectedConditions.visibilityOf(ApproveButtonicon));
+//		Assert.assertTrue(ApproveButtonicon.isDisplayed(),"Approve Button icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(ApproveButtonText));
+		Assert.assertTrue(ApproveButtonText.isDisplayed(),"Approve Button Text is not displayed");
+		ApproveButtonText.click();
+	}
+	
+	public void VerifyApproveStatusButtonApprove()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ApproveStatusbutton));
+		Assert.assertTrue(ApproveStatusbutton.isDisplayed(),"ApproveStatus button is not displayed");
+		String Reject = ApproveStatusbutton.getText();
+		Assert.assertTrue(Reject.contains("Approved"),"ApproveStatus button is not updates as Approved");
+	}
+	
+	public void VerifyApproveToast(String URL, String URLName)
+	{
+		wait.until(ExpectedConditions.visibilityOf(ApproveToasticon));
+		Assert.assertTrue(ApproveToasticon.isDisplayed(),"Approve Toast icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(ApproveToasttext));
+		Assert.assertTrue(ApproveToasttext.isDisplayed(),"Approve Toast text is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(ApproveToastmsg));
+		Assert.assertTrue(ApproveToastmsg.isDisplayed(),"Approve Toast msg is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CloseApproveToast));
+		Assert.assertTrue(CloseApproveToast.isDisplayed(),"Close Approve Toast is not displayed");
+		CloseApproveToast.click();
+		wait.until(ExpectedConditions.urlContains(URL));
+		Assert.assertTrue(driver.getCurrentUrl().contains(URL),
+		        "User not navigated to "+URLName+" List Screen!");
+	}
+	
+    
+    //New
     
     public void ClickSubmit(String Choose)
 	{
@@ -144,6 +280,33 @@ public class Common_Methods {
 		default:
 	        Assert.fail("Invalid option passed: " + Choose);	
 		}
+		
 	}
+	
+	public void fileupload(WebElement fileInput)
+	{
+		String filePath = System.getProperty("user.dir") + "/src/test/resources/Email Theme.pdf.crdownload";
+	    fileInput.sendKeys(filePath);
+	}
+	
+	public Select Select(WebElement Select)
+	{
+		Select s = new Select(Select);
+		return s;
+	}
+	
+	public void popupisDisplayed()
+	{
+		wait.until(ExpectedConditions.visibilityOf(popup));
+		Assert.assertTrue(popup.isDisplayed(),"popup is not displayed");
+	}
+	
+	public void closePopup()
+	{
+		wait.until(ExpectedConditions.visibilityOf(closepopup));
+		Assert.assertTrue(closepopup.isDisplayed(),"closepopup is not displayed");
+		closepopup.click();
+	}
+	
 
 }

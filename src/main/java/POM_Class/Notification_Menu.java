@@ -1,5 +1,9 @@
 package POM_Class;
 
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -8,24 +12,27 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-import java.time.Duration;
-import java.util.List;
-
 public class Notification_Menu {
     WebDriver driver;
     WebDriverWait wait;
+    JavascriptExecutor js;
 
     public Notification_Menu(WebDriver driver)
     {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+        js = (JavascriptExecutor) driver;
     }
 //    
     //Dashboard
     
     @FindBy(xpath = "//div[@class='family ng-star-inserted']")
 	List<WebElement> Menus;
+    
+    @FindBy(xpath = "//div[@class='menu-cont']")
+	WebElement Menuscroll;
+  
 
 	@FindBy(xpath = "//span[text()='dashboard']")
 	WebElement Dashboardicon;
@@ -54,7 +61,7 @@ public class Notification_Menu {
     @FindBy(xpath = "//span[normalize-space()='notification_settings']")
     WebElement Ntfnotificationconfigurationicon;
     
-    @FindBy(xpath = "//span[normalize-space()='Notification Configuration']")
+    @FindBy(xpath = "//span[text()='Notification Configuration']")
     WebElement Ntfnotificationconfiguration;
 
     @FindBy(xpath = "//span[normalize-space()='mail_asterisk']")
@@ -75,12 +82,30 @@ public class Notification_Menu {
     @FindBy(xpath = "//div[normalize-space()='Notification Template']")
     WebElement Ntfnotificationtemplate;
 
-    @FindBy(xpath = "//span[normalize-space()='celebration']")
+    @FindBy(xpath = "//span[text()='celebration']")
     WebElement Ntfspecialdayicon;
     
-    @FindBy(xpath = "//div[normalize-space()='Special Day']")
+    @FindBy(xpath = "//div[text()='Special Day']")
     WebElement Ntfspecialday;
-
+    
+    @FindBy(xpath = "//span[normalize-space()='emoji_people']")
+    WebElement CustomerAcquisitionicon;
+    
+    @FindBy(xpath = "//span[normalize-space()='Customer Acquisition']")
+    WebElement CustomerAcquisition;
+    
+    @FindBy(xpath = "//span[normalize-space()='upload']")
+    WebElement Bulkuploadicon;
+    
+    @FindBy(xpath = "//div[normalize-space()='Bulk Upload']")
+    WebElement Bulkupload;
+    
+    @FindBy(xpath = "//span[@class='child-icon material-symbols-outlined icon-filled'][normalize-space()='manage_accounts']")
+    WebElement CustomerSourcingicon;
+    
+    @FindBy(xpath = "//div[normalize-space()='Customer Sourcing']")
+    WebElement CustomerSourcing;
+  
     @FindBy(xpath = "//span[normalize-space()='manage_accounts']")
     WebElement NtfCustomerjourneyicon;
     
@@ -105,7 +130,7 @@ public class Notification_Menu {
     @FindBy(xpath = "//div[normalize-space()='Notification Log']")
     WebElement Ntfnotificationlog;
 
-    @FindBy(xpath = "(//a[text()=' About Us '])[1]")
+    @FindBy(xpath = "//span[text()='About Us']")
     WebElement Ntfaboutus;
     
     @FindBy(xpath = "//img[@alt='Profile']")
@@ -136,7 +161,7 @@ public class Notification_Menu {
 	{
 		wait.until(ExpectedConditions.visibilityOfAllElements(Menus));
 		int count = Menus.size();
-		Assert.assertEquals(count, num, "The Campaign menu counts are not matched");
+		Assert.assertEquals(count, num, "The Notification menu counts are not matched");
 	}
 	
 	public void Click_Dashboard()
@@ -172,6 +197,8 @@ public class Notification_Menu {
 	
 	public void Click_CustomerNotifications()
 	{
+		//js.executeScript("arguments[0].scrollIntoView(true);", Ntfcustomernotificationicon);
+		js.executeScript("window.scrollBy(0, 500);");
 		wait.until(ExpectedConditions.visibilityOf(Ntfcustomernotificationicon));
 		Assert.assertTrue(Ntfcustomernotificationicon.isDisplayed(),"customer notification icon is not displayed");
 		wait.until(ExpectedConditions.visibilityOf(Ntfcustomernotification));
@@ -224,6 +251,8 @@ public class Notification_Menu {
 	
 	public void Click_SpecialDays()
 	{
+		//js.executeScript("arguments[0].scrollIntoView(true);", Ntfspecialdayicon);
+		js.executeScript("window.scrollBy(0, 500);");
 		wait.until(ExpectedConditions.visibilityOf(Ntfspecialdayicon));
 		Assert.assertTrue(Ntfspecialdayicon.isDisplayed(),"Specialday icon is not displayed");
 		wait.until(ExpectedConditions.visibilityOf(Ntfspecialday));
@@ -231,6 +260,36 @@ public class Notification_Menu {
 		wait.until(ExpectedConditions.urlContains("/special-day"));
 		Assert.assertTrue(driver.getCurrentUrl().contains("/special-day"),
 		        "User not navigated to special-day list!");
+	}
+	
+	public void Click_CustomerAcquisition()
+	{
+		wait.until(ExpectedConditions.visibilityOf(CustomerAcquisitionicon));
+		Assert.assertTrue(CustomerAcquisitionicon.isDisplayed(),"Customer Acquisition icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CustomerAcquisition));
+		CustomerAcquisition.click();
+	}
+	
+	public void Click_Bulkupload()
+	{
+		wait.until(ExpectedConditions.visibilityOf(CustomerAcquisitionicon));
+		Assert.assertTrue(CustomerAcquisitionicon.isDisplayed(),"Customer Acquisition icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CustomerAcquisition));
+		CustomerAcquisition.click();
+		wait.until(ExpectedConditions.urlContains("/bulk-upload/list"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/bulk-upload/list"),
+		        "User not navigated to bulk-upload list!");
+	}
+	
+	public void Click_CustomerSourcing()
+	{
+		wait.until(ExpectedConditions.visibilityOf(CustomerSourcingicon));
+		Assert.assertTrue(CustomerSourcingicon.isDisplayed(),"Customer Sourcing icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(CustomerSourcing));
+		CustomerSourcing.click();
+		wait.until(ExpectedConditions.urlContains("/customer-sourcing/list"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/customer-sourcing/list"),
+		        "User not navigated to customer-sourcing list!");
 	}
 	
 	public void Click_CustomerJourney()
@@ -276,6 +335,7 @@ public class Notification_Menu {
 	
 	public void Click_aboutus()
 	{
+		js.executeScript("window.scrollBy(0, 500);");
 		wait.until(ExpectedConditions.visibilityOf(Ntfaboutus));
 		Ntfaboutus.click();
 		wait.until(ExpectedConditions.urlContains("/about-us"));

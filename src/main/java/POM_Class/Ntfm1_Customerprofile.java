@@ -62,30 +62,7 @@ public class Ntfm1_Customerprofile {
 	WebElement  Itemperpage;
 	
 	
-//    @FindBy(xpath = "//span[normalize-space()='Submit']")
-//        WebElement NtfSubmit;
-//
-//    @FindBy(xpath = "//span[normalize-space()='Cancel']")
-//    WebElement Ntfcancel;
-//
-//    //Cancel alert
-//    @FindBy(xpath = "//button[@class='secondary']")
-//    WebElement Ntfalertback;
-//
-//    //Confirm alert
-//    @FindBy(xpath = "//button[@class='primary']")
-//    WebElement Ntfalertconfirm;
-//
-//    //Common Submit
-//    @FindBy(xpath = "//span[normalize-space()='Submit']")
-//    WebElement Ntfcustprofile1stmodifySubmit;
-//
-//    //Common Cancel
-//    @FindBy(xpath = "//span[normalize-space()='Cancel']")
-//    WebElement Ntfcustprofile1stmodifycancel;
-//
-//    @FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//a[@class='menuNav relative flex items-center px-2 py-1 rounded-md hover:bg-gray-100 transition custom-design-menu sub-active font-semibold text-blue-600']")
-//    WebElement Ntfcustomerprofile;
+
 
 	
 	public void ClickApprovedRecordStatuscard()

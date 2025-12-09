@@ -51,7 +51,7 @@ public class LoginScreen {
     @FindBy(xpath = "//div[text()='Log Out Successfully']")
     WebElement LogOutSuccessfully_toastmsg;
   
-    @FindBy(xpath="timesicon[contains(@class,'p-toast-close-icon')]//*[name()='svg']")
+    @FindBy(xpath="(//*[name()='svg' and contains(@class, 'p-icon')])[2]")
 	WebElement  CancelLogoutToast;
     
     //Error toast

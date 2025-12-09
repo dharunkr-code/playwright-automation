@@ -11,15 +11,19 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+import GenericUtility.Common_Methods;
+
 public class Admin1_User {
 	WebDriver driver;
 	WebDriverWait wait;
+	Common_Methods com_Meth;
 	
 	public Admin1_User(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
 		wait = new WebDriverWait(driver, Duration.ofSeconds(50));
+		com_Meth = new Common_Methods(driver);
 	}
 	
 	@FindBy(xpath="//span[normalize-space()='Approved Records :']")
@@ -36,6 +40,40 @@ public class Admin1_User {
 	
 	@FindBy(xpath="//span[text()='New User']")
 	WebElement  NewUser;
+	
+	//New ------------------------------
+	
+	@FindBy(xpath="//span[text()='User ID']/parent::label/parent::div/following-sibling::div/input")
+	WebElement  UserID;
+	
+	@FindBy(xpath="//span[text()='Email ID']/parent::label/parent::div/following-sibling::div/input")
+	WebElement  EmailID;
+	
+	@FindBy(xpath="//span[text()='First Name']/parent::label/parent::div/following-sibling::div/input")
+	WebElement  FirstName;
+	
+	@FindBy(xpath="//span[text()='Last Name']/parent::label/parent::div/following-sibling::div/input")
+	WebElement  LastName;
+	
+	@FindBy(xpath="//span[text()='Phone Number']/parent::label/parent::div/following-sibling::div/input")
+	WebElement  PhoneNumber;
+	
+	@FindBy(xpath="//span[text()='Password']/parent::label/parent::div/following-sibling::div/input")
+	WebElement  Password;
+	
+	@FindBy(xpath="//span[text()='Country Code']/parent::label/parent::div/following-sibling::div/select")
+	WebElement  CountryCode;
+	
+	@FindBy(xpath="//span[text()='Home Branch']/parent::label/parent::div/following-sibling::div/select")
+	WebElement  HomeBranch;
+	
+	@FindBy(xpath="(//span[text()='Branch Access']/parent::div/following-sibling::div/div/label[@class='custom-checkbox'])[1]")
+	WebElement  FirstBrancAccess;
+	
+	@FindBy(xpath="(//span[text()='Role Access']/parent::div/following-sibling::div/div/label[@class='custom-checkbox'])[1]")
+	WebElement  FirstRoleaccess;
+	
+	//-----------------------------
 	
 	@FindBy(xpath="(//tr[@class='each-table-row row-clickable ng-star-inserted'])[1]")
 	WebElement  Record1;
@@ -107,6 +145,42 @@ public class Admin1_User {
 		Assert.assertTrue(NewUser.isDisplayed(),"New User button is not displayed");
 		NewUser.click();
 	}
+	
+	public void NewUserDetails()
+	{
+		wait.until(ExpectedConditions.visibilityOf(UserID));
+		Assert.assertTrue(UserID.isDisplayed(),"UserID field is not displayed");
+		UserID.sendKeys("Tester");
+		wait.until(ExpectedConditions.visibilityOf(EmailID));
+		Assert.assertTrue(EmailID.isDisplayed(),"EmailID field is not displayed");
+		EmailID.sendKeys("dharunprasad.kr@wecodee.com");
+		wait.until(ExpectedConditions.visibilityOf(FirstName));
+		Assert.assertTrue(FirstName.isDisplayed(),"FirstName field is not displayed");
+		FirstName.sendKeys("Dharun");
+		wait.until(ExpectedConditions.visibilityOf(LastName));
+		Assert.assertTrue(LastName.isDisplayed(),"LastName field is not displayed");
+		LastName.sendKeys("Tester");
+		wait.until(ExpectedConditions.visibilityOf(PhoneNumber));
+		Assert.assertTrue(PhoneNumber.isDisplayed(),"PhoneNumber field is not displayed");
+		PhoneNumber.sendKeys("9999");
+		wait.until(ExpectedConditions.visibilityOf(Password));
+		Assert.assertTrue(Password.isDisplayed(),"Password field is not displayed");
+		Password.sendKeys("Password@123");
+		wait.until(ExpectedConditions.visibilityOf(CountryCode));
+		Assert.assertTrue(CountryCode.isDisplayed(),"CountryCode dropdown is not displayed");
+		com_Meth.Select(CountryCode).selectByIndex(1);
+		wait.until(ExpectedConditions.visibilityOf(HomeBranch));
+		Assert.assertTrue(HomeBranch.isDisplayed(),"HomeBranch dropdown is not displayed");
+		com_Meth.Select(HomeBranch).selectByIndex(1);
+		wait.until(ExpectedConditions.visibilityOf(FirstBrancAccess));
+		Assert.assertTrue(FirstBrancAccess.isDisplayed(),"FirstBrancAccess checkbox is not displayed");
+		FirstBrancAccess.click();
+		wait.until(ExpectedConditions.visibilityOf(FirstRoleaccess));
+		Assert.assertTrue(FirstRoleaccess.isDisplayed(),"FirstRoleaccess checkbox is not displayed");
+		FirstRoleaccess.click();
+	}
+	
+	
 	
 	public void ClickApprovedRecordStatuscard()
 	{

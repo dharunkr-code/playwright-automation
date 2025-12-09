@@ -1,6 +1,7 @@
 package POM_Class;
 
-import org.apache.xmlbeans.impl.xb.xsdschema.FieldDocument;
+import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -10,21 +11,57 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-import java.time.Duration;
+import GenericUtility.Common_Methods;
 
 public class Ntfm2_NotificationControl {
     WebDriver driver;
     WebDriverWait wait;
+    Common_Methods Com_Meth;
 
     public Ntfm2_NotificationControl(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+        Com_Meth = new Common_Methods(driver);
     }
 
     
     @FindBy(xpath = "//span[@class='btn-text']")
     WebElement NcNewControl;
+    
+    @FindBy(xpath = "//span[text()='Notification Type']/parent::label/parent::div/following-sibling::div/input")
+    WebElement NotificationType;
+    
+    @FindBy(xpath = "//select[@id='we-select']")
+    WebElement AccountType_Dropdown;
+    
+    @FindBy(xpath = "(//textarea[@id='we-textarea'])[1]")
+    WebElement Description;
+    
+    @FindBy(xpath = "//div[@class='class-options']//div[@class='we-radio']//div[1]//input[1]")
+    WebElement Basic_NotificationClass;
+    
+    @FindBy(xpath = "//div[@class='subtypes-cont']//div[@class='we-radio']//div[1]//input[1]")
+    WebElement Periodic_Seduled;
+    
+    @FindBy(xpath = "//span[text()='Interval (Every N minutes)']/parent::label/parent::div/following-sibling::div/input")
+    WebElement Interval;
+    
+    @FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[2]/div[1]/app-new-notification-control[1]/form[1]/div[1]/div[2]/div[4]/div[2]/we-radio[1]/div[1]/div[1]/div[2]/div[1]/input[1]")
+    WebElement Transaction_TransactionalType;
+    
+    @FindBy(xpath = "//span[text()='Data Model']/parent::label/parent::div/following-sibling::div/input")
+    WebElement DataModel;
+    
+    @FindBy(xpath = "(//textarea[@id='we-textarea'])[2]")
+    WebElement RecordType;
+    
+    @FindBy(xpath = "//span[@class='btn-text' and text()='Validate']")
+    WebElement Validate_Button;
+    
+    @FindBy(xpath = "//div[@id='noti-type-tag-sub-fields']")
+    WebElement NotificationType_Subfield;
+    //-------------------------
     
     @FindBy(xpath = "//input[@placeholder='Search Here...']")
     WebElement etsearch;
@@ -80,6 +117,47 @@ public class Ntfm2_NotificationControl {
 		wait.until(ExpectedConditions.visibilityOf(NcNewControl));
 		Assert.assertTrue(NcNewControl.isDisplayed(),"New Control button is not displayed");
 		NcNewControl.click();
+	}
+	
+	public void NewControlDetails()
+	{
+		wait.until(ExpectedConditions.visibilityOf(NotificationType));
+		Assert.assertTrue(NotificationType.isDisplayed(),"NotificationType field is not displayed");
+		NotificationType.sendKeys("IT LOAN ALERT");
+		wait.until(ExpectedConditions.visibilityOf(AccountType_Dropdown));
+		Assert.assertTrue(AccountType_Dropdown.isDisplayed(),"AccountType_Dropdown is not displayed");
+		Com_Meth.Select(AccountType_Dropdown).selectByIndex(1);
+		wait.until(ExpectedConditions.visibilityOf(Description));
+		Assert.assertTrue(Description.isDisplayed(),"Description is not displayed");
+		Description.sendKeys("IT Loan alert");
+		wait.until(ExpectedConditions.visibilityOf(Basic_NotificationClass));
+		Assert.assertTrue(Basic_NotificationClass.isDisplayed(),"Basic_NotificationClass Radio button is not displayed");
+		Basic_NotificationClass.click();
+		wait.until(ExpectedConditions.visibilityOf(Periodic_Seduled));
+		Assert.assertTrue(Periodic_Seduled.isDisplayed(),"Periodic_Seduled Radio button is not displayed");
+		if(Periodic_Seduled.isDisplayed())
+		{
+			Periodic_Seduled.click();
+			wait.until(ExpectedConditions.visibilityOf(Interval));
+			Assert.assertTrue(Interval.isDisplayed(),"Interval field is not displayed");
+			Interval.sendKeys("60");
+		}
+		wait.until(ExpectedConditions.visibilityOf(Transaction_TransactionalType));
+		Assert.assertTrue(Transaction_TransactionalType.isDisplayed(),"Transaction_TransactionalType radio button is not displayed");
+		Transaction_TransactionalType.click();
+		wait.until(ExpectedConditions.visibilityOf(DataModel));
+		Assert.assertTrue(DataModel.isDisplayed(),"DataModel field is not displayed");
+		DataModel.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(Validate_Button));
+		Assert.assertTrue(Validate_Button.isDisplayed(),"Validate_Button is not displayed");
+		
+		if(Validate_Button.isDisplayed())
+		{
+			Validate_Button.click();
+			wait.until(ExpectedConditions.visibilityOf(NotificationType_Subfield));
+			Assert.assertTrue(NotificationType_Subfield.isDisplayed(),"NotificationType_Subfield is not displayed");
+		}
+		
 	}
 	
 	public void ClickApprovedRecordStatuscard()

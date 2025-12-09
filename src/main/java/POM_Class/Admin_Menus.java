@@ -1,6 +1,7 @@
 package POM_Class;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -20,58 +21,67 @@ public class Admin_Menus {
 		wait = new WebDriverWait(driver, Duration.ofSeconds(40));
 }
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='dashboard']")
+	 @FindBy(xpath = "//div[@class='family ng-star-inserted']")
+	List<WebElement> Menus;
+	
+	@FindBy(xpath = "//span[normalize-space()='dashboard']")
 	WebElement Dashboardicon;
 	
-	@FindBy(xpath = "(//a[text()=' Dashboard '])[1]")
+	@FindBy(xpath = "//span[normalize-space()='Dashboard']")
 	WebElement Dashboard;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='switch_account']")
+	@FindBy(xpath = "//span[normalize-space()='switch_account']")
 	WebElement User_Managementicon;
 	
-	@FindBy(xpath = "//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='menu-wrapper']/we-menu/div[@class='flex flex-col h-full justify-between']/div[@class='menuCard mt-2 space-y-2']/aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']/nav/ul[@class='space-y-2']/li[2]/button[1]/span[1]")
+	@FindBy(xpath = "//span[normalize-space()='User Management']")
 	WebElement User_Management;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='account_circle']")
+	@FindBy(xpath = "//span[normalize-space()='account_circle']")
 	WebElement User_icon;
 	
-	@FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[1]/we-menu[1]/div[1]/div[1]/aside[1]/nav[1]/ul[1]/li[2]/ul[1]/li[1]/a[1]")
+	@FindBy(xpath = "//div[normalize-space()='Users']")
 	WebElement User;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='user_attributes']")
+	@FindBy(xpath = "//span[normalize-space()='user_attributes']")
 	WebElement Role_icon;
 	
-	@FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[1]/we-menu[1]/div[1]/div[1]/aside[1]/nav[1]/ul[1]/li[2]/ul[1]/li[2]/a[1]")
+	@FindBy(xpath = "//div[normalize-space()='Roles']")
 	WebElement Role;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='notification_settings']")
+	@FindBy(xpath = "//span[normalize-space()='notification_settings']")
 	WebElement AppConfiguration_icon;
 	
-	@FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[1]/we-menu[1]/div[1]/div[1]/aside[1]/nav[1]/ul[1]/li[3]/button[1]/span[1]")
+	@FindBy(xpath = "//span[normalize-space()='App Configuration']")
 	WebElement AppConfiguration;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='group']")
+	@FindBy(xpath = "//span[normalize-space()='group']")
 	WebElement AppProperties_icon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//li[@class='ng-star-inserted']//li[1]//a[1]")
+	@FindBy(xpath = "//div[normalize-space()='App Properties']")
 	WebElement AppProperties;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='stacked_email']")
+	@FindBy(xpath = "//span[normalize-space()='stacked_email']")
 	WebElement EmailConfiguration_icon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//li[2]//a[1]")
+	@FindBy(xpath = "//div[normalize-space()='Email Configuration']")
 	WebElement EmailConfiguration;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='chat']")
+	@FindBy(xpath = "//div[@class='family ng-star-inserted']//div[3]//span[1]")
 	WebElement SMSConfiguration_icon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//li[@class='ng-star-inserted']//li[3]//a[1]")
+	@FindBy(xpath = "//div[normalize-space()='Sms Configuration']")
 	WebElement SMSConfiguration;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='security']")
+	@FindBy(xpath = "//div[@class='child ng-star-inserted']//span[@class='child-icon material-symbols-outlined icon-filled'][normalize-space()='chat']")
+	WebElement WhatsappConfiguration_icon;
+	
+	@FindBy(xpath = "//div[normalize-space()='WhatsApp Configuration']")
+	WebElement WhatsappConfiguration;
+	
+	@FindBy(xpath = "//span[normalize-space()='security']")
 	WebElement SecurityParameter_icon;
 	
-	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//li[@class='ng-star-inserted']//li[4]//a[1]")
+	@FindBy(xpath = "//div[normalize-space()='Security Parameter']")
 	WebElement SecurityParameter;
 	
 	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='assignment_ind']")
@@ -80,29 +90,42 @@ public class Admin_Menus {
 	@FindBy(xpath = "//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//li[5]//a[1]")
 	WebElement JobControl;
 	
-	@FindBy(xpath = "//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='info']")
+	@FindBy(xpath = "//span[normalize-space()='info']")
 	WebElement aboutus_Icon;
 	
-	@FindBy(xpath = "(//a[text()=' About Us '])[1]")
+	@FindBy(xpath = "//span[normalize-space()='About Us']")
 	WebElement aboutus;
 	
 	@FindBy(xpath = "//img[@alt='Profile']")
 	WebElement ProfilePhoto;
 	
-	@FindBy(xpath = "//div[@class='menu-wrapper']//div[1]//div[2]//button[1]//span[1]//span[normalize-space()='ADMIN1']")
-	WebElement Profilename;
+	@FindBy(xpath = "//span[normalize-space()='ADMIN1']")
+	WebElement Profilename1;
 	
 	@FindBy(xpath = "//span[normalize-space()='admin1@wecodee.com']")
-	WebElement Profileemail;
+	WebElement Profileemail1;
 	
-	@FindBy(xpath = "//i[@class='material-symbols-outlined icon-filled']")
+	@FindBy(xpath = "//span[normalize-space()='ADMIN2']")
+	WebElement Profilename2;
+	
+	@FindBy(xpath = "//span[normalize-space()='admin2@wecodee.com']")
+	WebElement Profileemail2;
+	
+	@FindBy(xpath = "//i[@class='material-symbols-outlined'][normalize-space()='mode_edit']")
 	WebElement ProfileEditicon;
 	
-	@FindBy(xpath = "//div[@class='menu-wrapper']//div[1]//div[2]//button[1]//*[name()='svg']//*[name()='path' and contains(@d,'M12.472 6.')]")
+	@FindBy(xpath = "//i[normalize-space()='logout']")
 	WebElement Signouticon;
 	
-	@FindBy(xpath = "//div[@class='menu-wrapper']//div[1]//div[2]//button[1]//span[1]")
+	@FindBy(xpath = "//span[normalize-space()='Sign Out']")
 	WebElement Signout;
+	
+	public void MenuCount(int num)
+	{
+		wait.until(ExpectedConditions.visibilityOfAllElements(Menus));
+		int count = Menus.size();
+		Assert.assertEquals(count, num, "The Notification menu counts are not matched");
+	}
 	
 	public void Click_Dashboard()
 	{
@@ -189,6 +212,17 @@ public class Admin_Menus {
 		        "User not navigated to sms-configuration's list!");
 	}
 	
+	public void Click_WhatsappConfiguration()
+	{
+		wait.until(ExpectedConditions.visibilityOf(WhatsappConfiguration_icon));
+		Assert.assertTrue(WhatsappConfiguration_icon.isDisplayed(),"WhatsappConfiguration icon is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(WhatsappConfiguration));
+		WhatsappConfiguration.click();
+		wait.until(ExpectedConditions.urlContains("/whatsapp-configuration/list"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/whatsapp-configuration/list"),
+		        "User not navigated to WhatsappConfiguration's list!");
+	}
+	
 	public void Click_SecurityParameter()
 	{
 		wait.until(ExpectedConditions.visibilityOf(SecurityParameter_icon));
@@ -220,14 +254,26 @@ public class Admin_Menus {
 		        "User not navigated to aboutus!");
 	}
 	
-	public void VisibilityofProfilemenu()
+	public void VisibilityofProfilemenu1()
 	{
 		wait.until(ExpectedConditions.visibilityOf(ProfilePhoto));
 		Assert.assertTrue(ProfilePhoto.isDisplayed(),"Profile Photo is not displayed");
-		wait.until(ExpectedConditions.visibilityOf(Profilename));
-		Assert.assertTrue(Profilename.isDisplayed(),"Profile name is not displayed");
-		wait.until(ExpectedConditions.visibilityOf(Profileemail));
-		Assert.assertTrue(Profileemail.isDisplayed(),"Profile email is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Profilename1));
+		Assert.assertTrue(Profilename1.isDisplayed(),"Profile name is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Profileemail1));
+		Assert.assertTrue(Profileemail1.isDisplayed(),"Profile email is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(ProfileEditicon));
+		Assert.assertTrue(ProfileEditicon.isDisplayed(),"Profile Edit icon is not displayed");
+	}
+	
+	public void VisibilityofProfilemenu2()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ProfilePhoto));
+		Assert.assertTrue(ProfilePhoto.isDisplayed(),"Profile Photo is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Profilename2));
+		Assert.assertTrue(Profilename2.isDisplayed(),"Profile name is not displayed");
+		wait.until(ExpectedConditions.visibilityOf(Profileemail2));
+		Assert.assertTrue(Profileemail2.isDisplayed(),"Profile email is not displayed");
 		wait.until(ExpectedConditions.visibilityOf(ProfileEditicon));
 		Assert.assertTrue(ProfileEditicon.isDisplayed(),"Profile Edit icon is not displayed");
 	}

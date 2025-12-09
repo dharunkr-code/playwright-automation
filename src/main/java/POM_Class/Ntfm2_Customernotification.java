@@ -9,21 +9,50 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+import GenericUtility.Common_Methods;
+
 import java.time.Duration;
 
 public class Ntfm2_Customernotification {
     WebDriver driver;
     WebDriverWait wait;
+    Common_Methods com_meth;
 
     public Ntfm2_Customernotification(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+        com_meth = new Common_Methods(driver);
     }
 
     
     @FindBy(xpath = "//span[@class='btn-text']")
     WebElement Ntfnewcustomernotification;
+    
+    @FindBy(xpath = "//div[@class='radio-btns-cont']//div[1]//we-radio[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
+    WebElement individual_CustomerType;
+    
+    @FindBy(xpath = "//select[@id='we-select']")
+    WebElement CustomerSegnment_individual;
+    
+    @FindBy(xpath = "//div[@class='fields']//div[2]//we-radio[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
+    WebElement AllBranches_NotificationBranch;
+    
+    @FindBy(xpath = "(//span[@class='checkmark'])[1]")
+    WebElement email_ZanzibarRevolution;
+
+    @FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[2]/div[1]/app-new-customer-notification[1]/form[1]/div[1]/div[3]/div[1]/table[1]/tbody[1]/tr[1]/td[6]")
+    WebElement PreviewButton_CustomerNotification;
+    
+    @FindBy(xpath = "//span[text()='Notification Template']")
+    WebElement NotificationTemplatepopuptext;
+  
+    @FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[2]/div[1]/app-new-customer-notification[1]/form[1]/div[1]/div[4]/div[1]/table[1]/tbody[1]/tr[1]/td[2]/label[1]/span[1]")
+    WebElement email_Fundtransfer;
+    		
+    @FindBy(xpath = "/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[2]/div[1]/app-new-customer-notification[1]/form[1]/div[1]/div[4]/div[1]/table[1]/tbody[1]/tr[1]/td[6]")
+    WebElement PreviewButton_AccountNotification;
+    
     
     @FindBy(xpath = "//input[@placeholder='Search Here...']")
     WebElement Ntfsearch;
@@ -39,7 +68,7 @@ public class Ntfm2_Customernotification {
     WebElement Ntfpendingrecords;
 
     //Select 1st item
-    @FindBy(xpath = "//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='content']/div[@class='content-main']/app-list-customer-notifications[@class='ng-star-inserted']/div[@id='list-cust-noti']/div[@id='rcrds-content']/we-section/div[@id='we-section']/div[@class='section-cont']/div[1]/div[1]/div[1]")
+    @FindBy(xpath = "//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='content']/div[@class='content-main']/app-list-customer-notifications[@class='ng-star-inserted']/div[@id='list-cust-noti']/div[@id='rcrds-content']/we-section/div[@id='we-section']/div[@class='section-cont']/div[1]")
     WebElement Ntfcustprofile1st;
 
     //Expand profile
@@ -50,7 +79,7 @@ public class Ntfm2_Customernotification {
 	WebElement  Statusarrowdown;
 
     //Click modify
-    @FindBy(xpath = "//span[@class='btn-text']")
+    @FindBy(xpath = "//span[text()='Modify']")
     WebElement Ntfcustprofile1stmodify;
     
     @FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
@@ -74,6 +103,46 @@ public class Ntfm2_Customernotification {
 		wait.until(ExpectedConditions.visibilityOf(Ntfnewcustomernotification));
 		Assert.assertTrue(Ntfnewcustomernotification.isDisplayed(),"New Customer Notification button is not displayed");
 		Ntfnewcustomernotification.click();
+	}
+	
+	public void NewCustomerNotificationDetails()
+	{
+		wait.until(ExpectedConditions.visibilityOf(individual_CustomerType));
+		Assert.assertTrue(individual_CustomerType.isDisplayed(),"individual radio button is not displayed");
+		individual_CustomerType.click();
+		wait.until(ExpectedConditions.visibilityOf(CustomerSegnment_individual));
+		Assert.assertTrue(CustomerSegnment_individual.isDisplayed(),"CustomerSegnment_individual dropdown is not displayed");
+		com_meth.Select(CustomerSegnment_individual).selectByIndex(1);
+		wait.until(ExpectedConditions.visibilityOf(AllBranches_NotificationBranch));
+		Assert.assertTrue(AllBranches_NotificationBranch.isDisplayed(),"AllBranches_NotificationBranch radio button is not displayed");
+		AllBranches_NotificationBranch.click();
+		wait.until(ExpectedConditions.visibilityOf(email_ZanzibarRevolution));
+		Assert.assertTrue(email_ZanzibarRevolution.isDisplayed(),"email_ZanzibarRevolution Check box is not displayed");
+		email_ZanzibarRevolution.click();
+		wait.until(ExpectedConditions.visibilityOf(PreviewButton_CustomerNotification));
+		Assert.assertTrue(PreviewButton_CustomerNotification.isDisplayed(),"PreviewButton_CustomerNotification is not displayed");
+		PreviewButton_CustomerNotification.click();
+		com_meth.popupisDisplayed();
+		wait.until(ExpectedConditions.visibilityOf(NotificationTemplatepopuptext));
+		Assert.assertTrue(NotificationTemplatepopuptext.isDisplayed(),"NotificationTemplatepopuptext is not displayed");
+		com_meth.closePopup();
+		wait.until(ExpectedConditions.urlContains("/customer-notifications/new-customer-notifications"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/customer-notifications/new-customer-notifications"),
+		        "User not navigated to customer-notifications list!");
+		//email_Fundtransfer
+		wait.until(ExpectedConditions.visibilityOf(email_Fundtransfer));
+		Assert.assertTrue(email_Fundtransfer.isDisplayed(),"email_Fundtransfer Check box is not displayed");
+		email_Fundtransfer.click();
+		wait.until(ExpectedConditions.visibilityOf(PreviewButton_AccountNotification));
+		Assert.assertTrue(PreviewButton_AccountNotification.isDisplayed(),"PreviewButton_AccountNotification is not displayed");
+		PreviewButton_AccountNotification.click();
+		com_meth.popupisDisplayed();
+		wait.until(ExpectedConditions.visibilityOf(NotificationTemplatepopuptext));
+		Assert.assertTrue(NotificationTemplatepopuptext.isDisplayed(),"NotificationTemplatepopuptext is not displayed");
+		com_meth.closePopup();
+		wait.until(ExpectedConditions.urlContains("/customer-notifications/new-customer-notifications"));
+		Assert.assertTrue(driver.getCurrentUrl().contains("/customer-notifications/new-customer-notifications"),
+		        "User not navigated to customer-notifications list!");
 	}
 	
 	public void ClickApprovedRecordStatuscard()
