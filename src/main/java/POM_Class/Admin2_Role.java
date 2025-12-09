@@ -11,15 +11,19 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+import GenericUtility.Common_Methods;
+
 public class Admin2_Role {
 	WebDriver driver;
 	WebDriverWait wait;
+	Common_Methods com_Meth;
 	
 	public Admin2_Role(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
 		wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+		com_Meth = new Common_Methods(driver);
 	}
 	
 	@FindBy(xpath="//span[normalize-space()='Approved Records :']")
@@ -36,6 +40,25 @@ public class Admin2_Role {
 	
 	@FindBy(xpath="//span[text()='New Role']")
 	WebElement  NewRole;
+	
+	//New------------------------
+	
+		@FindBy(xpath="//span[text()='Role ID']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  RoleID;
+		
+		@FindBy(xpath="//span[text()='Application']/parent::label/parent::div/following-sibling::div/select")
+		WebElement  Application;
+		
+		@FindBy(xpath="//span[text()='Role Type']/parent::label/parent::div/following-sibling::div/select")
+		WebElement  RoleType;
+		
+		@FindBy(xpath="//span[text()='Role Description']/parent::label/parent::div/following-sibling::div/textarea")
+		WebElement  Description;
+		
+		@FindBy(xpath="(//td[text()='Customer Management']/following-sibling::td/label)[1]")
+		WebElement  CustomerManagementViewaccess;
+		
+		//---------------
 	
 	@FindBy(xpath="(//tr[@class='each-table-row row-clickable ng-star-inserted'])[1]")
 	WebElement  Record1;
@@ -106,6 +129,25 @@ public class Admin2_Role {
 		wait.until(ExpectedConditions.visibilityOf(NewRole));
 		Assert.assertTrue(NewRole.isDisplayed(),"New Role button is not displayed");
 		NewRole.click();
+	}
+	
+	public void NewRoleDetails()
+	{
+		wait.until(ExpectedConditions.visibilityOf(RoleID));
+		Assert.assertTrue(RoleID.isDisplayed(),"RoleID is not displayed");
+		RoleID.sendKeys("Demo Testing");
+		wait.until(ExpectedConditions.visibilityOf(Application));
+		Assert.assertTrue(Application.isDisplayed(),"Application dropdown is not displayed");
+		com_Meth.Select(Application).selectByIndex(1);
+		wait.until(ExpectedConditions.visibilityOf(RoleType));
+		Assert.assertTrue(RoleType.isDisplayed(),"RoleType dropdown is not displayed");
+		com_Meth.Select(RoleType).selectByIndex(1);
+		wait.until(ExpectedConditions.visibilityOf(Description));
+		Assert.assertTrue(Description.isDisplayed(),"Description textarea is not displayed");
+		Description.sendKeys("Demo role for Testing");
+		wait.until(ExpectedConditions.visibilityOf(CustomerManagementViewaccess));
+		Assert.assertTrue(CustomerManagementViewaccess.isDisplayed(),"CustomerManagementViewaccess is not displayed");
+		CustomerManagementViewaccess.click();
 	}
 	
 	public void ClickApprovedRecordStatuscard()

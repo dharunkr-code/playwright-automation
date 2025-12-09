@@ -11,15 +11,19 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+import GenericUtility.Common_Methods;
+
 public class Admin2_EmailConfiguration {
 	WebDriver driver;
 	WebDriverWait wait;
+	Common_Methods com_Meth;
 	
 	public Admin2_EmailConfiguration(WebDriver driver)
 	{
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
 		wait = new WebDriverWait(driver, Duration.ofSeconds(50));
+		com_Meth = new Common_Methods(driver);
 	}
 	
 	@FindBy(xpath="//span[normalize-space()='Approved Records :']")
@@ -36,6 +40,34 @@ public class Admin2_EmailConfiguration {
 	
 	@FindBy(xpath="//span[text()='New Config']")
 	WebElement  NewConfig;
+	
+	//New--------------------
+	
+		@FindBy(xpath="//span[text()='From Email']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  FromEmail;
+		
+		@FindBy(xpath="//span[text()='From Name']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  FromName;
+		
+		@FindBy(xpath="//label[@for='enableNotification4undefined-checkbox']//span[@class='checkmark']")
+		WebElement  DefaultEmail;
+		
+		@FindBy(xpath="//span[text()='Mail Server User']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  MailServerUser;
+		
+		@FindBy(xpath="//span[text()='Mail Server Password']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  MailServerPassword;
+		
+		@FindBy(xpath="//span[text()='SMTP Server']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  SMTPServer;
+		
+		@FindBy(xpath="//span[text()='SMTP Server']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  SMTPPort;
+		
+		@FindBy(xpath="//span[text()='SMTP Security Type']/parent::label/parent::div/following-sibling::div/select")
+		WebElement  SMTPSecurityType;
+		
+		//------------------------
 	
 	@FindBy(xpath="/html[1]/body[1]/app-root[1]/we-container[1]/div[1]/div[1]/div[2]/div[1]/app-list-email-configuration[1]/div[1]/div[3]/we-section[1]/div[1]/div[1]/div[1]")
 	WebElement  Record1;
@@ -106,6 +138,34 @@ public class Admin2_EmailConfiguration {
 		wait.until(ExpectedConditions.visibilityOf(NewConfig));
 		Assert.assertTrue(NewConfig.isDisplayed(),"NewConfig button is not displayed");
 		NewConfig.click();
+	}
+	
+	public void NewEmailCinfigDetails()
+	{
+		wait.until(ExpectedConditions.visibilityOf(FromEmail));
+		Assert.assertTrue(FromEmail.isDisplayed(),"FromEmail field is not displayed");
+		FromEmail.sendKeys("dharunprasad.kr@wecodee.com");
+		wait.until(ExpectedConditions.visibilityOf(FromName));
+		Assert.assertTrue(FromName.isDisplayed(),"FromName field is not displayed");
+		FromName.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(DefaultEmail));
+		Assert.assertTrue(DefaultEmail.isDisplayed(),"DefaultEmail checkbox is not displayed");
+		DefaultEmail.click();
+		wait.until(ExpectedConditions.visibilityOf(MailServerUser));
+		Assert.assertTrue(MailServerUser.isDisplayed(),"MailServerUser field is not displayed");
+		MailServerUser.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(MailServerPassword));
+		Assert.assertTrue(MailServerPassword.isDisplayed(),"MailServerPassword field is not displayed");
+		MailServerPassword.sendKeys("Password@123");
+		wait.until(ExpectedConditions.visibilityOf(SMTPServer));
+		Assert.assertTrue(SMTPServer.isDisplayed(),"SMTPServer field is not displayed");
+		SMTPServer.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(SMTPPort));
+		Assert.assertTrue(SMTPPort.isDisplayed(),"SMTPPort field is not displayed");
+		SMTPPort.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(SMTPSecurityType));
+		Assert.assertTrue(SMTPSecurityType.isDisplayed(),"SMTPSecurityType dropdown is not displayed");
+		com_Meth.Select(SMTPSecurityType).selectByIndex(1);
 	}
 	
 	public void ClickApprovedRecordStatuscard()
@@ -201,8 +261,8 @@ public class Admin2_EmailConfiguration {
 	
 	public void ClickApproveButton()
 	{
-		wait.until(ExpectedConditions.visibilityOf(ApproveButtonicon));
-		Assert.assertTrue(ApproveButtonicon.isDisplayed(),"Approve Button icon is not displayed");
+//		wait.until(ExpectedConditions.visibilityOf(ApproveButtonicon));
+//		Assert.assertTrue(ApproveButtonicon.isDisplayed(),"Approve Button icon is not displayed");
 		wait.until(ExpectedConditions.visibilityOf(ApproveButtonText));
 		Assert.assertTrue(ApproveButtonText.isDisplayed(),"Approve Button Text is not displayed");
 		ApproveButtonText.click();

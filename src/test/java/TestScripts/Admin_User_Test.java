@@ -6,6 +6,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
+import GenericUtility.Common_Methods;
 import GenericUtility.ConfigReader;
 import GenericUtility.WindowHandling;
 import POM_Class.Admin1_Dashboard;
@@ -23,6 +24,7 @@ public class Admin_User_Test extends Base {
 	Admin2_Dashboard Adm2_Dash;
 	Admin2_User User2;
 	WindowHandling Wind_Handle;
+	Common_Methods com_Meth;
 	
     @BeforeClass
     public void loginTo() {
@@ -38,22 +40,33 @@ public class Admin_User_Test extends Base {
     	Adm_Menu = new Admin_Menus(driver);
         User1 = new Admin1_User(driver);
         User2 = new Admin2_User(driver);
+        com_Meth = new Common_Methods(driver);
     }
-
+    
     @Test(priority = 1)
+    public void SelectRole_Verifymenus1()
+	{
+    	Adm1_Dash.SelectRole("Administrator");
+    	Adm_Menu.MenuCount(4);
+    	Adm_Menu.VisibilityofProfilemenu1();
+	}
+
+    @Test(priority = 2)
     public void Navigation() {
 //    	Adm1_Dash.HandlePasswordtoast();
     	Adm_Menu.Click_User_Management();
     	Adm_Menu.Click_User();
     }
     
-    @Test(priority = 2)
+    @Test(priority = 3)
     public void New() {
     	User1.ClickNewUser();
-    	User1.ClickUserBreadgrums();
+    	User1.NewUserDetails();
+    	com_Meth.ClickSubmit("YesConfirmButton");
+    	com_Meth.ValidateSuccessToast(" Success ", "User Created");
     }
     
-    @Test(priority = 3)
+    @Test(priority = 4)
     public void Approved() {
     	User1.ClickApprovedRecordStatuscard();
     	User1.Searchrecord("Dharun");
@@ -61,20 +74,20 @@ public class Admin_User_Test extends Base {
     	User1.ClickStatus();
     }
     
-    @Test(priority = 4)
+    @Test(priority = 5)
     public void Approved_Modify() {
     	User1.ClickModifyButton();
     	User1.ClickUserBreadgrums();
     }
     
-    @Test(priority = 5)
+    @Test(priority = 6)
     public void Pagination1() throws Exception{
     	User1.ClickPaginationRight();
     	User1.Clickandselect_Itemperpage(1);
     }
     
     //Pending
-    @Test(priority = 6)
+    @Test(priority = 7)
     public void Pending() {
     	User1.ClickPendingRecordsStatuscard();
     	User1.Searchrecord("Dharun");
@@ -83,14 +96,14 @@ public class Admin_User_Test extends Base {
     	User1.ClickUserBreadgrums();    
     }
     
-    @Test(priority = 7)
+    @Test(priority = 8)
     public void Pagination11() throws Exception{
     	User1.ClickPendingRecordsStatuscard();
     	User1.ClickPaginationRight();
     	User1.Clickandselect_Itemperpage(1);
     }
 
-    @Test(priority = 8)
+    @Test(priority = 9)
     public void WindowHandle()
     {
     	String url = ConfigReader.get("app.url");
@@ -99,28 +112,37 @@ public class Admin_User_Test extends Base {
     	
     }
     
-    @Test(priority = 9)
+    @Test(priority = 10)
     public void login2() {
     	login.login(ConfigReader.get("Admin2"), ConfigReader.get("Password"));
         Adm2_Dash = new Admin2_Dashboard(driver);
         Adm2_Dash.valid_Toast();
     }
     
+    @Test(priority = 11)
+    public void SelectRole_Verifymenus2()
+	{
+    	Adm2_Dash.SelectRole("Administrator");
+    	Adm_Menu.MenuCount(4);
+    	Adm_Menu.VisibilityofProfilemenu2();
+	}
+    
     //second user
-    @Test(priority = 10)
+    @Test(priority = 12)
     public void Navigation2() {
     	//Adm1_Dash.HandlePasswordtoast();
     	Adm_Menu.Click_User_Management();
     	Adm_Menu.Click_User();
     }
     
-    @Test(priority = 11)
+    @Test(priority = 13)
     public void New2() {
     	User2.ClickNewUser();
-    	User2.ClickUserBreadgrums();
+    	User2.NewUserDetails();
+    	com_Meth.Clickcancelbutton("YesConfirmButton", "/user-management/user/list", "user-management");
     }
     
-    @Test(priority = 12)
+    @Test(priority = 14)
     public void Approved2() {
     	User2.ClickApprovedRecordStatuscard();
     	User2.Searchrecord("Dharun");
@@ -128,20 +150,20 @@ public class Admin_User_Test extends Base {
     	User2.ClickStatus();
     }
     
-    @Test(priority = 13)
+    @Test(priority = 15)
     public void Approved_Modify2() {
     	User2.ClickModifyButton();
     	User2.ClickUserBreadgrums();
     }
     
-    @Test(priority = 14)
+    @Test(priority = 16)
     public void Pagination2() throws Exception{
     	User2.ClickPaginationRight();
     	User2.Clickandselect_Itemperpage(1);
     }
     
     //Pending
-    @Test(priority = 15)
+    @Test(priority = 17)
     public void Pending2() {
     	User2.ClickPendingRecordsStatuscard();
     	User2.Searchrecord("Dharun");
@@ -174,7 +196,7 @@ public class Admin_User_Test extends Base {
         }    	    
     }
     
-    @Test(priority = 16)
+    @Test(priority = 18)
     public void Pagination22() throws Exception{
     	User2.ClickPendingRecordsStatuscard();
     	User2.ClickPaginationRight();

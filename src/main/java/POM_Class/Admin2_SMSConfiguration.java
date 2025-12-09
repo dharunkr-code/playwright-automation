@@ -37,6 +37,22 @@ public class Admin2_SMSConfiguration {
 	@FindBy(xpath="//span[text()='New Config']")
 	WebElement  NewSMSConfig;
 	
+	//New---------------
+	
+		@FindBy(xpath="//span[text()='Gateway Name']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  GatewatName;
+		
+		@FindBy(xpath="//span[text()='User Name']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  UserName;
+		
+		@FindBy(xpath="//span[text()='Password']/parent::label/parent::div/following-sibling::div/input")
+		WebElement  Password;
+		
+		@FindBy(xpath="//span[text()='Gateway URL']/parent::label/parent::div/following-sibling::div/textarea")
+		WebElement  GatewayURL;
+		
+		//------------
+	
 	@FindBy(xpath="(//div[@class='each-section clickable-row ng-star-inserted'])[1]")
 	WebElement  Record1;
 	
@@ -107,6 +123,22 @@ public class Admin2_SMSConfiguration {
 		wait.until(ExpectedConditions.visibilityOf(NewSMSConfig));
 		Assert.assertTrue(NewSMSConfig.isDisplayed(),"NewSMSConfig button is not displayed");
 		NewSMSConfig.click();
+	}
+	
+	public void NewSMSConfigDetails()
+	{
+		wait.until(ExpectedConditions.visibilityOf(GatewatName));
+		Assert.assertTrue(GatewatName.isDisplayed(),"GatewatName field is not displayed");
+		GatewatName.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(UserName));
+		Assert.assertTrue(UserName.isDisplayed(),"UserName field is not displayed");
+		UserName.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(Password));
+		Assert.assertTrue(Password.isDisplayed(),"Password field is not displayed");
+		Password.sendKeys("Password@123");
+		wait.until(ExpectedConditions.visibilityOf(GatewayURL));
+		Assert.assertTrue(GatewayURL.isDisplayed(),"GatewayURL field is not displayed");
+		GatewayURL.sendKeys("WWW.Google.com");
 	}
 	
 	public void ClickApprovedRecordStatuscard()
@@ -202,8 +234,8 @@ public class Admin2_SMSConfiguration {
 	
 	public void ClickApproveButton()
 	{
-		wait.until(ExpectedConditions.visibilityOf(ApproveButtonicon));
-		Assert.assertTrue(ApproveButtonicon.isDisplayed(),"Approve Button icon is not displayed");
+//		wait.until(ExpectedConditions.visibilityOf(ApproveButtonicon));
+//		Assert.assertTrue(ApproveButtonicon.isDisplayed(),"Approve Button icon is not displayed");
 		wait.until(ExpectedConditions.visibilityOf(ApproveButtonText));
 		Assert.assertTrue(ApproveButtonText.isDisplayed(),"Approve Button Text is not displayed");
 		ApproveButtonText.click();

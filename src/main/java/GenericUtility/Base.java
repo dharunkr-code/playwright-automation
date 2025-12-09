@@ -57,17 +57,43 @@ public class Base {
         options.addArguments("--disable-features=EncryptedClientHello");
         options.addArguments("--disable-features=AdvancedProtectionAllowed");
         options.addArguments("--disable-features=SecurityKeyAttestationPrompt");
+        
+        options.addArguments("--disable-features=AutofillAssistant");
+        options.addArguments("--disable-features=PasswordsWeaknessCheck");
+        options.addArguments("--disable-features=SafetyCheck");
 
         // Disable common popups
+        options.addArguments("--disable-popup-blocking");
+        options.addArguments("--disable-notifications");
+        
+     // Disable Chrome first run behavior
+        options.addArguments("--no-first-run");
+        options.addArguments("--no-default-browser-check");
+
+        // Disable password manager + leak warnings
+        
+        options.addArguments("--disable-features=PasswordCheck");
+        
+        options.addArguments("--disable-features=PasswordManagerRedesign");
+
+        // Disable popups
         options.addArguments("--disable-popup-blocking");
         options.addArguments("--disable-notifications");
 
         // Chrome preferences
         Map<String, Object> prefs = new HashMap<>();
+//        prefs.put("credentials_enable_service", false);
+//        prefs.put("profile.password_manager_enabled", false);
+//        prefs.put("profile.default_content_setting_values.notifications", 2);
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
+        prefs.put("password_manager_enabled", false);
+        prefs.put("password_leak_detection_enabled", false);
+        prefs.put("autofill.profile_enabled", false);
+        prefs.put("autofill.credit_card_enabled", false);
         prefs.put("profile.default_content_setting_values.notifications", 2);
         options.setExperimentalOption("prefs", prefs);
+
 
         boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"));
         if (isHeadless) {

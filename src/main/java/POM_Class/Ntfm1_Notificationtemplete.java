@@ -1,5 +1,8 @@
 package POM_Class;
 
+import java.time.Duration;
+import java.util.List;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -9,20 +12,53 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-import java.time.Duration;
+import GenericUtility.Common_Methods;
 
 public class Ntfm1_Notificationtemplete {
     WebDriver driver;
     WebDriverWait wait;
+    Common_Methods Com_Meth;
 
     public Ntfm1_Notificationtemplete(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+        Com_Meth = new Common_Methods(driver);
     }
 
     @FindBy(xpath = "//span[@class='btn-text']")
     WebElement NcNewTemplate;
+    
+    @FindBy(xpath = "//span[text()='Notification Template Name']/parent::label/parent::div/following-sibling::div/input")
+    WebElement NotificationTemplateName;
+  
+    @FindBy(xpath = "//label[text()='Customer Journey']/preceding-sibling::input")
+    WebElement CustomerJourney;
+    
+    @FindBy(xpath = "//div[@class='template-name']")
+    List<WebElement> TemplateName;
+    
+    @FindBy(xpath = "//span[text()='Language']/parent::label/parent::div/following-sibling::div/select")
+    WebElement Language;
+    
+    @FindBy(xpath = "//span[text()='Email Theme']/parent::label/parent::div/following-sibling::div/select")
+    WebElement Emailtheme;
+    
+    @FindBy(xpath = "//span[text()='Default CC']/parent::label/parent::div/following-sibling::div/input")
+    WebElement DefaultCC;
+    
+    @FindBy(xpath = "//span[text()='Default BCC']/parent::label/parent::div/following-sibling::div/input")
+    WebElement DefaultBCC;
+    
+    @FindBy(xpath = "//span[text()='Email Subject']/parent::label/parent::div/following-sibling::div/input")
+    WebElement EmailSubject;
+    
+    @FindBy(xpath = "//button[text()='Email Identifier']")
+    WebElement EmailIdentifier;
+    
+    //-------------------------
+    
+    
     
     @FindBy(xpath = "//input[@placeholder='Search Here...']")
     WebElement Ncsearch;
@@ -50,18 +86,6 @@ public class Ntfm1_Notificationtemplete {
     @FindBy(xpath = "//span[normalize-space()='Modify']")
     WebElement ntpcustprofile1stmodify;
 
-//    @FindBy(xpath = "//span[normalize-space()='Submit']")
-//    WebElement ntpSubmit;
-//
-//    @FindBy(xpath = "//button[normalize-space()='No, Go Back']")
-//    WebElement ntpalertclose;
-//
-//    @FindBy(xpath = "//button[normalize-space()='Yes, Confirm']")
-//    WebElement ntpalertconfirm;
-//
-//    @FindBy(xpath = "//span[normalize-space()='Cancel']")
-//    WebElement ntpcancel;
-
     @FindBy(xpath = "//body/app-root/we-container[@class='ng-star-inserted']/div[@class='main-wrapper']/div[@class='content-wrapper']/div[@class='content']/div[@class='content-main']/app-list-notification-controls[@class='ng-star-inserted']/div[@id='list-noti-ctrl']/div[@id='rcrds-content']/we-section/div[@id='we-section']/div[@class='section-cont']/div[1]/div[1]")
     WebElement ntppending1st;
     
@@ -81,6 +105,44 @@ public class Ntfm1_Notificationtemplete {
 		Assert.assertTrue(NcNewTemplate.isDisplayed(),"New Template button is not displayed");
 		NcNewTemplate.click();
 	}
+   	
+   	public void NewTemplateDetails()
+   	{
+   		wait.until(ExpectedConditions.visibilityOf(NotificationTemplateName));
+		Assert.assertTrue(NotificationTemplateName.isDisplayed(),"Notification TemplateName is not displayed");
+		NotificationTemplateName.sendKeys("Apply for IT Loan ");
+		for (WebElement template : TemplateName) {
+
+		    wait.until(ExpectedConditions.visibilityOf(template));
+
+		    Assert.assertTrue(template.isDisplayed(), 
+		            "Entered TemplateName is not displayed");
+
+		    Assert.assertTrue(template.getText().trim().contains(NotificationTemplateName.getText().trim()),"Entered template name is not reflecting in the Templates");
+		}
+		
+		wait.until(ExpectedConditions.visibilityOf(CustomerJourney));
+		Assert.assertTrue(CustomerJourney.isDisplayed(),"CustomerJourney radio box is not displayed");
+		CustomerJourney.click();
+		wait.until(ExpectedConditions.visibilityOf(Language));
+		Assert.assertTrue(Language.isDisplayed(),"Language Dropdown is not displayed");
+		Com_Meth.Select(Language).selectByIndex(1);
+		wait.until(ExpectedConditions.visibilityOf(Emailtheme));
+		Assert.assertTrue(Emailtheme.isDisplayed(),"Emailtheme Dropdown is not displayed");
+		Com_Meth.Select(Emailtheme).selectByIndex(1);
+		wait.until(ExpectedConditions.visibilityOf(DefaultCC));
+		Assert.assertTrue(DefaultCC.isDisplayed(),"DefaultCC field is not displayed");
+		DefaultCC.sendKeys("ME");
+		wait.until(ExpectedConditions.visibilityOf(DefaultBCC));
+		Assert.assertTrue(DefaultBCC.isDisplayed(),"DefaultBCC field is not displayed");
+		DefaultBCC.sendKeys("ME");
+		wait.until(ExpectedConditions.visibilityOf(EmailSubject));
+		Assert.assertTrue(EmailSubject.isDisplayed(),"Language Dropdown is not displayed");
+		EmailSubject.sendKeys("Demo");
+		wait.until(ExpectedConditions.visibilityOf(EmailIdentifier));
+		Assert.assertTrue(EmailIdentifier.isDisplayed(),"EmailIdentifier tag is not displayed");
+		EmailIdentifier.click();
+   	}
 	
 	public void ClickApprovedRecordStatuscard()
 	{

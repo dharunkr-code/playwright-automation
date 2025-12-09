@@ -1,10 +1,10 @@
 package TestScripts;
 
 import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
+import GenericUtility.ConfigReader;
 import POM_Class.Campaign1_Dashboard;
 import POM_Class.Campaign_Menus;
 import POM_Class.LoginScreen;
@@ -26,11 +26,10 @@ public class LoginScreenTest extends Base {
     public void CarisailScreen() {
     	login.ClickCarisail();
     }
-
-    @Parameters({"username", "password"})
+    
     @Test(priority = 2)
-    public void ValidLogin(String username, String password) {
-    	login.login(username, password);
+    public void ValidLogin() {
+    	login.login(ConfigReader.get("Buzzuser3"), ConfigReader.get("Password"));
     	Cam_Dash.valid_Toast();
     	Cam_Menu.ClickonSignout();
     	login.LogOut_Toast();

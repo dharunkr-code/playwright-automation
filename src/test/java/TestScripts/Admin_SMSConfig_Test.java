@@ -6,6 +6,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import GenericUtility.Base;
+import GenericUtility.Common_Methods;
 import GenericUtility.ConfigReader;
 import GenericUtility.WindowHandling;
 import POM_Class.Admin1_Dashboard;
@@ -23,6 +24,7 @@ public class Admin_SMSConfig_Test extends Base{
 	WindowHandling Wind_Handle;
 	Admin2_SMSConfiguration SMSConfig2;
 	Admin2_Dashboard Adm2_Dash;
+	Common_Methods com_Meth;
 	
 	@BeforeClass
     public void loginTo() {
@@ -38,21 +40,32 @@ public class Admin_SMSConfig_Test extends Base{
     	Adm_Menu = new Admin_Menus(driver);
     	SMSConfig1 = new Admin1_SMSConfiguration(driver);
     	SMSConfig2 = new Admin2_SMSConfiguration(driver);
+    	com_Meth = new Common_Methods(driver);
     }
 
     @Test(priority = 1)
+    public void SelectRole_Verifymenus()
+	{
+    	Adm1_Dash.SelectRole("Administrator");
+    	Adm_Menu.MenuCount(4);
+    	Adm_Menu.VisibilityofProfilemenu1();
+	}
+    
+    @Test(priority = 2)
     public void Navigation() {
     	Adm_Menu.Click_AppConfiguration();
     	Adm_Menu.Click_SMSConfiguration();
     }
     
-    @Test(priority = 2)
+    @Test(priority = 3)
     public void New() {
     	SMSConfig1.ClickNewSMSConfig();
-    	SMSConfig1.ClickSMSConfigBreadgrums();
+    	SMSConfig1.NewSMSConfigDetails();
+    	com_Meth.ClickSubmit("YesConfirmButton");
+    	com_Meth.ValidateSuccessToast(" Success ", "New SMS config. has been created");
     }
     
-    @Test(priority = 3)
+    @Test(priority = 4)
     public void Approved() {
     	SMSConfig1.ClickApprovedRecordStatuscard();
     	SMSConfig1.Searchrecord("Dharun");
@@ -60,20 +73,20 @@ public class Admin_SMSConfig_Test extends Base{
     	SMSConfig1.ClickStatus();
     }
     
-    @Test(priority = 4)
+    @Test(priority = 5)
     public void Approved_Modify() {
     	SMSConfig1.ClickModifyButton();
     	SMSConfig1.ClickSMSConfigBreadgrums();
     }
     
-    @Test(priority = 5)
+    @Test(priority = 6)
     public void Pagination1() throws Exception{
     	SMSConfig1.ClickPaginationRight();
     	SMSConfig1.Clickandselect_Itemperpage(1);
     }
     
     //Pending
-    @Test(priority = 6)
+    @Test(priority = 7)
     public void Pending() {
     	SMSConfig1.ClickPendingRecordsStatuscard();
     	SMSConfig1.Searchrecord("Dharun");
@@ -82,14 +95,14 @@ public class Admin_SMSConfig_Test extends Base{
     	SMSConfig1.ClickSMSConfigBreadgrums();
     }
     
-    @Test(priority = 7)
+    @Test(priority = 8)
     public void Pagination11() throws Exception{
     	SMSConfig1.ClickPendingRecordsStatuscard();
     	SMSConfig1.ClickPaginationRight();
     	SMSConfig1.Clickandselect_Itemperpage(1);
     }
     
-    @Test(priority = 8)
+    @Test(priority = 9)
     public void WindowHandle()
     {
     	String url = ConfigReader.get("app.url");
@@ -98,26 +111,35 @@ public class Admin_SMSConfig_Test extends Base{
     	
     }
     
-    @Test(priority = 9)
+    @Test(priority = 10)
     public void login2() {
     	login.login(ConfigReader.get("Admin2"), ConfigReader.get("Password"));
         Adm2_Dash = new Admin2_Dashboard(driver);
         Adm2_Dash.valid_Toast();
     }
     
-    @Test(priority = 10)
+    @Test(priority = 11)
+    public void SelectRole_Verifymenus2()
+	{
+    	Adm1_Dash.SelectRole("Administrator");
+    	Adm_Menu.MenuCount(4);
+    	Adm_Menu.VisibilityofProfilemenu2();
+	}
+    
+    @Test(priority = 12)
     public void Navigation2() {
     	Adm_Menu.Click_AppConfiguration();
     	Adm_Menu.Click_SMSConfiguration();
     }
     
-    @Test(priority = 11)
+    @Test(priority = 13)
     public void New2() {
     	SMSConfig2.ClickNewSMSConfig();
-    	SMSConfig2.ClickSMSConfigBreadgrums();
+    	SMSConfig2.NewSMSConfigDetails();
+    	com_Meth.Clickcancelbutton("YesConfirmButton", "/sms-configuration/list", "sms-configuration");
     }
     
-    @Test(priority = 12)
+    @Test(priority = 14)
     public void Approved2() {
     	SMSConfig2.ClickApprovedRecordStatuscard();
     	SMSConfig2.Searchrecord("Dharun");
@@ -125,20 +147,20 @@ public class Admin_SMSConfig_Test extends Base{
     	SMSConfig2.ClickStatus();
     }
     
-    @Test(priority = 13)
+    @Test(priority = 15)
     public void Approved_Modify2() {
     	SMSConfig2.ClickModifyButton();
     	SMSConfig2.ClickSMSConfigBreadgrums();
     }
     
-    @Test(priority = 14)
+    @Test(priority = 16)
     public void Pagination2() throws Exception{
     	SMSConfig2.ClickPaginationRight();
     	SMSConfig2.Clickandselect_Itemperpage(1);
     }
     
     //Pending
-    @Test(priority = 15)
+    @Test(priority = 17)
     public void Pending2() {
     	SMSConfig2.ClickPendingRecordsStatuscard();
     	SMSConfig2.Searchrecord("Dharun");
@@ -170,7 +192,7 @@ public class Admin_SMSConfig_Test extends Base{
         }    
     }
     
-    @Test(priority = 16)
+    @Test(priority = 18)
     public void Pagination22() throws Exception{
     	SMSConfig2.ClickPendingRecordsStatuscard();
     	SMSConfig2.ClickPaginationRight();

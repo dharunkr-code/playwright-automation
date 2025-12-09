@@ -1,6 +1,7 @@
 package POM_Class;
 
-import org.apache.xmlbeans.impl.xb.xsdschema.FieldDocument;
+import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -10,21 +11,29 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-import java.time.Duration;
+import GenericUtility.Common_Methods;
 
 public class Ntfm2_Emailtheme {
     WebDriver driver;
     WebDriverWait wait;
+    Common_Methods Com_Meth;
 
     public Ntfm2_Emailtheme(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
         wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+        Com_Meth = new Common_Methods(driver);
     }
     
     
     @FindBy(xpath = "//span[@class='btn-text']")
     WebElement etnewtheme;
+    
+    @FindBy(xpath = "//input[@class='ng-untouched ng-pristine ng-invalid ng-star-inserted']")
+    WebElement ThemeName;
+  
+    @FindBy(xpath="//input[@id='we-file']")
+	WebElement  fileinput;
 
     @FindBy(xpath = "//input[@placeholder='Search Here...']")
     WebElement etsearch;
@@ -59,17 +68,6 @@ public class Ntfm2_Emailtheme {
     @FindBy(xpath="//span[@class='remaining-bc ng-star-inserted']")
 	WebElement  EmailThemeBreadgrums;
     
-//    @FindBy(xpath = "//span[normalize-space()='Submit']")
-//    WebElement etSubmit;
-//
-//    @FindBy(xpath = "//span[normalize-space()='Cancel']")
-//    WebElement etcancel;
-
-//    @FindBy(xpath = "//button[normalize-space()='No, Go Back']")
-//    WebElement etalertclose;
-//
-//    @FindBy(xpath = "//button[normalize-space()='Yes, Confirm']")
-//    WebElement etalertconfirm;
     
     @FindBy(xpath="//button[contains(@class,'next-btn')]")
 	WebElement  Paginationgreaterthanarrow;
@@ -83,6 +81,16 @@ public class Ntfm2_Emailtheme {
 		wait.until(ExpectedConditions.visibilityOf(etnewtheme));
 		Assert.assertTrue(etnewtheme.isDisplayed(),"New Email Theme button is not displayed");
 		etnewtheme.click();
+	}
+	
+	public void NewEmailThemeDetails()
+	{
+		wait.until(ExpectedConditions.visibilityOf(ThemeName));
+		Assert.assertTrue(ThemeName.isDisplayed(),"ThemeName field is not displayed");
+		ThemeName.sendKeys("Demo Theme");
+		wait.until(ExpectedConditions.visibilityOf(fileinput));
+		Assert.assertTrue(fileinput.isDisplayed(),"Fileinput field is not displayed");
+		Com_Meth.fileupload(fileinput);
 	}
 	
 	public void ClickApprovedRecordStatuscard()

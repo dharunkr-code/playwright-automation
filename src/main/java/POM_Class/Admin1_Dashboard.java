@@ -1,6 +1,7 @@
 package POM_Class;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.WebDriver;
@@ -31,7 +32,13 @@ public class Admin1_Dashboard {
 	@FindBy(xpath="//timesicon[contains(@class,'p-toast-close-icon')]//*[name()='svg']")
 	WebElement  CancelLoginToast;
 	
-	//
+	//New role dropdown
+	
+		@FindBy(xpath="//div[@class='role-dropdown-cont']")
+		WebElement  RolesDropdown;
+		
+		@FindBy(xpath="//div[@class='each-opt ng-star-inserted']")
+		List<WebElement>  DropdownoptionList;
 	
 	@FindBy(xpath = "//div[@id='users-cont']//div[@class='header']")
 	WebElement UsersTab;
@@ -196,6 +203,28 @@ public class Admin1_Dashboard {
 			
 		}
 		
+	}
+	
+	public void SelectRole(String Role)
+	{
+		wait.until(ExpectedConditions.visibilityOf(RolesDropdown));
+    	Assert.assertTrue(RolesDropdown.isDisplayed(), "Roles Dropdown is not displayed");
+    	RolesDropdown.click();
+
+        boolean isFound = false;
+
+        for (WebElement opt : DropdownoptionList)
+        {
+            if (opt.getText().trim().contains(Role))
+            {
+                opt.click(); 
+                isFound = true;
+                break;
+            }
+        }
+    	wait.until(ExpectedConditions.visibilityOf(RolesDropdown));
+    	Assert.assertTrue(RolesDropdown.isDisplayed(), "Roles Dropdown is not displayed after selecting a option");
+    	Assert.assertTrue(RolesDropdown.getText().contains(Role), "The selected option  is not displayed");
 	}
 
 

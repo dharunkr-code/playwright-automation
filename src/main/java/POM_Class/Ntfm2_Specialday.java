@@ -107,9 +107,9 @@ public class Ntfm2_Specialday {
 	
 	public void ClickRecord1()
 	{
-		wait.until(ExpectedConditions.visibilityOf(spcpending1st));
-		Assert.assertTrue(spcpending1st.isDisplayed(),"Record1 is not displayed");
-		spcpending1st.click();
+		wait.until(ExpectedConditions.visibilityOf(spc1stelement));
+		Assert.assertTrue(spc1stelement.isDisplayed(),"Record1 is not displayed");
+		spc1stelement.click();
 	}
 	
 	public void ClickStatus()
