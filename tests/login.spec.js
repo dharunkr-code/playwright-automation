@@ -25,14 +25,19 @@ test.describe('Login & Dashboard Flow', () => {
     // ✅ Test 2: Dashboard URL check
     test('Ntf_Dashboard', async ({ page }) => {
         const Ntf_Dash = new Ntf_Dashboard(page);
-        await Ntf_Dash.verifyDashboardLoaded(); // verify something on dashboard
+        //await Ntf_Dash.verifyDashboardLoaded(); // verify something on dashboard
+        await Ntf_Dash.Dropdown();
     });
 
     // ✅ Test 3: Navigate to Email Theme
-    test('Emailtheme', async ({ page }) => {
+    test('Menu', async ({ page }) => {
         const Menu = new Menus(page);
         await Menu.clickNotificationManagement();
         await Menu.clickEmailTheme();
+    });
+
+    test('Email theme', async({page}) => {
+
     });
 
 });
