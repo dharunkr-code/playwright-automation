@@ -1,30 +1,51 @@
-import { expect } from '@playwright/test';
+class LoginPage {
 
-export default class LoginPage {
+  constructor(page) {
+    this.page = page;
 
-    constructor(page) {
-        this.page = page;
+    // All elements on login page
+    this.usernameInput  = page.locator('input[placeholder="Username"]');
+    this.passwordInput  = page.locator('input[placeholder="Password"]');
+    this.loginButton    = page.locator('button:has-text("Login")');
+    this.forgotPassword = page.locator('text=Forgot Password ?');
+    this.eyeIcon        = page.locator('button[aria-label="toggle password"]');
+    this.errorMessage   = page.locator('.error-message');
+  }
 
-        this.username = page.getByPlaceholder('Username');
-        this.password = page.getByPlaceholder('Password');
-        this.loginBtn = page.locator('button', { hasText: 'Login' });
-        this.forgotPasswordButton = page.getByText('Forgot Password ?');
-    }
+  async goto(url) {
+    await this.page.goto(url);
+  }
 
-    async goto() {
-        await this.page.goto(
-            'http://192.168.0.70:9090/buzz-3.0/#/',
-            { waitUntil: 'networkidle' }
-        );
-    }
+  async enterUsername(username) {
+    await this.usernameInput.fill(username);
+  }
 
-    async login(user, pass) {
-        await expect(this.username).toBeVisible();
-        await this.username.fill(user);
-        await expect(this.password).toBeVisible();
-        await this.password.fill(pass);
-        await expect(this.loginBtn).toBeVisible();
-        await this.loginBtn.click();
-    }
-   
+  async enterPassword(password) {
+    await this.passwordInput.fill(password);
+  }
+
+  async clickLogin() {
+    await this.loginButton.click();
+  }
+
+  async login(username, password) {
+    await this.enterUsername(username);
+    await this.enterPassword(password);
+    await this.clickLogin();
+  }
+
+  async clickForgotPassword() {
+    await this.forgotPassword.click();
+  }
+
+  async togglePasswordVisibility() {
+    await this.eyeIcon.click();
+  }
+
+  async pressEnter() {
+    await this.page.keyboard.press('Enter');
+  }
+
 }
+
+module.exports = { LoginPage }; // ✅ Export here
