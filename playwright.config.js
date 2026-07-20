@@ -8,7 +8,7 @@
 // + implicitlyWait + VideoRecorderUtility
 // =====================================================
 
-const { defineConfig } = require('@playwright/test');
+const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
 
@@ -46,7 +46,8 @@ module.exports = defineConfig({
 
     // SELENIUM → driver.get(ConfigReader.get("app.url"))
     // PLAYWRIGHT → baseURL here, then page.goto('/') in tests
-    baseURL: process.env.APP_URL || 'https://yourapp.com',
+    // Note: URL should come from testData.json, this is just a fallback
+    baseURL: process.env.APP_URL || '',
 
     // ── Browser Args ─────────────────────────────────
     // SELENIUM → options.addArguments("--disable-save-password-bubble")
@@ -94,4 +95,23 @@ module.exports = defineConfig({
 
   // ── Output folder for videos/screenshots ───────────
   outputDir: 'test-results/',
+
+  // ── Browser Projects ───────────────────────────────
+  // SELENIUM → driver = new ChromeDriver() / FirefoxDriver()
+  // PLAYWRIGHT → Define projects for each browser
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    // Uncomment to enable other browsers
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
+  ],
 });
