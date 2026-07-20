@@ -1,0 +1,8 @@
+{
+  "_comment": "SELENIUM EQUIVALENT: ConfigReader.get('app.url'), ConfigReader.get('Admin1')",
+  "_note": "This replaces your ConfigReader.loadProperties() + .properties file",
+
+  "appUrl": "http://192.168.0.70:9090/buzz-3.0/#",
+  "Admin1": "ADMIN1",
+  "Password": "Password@123"
+}
