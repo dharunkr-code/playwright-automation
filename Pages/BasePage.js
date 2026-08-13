@@ -12,7 +12,7 @@
 // ❌ URL / creds    → testData.json
 // =====================================================
 
-const { expect } = require('@playwright/test');
+const { expect } =  require('@playwright/test');
 
 class BasePage {
 
