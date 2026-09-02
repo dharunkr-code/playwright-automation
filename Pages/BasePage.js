@@ -12,7 +12,7 @@
 // ❌ URL / creds    → testData.json
 // =====================================================
 
-const { expect } =  require('@playwright/test');
+const { expect } = require('@playwright/test');
 
 class BasePage {
 
@@ -85,5 +85,4 @@ class BasePage {
     return await this.page.title();
   }
 }
-
 module.exports = { BasePage };

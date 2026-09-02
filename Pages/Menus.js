@@ -1,6 +1,7 @@
-import { expect } from '@playwright/test';
+// bringing something IN
+const { expect } = require('@playwright/test');
 
-export default class Menus {
+class Menus {
 
     constructor(page) {
         this.page = page;
@@ -12,6 +13,7 @@ export default class Menus {
         this.dashboardIcon = page.locator("//span[text()='dashboard']");
         this.dashboard = page.locator("//span[text()='Dashboard']");
 
+        //Notification manager
         // Customer Management
         this.customerManagementIcon = page.locator("//span[normalize-space()='switch_account']");
         this.customerManagement = page.locator("//span[normalize-space()='Customer Management']");
@@ -46,6 +48,74 @@ export default class Menus {
         this.specialDayIcon = page.locator("//span[text()='celebration']");
         this.specialDay = page.locator("//div[text()='Special Day']");
 
+
+        //ADMIN
+        this.Usermanagement_menu = page.getByText('User Management');
+
+        this.userManagementIcon = page.locator("//span[@data-testid='user-management-icon']");
+
+        this.User_Management =
+            page.locator("//span[normalize-space()='User Management']");
+
+        this.User_icon =
+            page.locator("//span[normalize-space()='account_circle']");
+
+        this.User =
+            page.locator("//div[normalize-space()='Users']");
+
+        this.Role_icon =
+            page.locator("//span[normalize-space()='user_attributes']");
+
+        this.Role =
+            page.locator("//div[normalize-space()='Roles']");
+
+        this.AppConfiguration_icon =
+            page.locator("//span[normalize-space()='notification_settings']");
+
+        this.AppConfiguration =
+            page.locator("//span[normalize-space()='App Configuration']");
+
+        this.AppProperties_icon =
+            page.locator("//span[normalize-space()='group']");
+
+        this.AppProperties =
+            page.locator("//div[normalize-space()='App Properties']");
+
+        this.EmailConfiguration_icon =
+            page.locator("//span[normalize-space()='stacked_email']");
+
+        this.EmailConfiguration =
+            page.locator("//div[normalize-space()='Email Configuration']");
+
+        this.SMSConfiguration_icon =
+            page.locator("//div[@class='family ng-star-inserted']//div[3]//span[1]");
+
+        this.SMSConfiguration =
+            page.locator("//div[normalize-space()='Sms Configuration']");
+
+        this.WhatsappConfiguration_icon =
+            page.locator("//div[@class='child ng-star-inserted']//span[@class='child-icon material-symbols-outlined icon-filled'][normalize-space()='chat']");
+
+        this.WhatsappConfiguration =
+            page.locator("//div[normalize-space()='WhatsApp Configuration']");
+
+        this.SecurityParameter_icon =
+            page.locator("//span[normalize-space()='security']");
+
+        this.SecurityParameter =
+            page.locator("//div[normalize-space()='Security Parameter']");
+
+        this.JobControl_icon =
+            page.locator("//span[@class='material-symbols-outlined mr-2 menu-icon icon-filled'][normalize-space()='assignment_ind']");
+
+        this.JobControl =
+            page.locator("//aside[@class='menu-cont flex flex-row justify-center scroll-align scrollbar-thin scrollbar-thumb-gray-300']//li[5]//a[1]");
+    
+
+        //Campaign management
+
+
+        
         // Profile
         this.profilePhoto = page.locator("//img[@alt='Profile']");
         this.profileName1 = page.locator("//span[normalize-space()='BUZZUSER1']");
@@ -189,6 +259,103 @@ export default class Menus {
     await expect(this.page).toHaveURL(/notification-logs\/list/);
     }
 
+    //ADMIN
+    //  USER MANAGEMENT 
+   async clickUserManagement() {
+    await expect(this.User_Management, "User Management menu is not visible").toBeVisible();
+    await this.User_Management.click();
+    //await expect(this.page).toHaveURL(/user-management\/list/);
+}
+
+    async Click_User() {
+    await expect(this.User_icon).toBeVisible();
+    await expect(this.User).toBeVisible();
+
+    await this.User.click();
+
+    //await expect(this.page).toHaveURL(/\/user-management\/users\/list/);
+}
+
+    async Click_Role() {
+    await expect(this.Role_icon).toBeVisible();
+    await expect(this.Role).toBeVisible();
+
+    await this.Role.click();
+
+    //await expect(this.page).toHaveURL(/\/user-management\/role\/list/);
+}
+
+    async Click_AppConfiguration() {
+    await expect(this.AppConfiguration_icon).toBeVisible();
+    await expect(this.AppConfiguration).toBeVisible();
+
+    await this.AppConfiguration.click();
+}
+
+async Click_AppProperties() {
+    await expect(this.AppProperties_icon).toBeVisible();
+    await expect(this.AppProperties).toBeVisible();
+
+    await this.AppProperties.click();
+
+    //await expect(this.page).toHaveURL( /\/app-configuration\/app-properties\/list/);
+}
+
+    async Click_EmailConfiguration() {
+    await expect(this.EmailConfiguration_icon).toBeVisible();
+    await expect(this.EmailConfiguration).toBeVisible();
+
+    await this.EmailConfiguration.click();
+
+    // await expect(this.page).toHaveURL(
+    //     /\/app-configuration\/email-configuration\/list/
+    // );
+}
+
+    async Click_SMSConfiguration() {
+    await expect(this.SMSConfiguration_icon).toBeVisible();
+    await expect(this.SMSConfiguration).toBeVisible();
+
+    await this.SMSConfiguration.click();
+
+    // await expect(this.page).toHaveURL(
+    //     /\/app-configuration\/sms-configuration\/list/
+    // );
+}
+
+    async Click_WhatsappConfiguration() {
+    await expect(this.WhatsappConfiguration_icon).toBeVisible();
+    await expect(this.WhatsappConfiguration).toBeVisible();
+
+    await this.WhatsappConfiguration.click();
+
+    // await expect(this.page).toHaveURL(
+    //     /\/whatsapp-configuration\/list/
+    // );
+}
+
+    async Click_SecurityParameter() {
+    await expect(this.SecurityParameter_icon).toBeVisible();
+    await expect(this.SecurityParameter).toBeVisible();
+
+    await this.SecurityParameter.click();
+
+    // await expect(this.page).toHaveURL(
+    //     /\/app-configuration\/security-parameter\/list/
+    // );
+}
+
+    async Click_JobControl() {
+    await expect(this.JobControl_icon).toBeVisible();
+    await expect(this.JobControl).toBeVisible();
+
+    await this.JobControl.click();
+
+    // await expect(this.page).toHaveURL(
+    //     /\/app-configuration\/job-control\/list/
+    // );
+}
+
     //  ABOUT US 
     async clickAboutUs() {
     await this.aboutUs.scrollIntoViewIfNeeded();
@@ -227,3 +394,5 @@ export default class Menus {
     }
 
 }
+// sending something OUT
+module.exports = { Menus };

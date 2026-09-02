@@ -1,17 +1,14 @@
 const { expect } = require('@playwright/test');
-const { create } = require('domain');
-const { Common_Meth } = require('./Common_Meth');
-class UserPage
-{
-    constructor(page) {
-    this.page = page;
+const { Menus } = require('../Pages/Menus.js');
 
-    this.logo = page.getByRole('img', { name: 'WeEngage' }); 
+class UserPage {
+  constructor(page) {
+    this.page = page;
+    this.menus = new Menus(page);
+
+    this.logo = page.getByRole('img', { name: 'WeEngage' });
     this.Campaignbutton = page.getByRole('button', { name: '1' });
 
-    //this.Marketingrole = page.getByText('User Management');
-   // this.Customermanagement_menu = page.getByTestId('notificationmanager-option');
-    this.Usermanagement_menu = page.getByText('User Management');
     this.newuser_button = page.getByRole('button', { name: 'add New User' });
     this.userid_field = page.getByTestId('user-id-input');
     this.emailid_field = page.getByTestId('email-id-input');
@@ -19,64 +16,103 @@ class UserPage
     this.lastname_field = page.getByTestId('last-name-input');
     this.phoneno_field = page.getByTestId('phone-no-input');
     this.password_field = page.getByTestId('user-password-input');
-    //this.choosefile_button = page.getByRole('button', { name: 'Choose File' });
     this.file_input = page.locator("//input[@id='we-file']");
     this.Selectall_Branchaccess_Checkbox = page.locator("//span[@data-testid='selectAllBranches-checkbox']");
     this.Branchaccess_602 = page.locator("//span[@data-testid='602---mybucks-limbe-bureau']");
     this.Selectall_Roleaccess_Checkbox = page.locator("//span[@data-testid='selectAllRoles-checkbox']");
     this.Roleaccess_Notificationmanager = page.locator("//span[@data-testid='notificationmanager']");
-    this.Roleaccess_Admin = page.locator("label[for='accessrole-0-checkbox']");
+    this.Roleaccess_Admin = page.locator("//span[@data-testid='administrator1']");
+
+    // ─── Disable / Enable / Unlock ───────────────────
+    this.Disablebutton = page.locator("//button[@data-testid='disable-btn']");
+    this.Enablebutton = page.locator("//button[@data-testid='enable-btn']");
+    this.Unlockbutton = page.locator("//button[@data-testid='unlock-user-btn']");
+
+    //View screen
+    this.lastname_value = page.locator("//span[text()='Last Name']/parent::div/following-sibling::div//span");
+    this.phoneno_value = page.locator("//span[text()='Phone Number']/parent::div/following-sibling::div//span");
+    this.usersBreadcrumb = page.locator("//span[@data-testid='users-remaining-breadcrumb']");
+  }
+
+  getDisablebutton() { return this.Disablebutton; }
+
+async create(data) {
+    await this.menus.clickUserManagement();
+    await expect(this.newuser_button).toBeVisible();
+    await this.newuser_button.click();
+
+    await this.userid_field.waitFor({ state: 'visible' });
+    await this.userid_field.fill(data.UserId);
+
+    await this.emailid_field.waitFor({ state: 'visible' });
+    await this.emailid_field.fill(data.Email);
+
+    await this.firstname_field.waitFor({ state: 'visible' });
+    await this.firstname_field.fill(data.FirstName);
+
+    await this.lastname_field.waitFor({ state: 'visible' });
+    await this.lastname_field.fill(data.LastName);
+
+    await this.phoneno_field.waitFor({ state: 'visible' });
+    await this.phoneno_field.fill(data.Phone);
+
+    await this.password_field.waitFor({ state: 'visible' });
+    await this.password_field.fill(data.Password);
+
+    await this.file_input.setInputFiles('./Resources/1000003191.jpg');
+    await this.Branchaccess_602.waitFor({ state: 'visible' });
+    await this.Branchaccess_602.click();
+    await this.Roleaccess_Admin.click();
+}
+
+async modify(createData, modifyData) {
+    // Verify pre-filled values match what create() originally set
+    await expect(this.firstname_field, 'First name not pre-filled').toHaveValue(createData.FirstName);
+    await expect(this.lastname_field, 'Last name not pre-filled').toHaveValue(createData.LastName);
+    await expect(this.phoneno_field, 'Phone number not pre-filled').toHaveValue(createData.Phone);
+    await expect(this.emailid_field, 'Email not pre-filled').toHaveValue(createData.Email);
+
+    // Apply only the fields present in modifyData
+    if (modifyData.LastName) {
+        await this.lastname_field.clear();
+        await this.lastname_field.fill(modifyData.LastName);
     }
-
-    async create(Username){
-        await this.Usermanagement_menu.click();
-        await expect(this.newuser_button).toBeVisible();
-        await this.newuser_button.click();
-        await this.userid_field.waitFor({ state: 'visible' });
-        await this.userid_field.fill(Username);
-        await this.emailid_field.waitFor({ state: 'visible' });
-        await this.emailid_field.fill("dharunprasad.kr@wecodee.com.com");
-        await this.firstname_field.waitFor({ state: 'visible' });
-        await this.firstname_field.fill("Dharun");
-        await this.lastname_field.waitFor({ state: 'visible' });
-        await this.lastname_field.fill("Prasad");
-        await this.phoneno_field.waitFor({ state: 'visible' });
-        await this.phoneno_field.fill("9876543210");
-        await this.password_field.waitFor({ state: 'visible' });
-        await this.password_field.fill("Password@123");
-        //await this.choosefile_button.waitFor({ state: 'visible' });
-        await this.file_input.setInputFiles('./Resources/1000003191.jpg');
-        await this.Branchaccess_602.waitFor({ state: 'visible' });
-        await this.Branchaccess_602.click();
-        // await this.Roleaccess_Notificationmanager.waitFor({ state: 'visible' });
-        // await this.Roleaccess_Notificationmanager.click();
-        // await this.Roleaccess_Admin.waitFor({ state: 'visible' });
-        // await this.Roleaccess_Admin.scrole
-       // await this.Roleaccess_Admin.scrollIntoViewIfNeeded();
-       await this.Roleaccess_Admin.click();
+    if (modifyData.Phone) {
+        await this.phoneno_field.clear();
+        await this.phoneno_field.fill(modifyData.Phone);
     }
+}
 
-    async Try_to_Approve_or_reject() {
-        await Common_Meth.ClickStatus_verify_lables_values_statusbar();
-        await Common_Meth.ClickApproveButton();
-        await Common_Meth.Toast(Common_Meth.getSuccessToasticon(), " FORBIDDEN ", "Maker cannot approve the record");
-        await Common_Meth.ClickRejectButton();
-        await Common_Meth.Toast(Common_Meth.getCancelToasticon(), " FORBIDDEN ", "Maker cannot reject the record");
-        await Common_Meth.ClickDeleteButton();
-        await Common_Meth.Toast(Common_Meth.getSuccessToasticon(), " Success ", "User Deleted Successfully");
-        await expect(page).toHaveURL(testData.appUrl+'/dashboard');
-    }
-    
-    
+  async ClickDisableButton() {
+    await expect(this.Disablebutton, 'Disable button is not displayed').toBeVisible();
+    await this.Disablebutton.click();
+  }
 
- 
+  async ClickEnableButton() {
+    await expect(this.Enablebutton, 'Enable button is not displayed').toBeVisible();
+    await this.Enablebutton.click();
+  }
 
+  async ClickUnlockButton() {
+    await expect(this.Unlockbutton, 'Unlock button is not displayed').toBeVisible();
+    await this.Unlockbutton.click();
+  }
 
- 
+    async verifyValuesRevertedAfterReject(originalData) {
+    await expect(this.lastname_value, 'Last Name value is not displayed').toBeVisible();
+    await expect(this.lastname_value, 'Last Name did not revert to pre-modify value').toHaveText(originalData.LastName);
 
- 
-  
-  
+    await expect(this.phoneno_value, 'Phone Number value is not displayed').toBeVisible();
+    await expect(this.phoneno_value, 'Phone Number did not revert to pre-modify value').toHaveText(originalData.Phone);
+  }
+
+  async clickUsersBreadcrumb() {
+    await expect(this.usersBreadcrumb, 'Users breadcrumb is not displayed').toBeVisible();
+    await this.usersBreadcrumb.click();
+  }
 }
 
 module.exports = { UserPage };
+
+
+

@@ -21,7 +21,7 @@ module.exports = defineConfig({
   fullyParallel: false, // Keep false if your tests depend on login state
 
   // ── How many retries on failure? ───────────────────
-  retries: 1,
+  retries: 0,
 
   // ── Timeout for each test ──────────────────────────
   // SELENIUM → implicitlyWait(Duration.ofSeconds(50))
