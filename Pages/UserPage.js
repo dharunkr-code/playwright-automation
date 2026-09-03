@@ -35,6 +35,8 @@ class UserPage {
   }
 
   getDisablebutton() { return this.Disablebutton; }
+  getEnablebutton() { return this.Enablebutton; }
+  getUnlockbutton() { return this.Unlockbutton; }
 
 async create(data) {
     await this.menus.clickUserManagement();

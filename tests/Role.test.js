@@ -6,7 +6,8 @@ const { RolePage } = require('../Pages/RolePage.js');
 const { WindowHandling } = require('../Pages/WindowHandling.js');
 const { Menus } = require('../Pages/Menus.js');
 
-const APP_URL = testData.appUrl + '/login';
+const APP_URL = testData.appUrl + '/login'; 
+const ROLE_NAME = "roledharun";
 
 test.describe.serial('WeEngage Role Page Tests', () => {
   let page, loginPage, CommonMeth, RoleScreen, TabHandling, menus;
@@ -32,30 +33,26 @@ test.describe.serial('WeEngage Role Page Tests', () => {
 
   test('TC02 - Role Create', async () => {
     await CommonMeth.RoleDropdown("ADMINISTRATOR1");
-    await RoleScreen.NewRole("RoleDharun");
+    await RoleScreen.Create(ROLE_NAME," Administrator ");
     await CommonMeth.ClickSubmit("YesConfirmButton");
     await CommonMeth.Toast(CommonMeth.getSuccessToasticon(), "Success", "Role Created Successfully");
   });
   test('TC03 - Maker cannot approve or reject own record, then delete', async () => {
-    await CommonMeth.Searchrecord("RoleDharun");
-    await CommonMeth.ClickPendingRecordsStatuscard();
-    await CommonMeth.ClickRecord("RoleDharun");
-
-    await CommonMeth.ClickApproveButton();
-    // TODO: confirm real toast text + icon for this forbidden case
-    await CommonMeth.Toast(CommonMeth.getWarningToasticon(), "Forbidden", "Maker cannot approve the record");
-
-    await CommonMeth.ClickRejectButton();
-    // TODO: confirm real toast text + icon for this forbidden case
-    await CommonMeth.Toast(CommonMeth.getWarningToasticon(), "Forbidden", "Maker cannot reject the record");
-
-    await CommonMeth.ClickDeleteButton();
-    await CommonMeth.ClickSubmit("YesConfirmButton");
-    await CommonMeth.Toast(CommonMeth.getSuccessToasticon(), "Role", "Role Deleted Successfully");
-  });
+      await CommonMeth.ClickPendingRecordsStatuscard();
+      await CommonMeth.Searchrecord(ROLE_NAME);
+      await CommonMeth.ClickRecord(ROLE_NAME);
+  
+      await CommonMeth.ClickApproveButton();
+      await CommonMeth.Toast_approve_sameuser();
+  
+      await CommonMeth.ClickRejectButton();
+      await CommonMeth.Toast_reject_sameuser();
+      await CommonMeth.ClickDeleteButton("YesConfirmButton");
+      await CommonMeth.Toast(CommonMeth.getSuccessToasticon(), "Success", "Role Deleted Successfully");
+    });
 
   test('TC04 - Create a record to approve in checker', async () => {
-    await RoleScreen.NewRole("RoleDharun");
+    await RoleScreen.NewRole(ROLE_NAME);
     await CommonMeth.ClickSubmit("YesConfirmButton");
     await CommonMeth.Toast(CommonMeth.getSuccessToasticon(), "Role", "Role Created Successfully");
   });
@@ -69,17 +66,17 @@ test.describe.serial('WeEngage Role Page Tests', () => {
     await CommonMeth.RoleDropdown("ADMINISTRATOR1");
     await RoleScreen.Click_Usermaagement();
     await menus.Click_Role();
-    await CommonMeth.Searchrecord("RoleDharun");
+    await CommonMeth.Searchrecord(ROLE_NAME);
     await CommonMeth.ClickPendingRecordsStatuscard();
-    await CommonMeth.ClickRecord("RoleDharun");
+    await CommonMeth.ClickRecord(ROLE_NAME);
     await CommonMeth.ClickApproveButton();
     await CommonMeth.ClickSubmit("YesConfirmButton");
     await CommonMeth.Toast(CommonMeth.getSuccessToasticon(), "Role", "Role Approved Successfully");
   });
 
   test('TC06 - Modify a record', async () => {
-    await CommonMeth.Searchrecord("RoleDharun");
-    await CommonMeth.ClickRecord("RoleDharun");
+    await CommonMeth.Searchrecord(ROLE_NAME);
+    await CommonMeth.ClickRecord(ROLE_NAME);
     await CommonMeth.ClickModifyButton();
     await RoleScreen.modify();
     await CommonMeth.ClickSubmit("YesConfirmButton");

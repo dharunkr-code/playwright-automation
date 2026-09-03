@@ -71,12 +71,12 @@ async clickCustomersButton() {
 }
 
   async enterUsername(username) {
-    await this.usernameInput.clear();
+    //await this.usernameInput.clear();
     await this.usernameInput.fill(username);
   }
 
   async enterPassword(password) {
-    await this.passwordInput.clear();
+    //await this.passwordInput.clear();
     await this.passwordInput.fill(password);
   }
 

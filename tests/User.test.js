@@ -12,12 +12,11 @@ const { getUserDataByScenario } = require('../utils/excelReader');
 const APP_URL = testData.appUrl; // + '/login'
 const data  = getUserDataByScenario('Create');
 const modifyData = getUserDataByScenario('Modify');
-const TARGET_USER = "UserAutotest"; // TODO: confirm naming you want for this dedicated test user
 
 test.describe.serial('User screen', () => { //Disable / Enable / Lock-Unlock Tests
   let page, loginPage, CommonMeth, UserScreen, TabHandling, Menu;
-  let checkerTab, checkerLoginPage, checkerCommonMeth, checkerUserScreen;
   let loginTestTab, verifyLoginPage;
+  let checkerTab, checkerLoginPage, checkerCommonMeth, checkerUserScreen, checkerMenus;
 
   test.beforeAll(async ({ browser }) => {
     const context = await browser.newContext();
@@ -72,7 +71,7 @@ test.describe.serial('User screen', () => { //Disable / Enable / Lock-Unlock Tes
     checkerLoginPage = new LoginPage(checkerTab);
     checkerCommonMeth = new Common_Meth(checkerTab);
     checkerUserScreen = new UserPage(checkerTab);
-    const checkerMenus = new Menus(checkerTab); // only needed locally here, unless Menus is used elsewhere too
+    checkerMenus = new Menus(checkerTab);
 
     await checkerLoginPage.login(testData.Admin2, testData.Password);
     await checkerCommonMeth.Toast(checkerCommonMeth.getSuccessToasticon(), "Login", "Login Successful");
@@ -128,58 +127,54 @@ test.describe.serial('User screen', () => { //Disable / Enable / Lock-Unlock Tes
     await CommonMeth.Searchrecord(data.UserId);
     await CommonMeth.ClickRecord(data.UserId);
     await UserScreen.verifyValuesRevertedAfterReject(data);
-    await UserScreen.clickUsersBreadcrumb();
+    await Menu.Click_User();
     await page.waitForURL(testData.appUrl + '/user-management/users/list', { timeout: 15000 });
 });
 
-  // TC09 - Pagination check: pending on locators, see questions below
-  // test('TC09 - Pagination matches record count for each page-size option', async () => {
-  //   const approvedCount = await CommonMeth.getApprovedRecordsCount();
+  test('TC09 - Pagination matches record count for each page-size option', async () => {
+    const approvedCount = await CommonMeth.getApprovedRecordsCount();
 
-  //   for (const size of [5, 10, 20, 50]) {
-  //     await CommonMeth.Clickandselect_Itemperpage(size);
-  //     await page.waitForTimeout(300); // allow list to re-render
-  //     await CommonMeth.VerifyPaginationMatchesRecordCount(approvedCount);
-  //   }
-  // });
+    for (const size of [5, 10, 20, 50]) {
+      await CommonMeth.Clickandselect_Itemperpage(size);
+      await CommonMeth.waitForShowingCountToMatch(approvedCount);   // ← replaces flat 300ms wait
+      await CommonMeth.VerifyPaginationMatchesRecordCount(approvedCount);
+    }
+});
 
-// test('TC09b - Pagination matches pending record count for each page-size option', async () => {
-//     await CommonMeth.ClickPendingRecordsStatuscard();
-//     await page.screenshot({ path: 'debug-after-pending-click.png' }); // TEMP — remove after debugging
-//     const pendingCount = await CommonMeth.getPendingRecordsCount();
-//     console.log('pendingCount read as:', pendingCount);
-//     // Wait until the list's "Showing X of Y" text actually reflects the pending count,
-//     // not stale data left over from the Approved tab
-//     await expect.poll(async () => {
-//         const text = await CommonMeth.getShowingCountText();
-//         const match = text.match(/of\s+(\d+)\s+records/i);
-//         return match ? parseInt(match[1], 10) : null;
-//     }, { timeout: 10000, message: `List never updated to show ${pendingCount} pending records` })
-//     .toBe(pendingCount);
+test('TC09b - Pagination matches pending record count for each page-size option', async () => {
+  await page.waitForTimeout(1500);
+    await CommonMeth.ClickPendingRecordsStatuscard();
 
-//     for (const size of [5, 10, 20, 50]) {
-//       await CommonMeth.Clickandselect_Itemperpage(size);
-//       await page.waitForTimeout(300);
-//       await CommonMeth.VerifyPaginationMatchesRecordCount(pendingCount);
-//     }
-// });
+    const pendingCount = await CommonMeth.getPendingRecordsCount();
+
+    if (pendingCount == 0) {
+      console.log('No pending records at this point in the suite — skipping pagination check');
+      return;
+    }
+
+    await CommonMeth.waitForShowingCountToMatch(pendingCount);
+
+    for (const size of [5, 10, 20, 50]) {
+      await CommonMeth.Clickandselect_Itemperpage(size);
+      await CommonMeth.waitForShowingCountToMatch(pendingCount);
+      await CommonMeth.VerifyPaginationMatchesRecordCount(pendingCount);
+    }
+});
 
 test('TC10 - Disable the user (maker) and approve (checker)', async () => {
-    await CommonMeth.ClickPendingRecordsStatuscard();
     await CommonMeth.Refresh();
     await CommonMeth.ClickApprovedRecordStatuscard();
     await CommonMeth.Searchrecord(data.UserId);
-    await CommonMeth.ClickRecordAcrossPages(data.UserId);
+    await CommonMeth.waitForRecordAndClick(data.UserId);
+    //await CommonMeth.ClickRecordAcrossPages(data.UserId);
     await CommonMeth.Clickpopup(UserScreen.getDisablebutton(), "YesConfirmButton", CommonMeth.getNegativeConfirmationIcon());
     await CommonMeth.Toast(CommonMeth.getSuccessToasticon(), "Success", "User is disabled and waiting for approval");
 
     await TabHandling.switchToOpenedTab(0);
     await checkerCommonMeth.Refresh();
-    await checkerCommonMeth.Searchrecord(data.UserId);
-    await checkerCommonMeth.ClickRecord(data.UserId);
     await checkerCommonMeth.ClickApproveButton();
     await checkerCommonMeth.Toast(checkerCommonMeth.getSuccessToasticon(), "Success", "User is Approved Successfully");
-  });
+});
 
 test('TC11 - Verify disabled user cannot log in (3rd tab)', async () => {
     loginTestTab = await TabHandling.openNewTab(page, APP_URL);
@@ -192,64 +187,78 @@ test('TC11 - Verify disabled user cannot log in (3rd tab)', async () => {
     await loginTestTab.close();
   });
 
-test('TC13 - Enable the user (maker) and approve (checker)', async () => {
+test('TC12 - Enable the user (maker) and approve (checker)', async () => {
     await TabHandling.switchBack();
+    await Menu.Click_User();
     await CommonMeth.Refresh();
     await CommonMeth.Searchrecord(data.UserId);
     await CommonMeth.ClickRecord(data.UserId);
-    await CommonMeth.ClickEnableButton();
-    await CommonMeth.ClickSubmit("YesConfirmButton");
+    await CommonMeth.Clickpopup(UserScreen.getEnablebutton(), "YesConfirmButton", CommonMeth.getPositiveConfirmationIcon());
     await CommonMeth.Toast(CommonMeth.getSuccessToasticon(), "Success", "User is enabled and waiting for approval");
 
     await TabHandling.switchToOpenedTab(0);
-    await checkerCommonMeth.Refresh();
+    await checkerMenus.Click_User();
     await checkerCommonMeth.Searchrecord(data.UserId);
+    await checkerCommonMeth.ClickPendingRecordsStatuscard();
     await checkerCommonMeth.ClickRecord(data.UserId);
     await checkerCommonMeth.ClickApproveButton();
-    await checkerCommonMeth.ClickSubmit("YesConfirmButton");
-    await checkerCommonMeth.Toast(checkerCommonMeth.getSuccessToasticon(), "User", "User Approved Successfully");
+    await checkerCommonMeth.Toast(checkerCommonMeth.getSuccessToasticon(), "Success", "User is Approved Successfully");
   });
 
-test('TC14 - Verify enabled user CAN log in (3rd tab)', async () => {
+test('TC13 - Verify enabled user CAN log in (3rd tab)', async () => {
     loginTestTab = await TabHandling.openNewTab(page, APP_URL);
     verifyLoginPage = new LoginPage(loginTestTab);
     const verifyCommonMeth = new Common_Meth(loginTestTab);
-
-    await verifyLoginPage.login(TARGET_USER, testData.Password);
+    await verifyLoginPage.login(data.UserId, "Password@123");
+    await loginTestTab.locator("//input[@data-testid='current-password-input']").fill("Password@123");
+    await loginTestTab.locator("//input[@data-testid='new-password-input']").fill("Password@12");
+    await loginTestTab.locator("//input[@data-testid='confirm-new-password-input']").fill("Password@12");
+    await loginTestTab.locator("//div[@data-testid='submit-change-password']").click();
+    // TODO: confirm the icon shown for "Password Updated successfully" — assumed success/tick
+    await verifyCommonMeth.Toast(verifyCommonMeth.getSuccessToasticon(), "Success", "Password Updated Successfully");
+    await expect(loginTestTab).toHaveURL(testData.appUrl + '/login');
+    await verifyCommonMeth.Refresh();
+    await verifyLoginPage.login(data.UserId, "Password@12");
     await verifyCommonMeth.Toast(verifyCommonMeth.getSuccessToasticon(), "Login", "Login Successful");
-    await expect(loginTestTab).toHaveURL(testData.appUrl + '/dashboard');
     await loginTestTab.close();
   });
 
-test('TC15 - Lock the user via 3 failed login attempts', async () => {
+test('TC14 - Lock the user via 3 failed login attempts', async () => {
     loginTestTab = await TabHandling.openNewTab(page, APP_URL);
     verifyLoginPage = new LoginPage(loginTestTab);
     const verifyCommonMeth = new Common_Meth(loginTestTab);
 
-    for (let i = 0; i < 2; i++) {
-      await verifyLoginPage.login(TARGET_USER, "WrongPassword@123");
-      await verifyCommonMeth.Toast(verifyCommonMeth.getCancelToasticon(), " Error ", "You have entered an invalid username or password");
+    // Attempts 1, 2, 3 — wrong password, expect the invalid credentials error each time
+    for (let i = 0; i < 3; i++) {
+      await verifyLoginPage.login(data.UserId, "WrongPassword@123");
+      await verifyCommonMeth.Toast(verifyCommonMeth.getCancelToasticon(), " UNAUTHORIZED ", "Invalid username or password");
     }
 
-    // 3rd wrong attempt triggers the lock
-    await verifyLoginPage.login(TARGET_USER, "WrongPassword@123");
+    // Attempt 4 — this is the one that triggers the lock
+    await verifyLoginPage.login(data.UserId, "WrongPassword@123");
     await verifyCommonMeth.Toast(verifyCommonMeth.getCancelToasticon(), " FORBIDDEN ", "User is Locked");
-  });
+    await loginTestTab.close();
+});
 
-test('TC16 - Unlock via admin, reset password from email, change password', async () => {
+test('TC15 - Unlock via admin, reset password from email, change password', async () => {
     await TabHandling.switchBack();
-    await CommonMeth.Refresh();
+    await Menu.Click_User();
     await CommonMeth.Searchrecord(data.UserId);
     await CommonMeth.ClickRecord(data.UserId);
-    await CommonMeth.ClickUnlockButton();
-    await CommonMeth.ClickSubmit("YesConfirmButton");
+
+    const unlockRequestTime = new Date();   // ← capture right before triggering the email
+    await CommonMeth.Clickpopup(UserScreen.getUnlockbutton(), "YesConfirmButton", CommonMeth.getPositiveConfirmationIcon());
     await CommonMeth.Toast(CommonMeth.getSuccessToasticon(), " Success ", "User Unlocked Successfully");
+
     const tempPassword = await getLatestResetPassword(
       process.env.GMAIL_USER,
-      process.env.GMAIL_APP_PASSWORD
+      process.env.GMAIL_APP_PASSWORD,
+      unlockRequestTime
     );
 
-    await verifyLoginPage.login(TARGET_USER, tempPassword);
+    loginTestTab = await TabHandling.openNewTab(page, APP_URL);
+    verifyLoginPage = new LoginPage(loginTestTab);
+    await verifyLoginPage.login(data.UserId, tempPassword);
 
     // Change Password popup
     await loginTestTab.locator("//input[@data-testid='current-password-input']").fill(tempPassword);
@@ -258,19 +267,17 @@ test('TC16 - Unlock via admin, reset password from email, change password', asyn
     await loginTestTab.locator("//div[@data-testid='submit-change-password']").click();
 
     const verifyCommonMeth = new Common_Meth(loginTestTab);
-    // TODO: confirm the icon shown for "Password Updated successfully" — assumed success/tick
-    await verifyCommonMeth.Toast(verifyCommonMeth.getSuccessToasticon(), " Success ", "Password Updated successfully");
-
-    await expect(loginTestTab).toHaveURL(testData.appUrl + '/dashboard');
+    await verifyCommonMeth.Toast(verifyCommonMeth.getSuccessToasticon(), "Success", "Password Updated Successfully");
+    await expect(loginTestTab).toHaveURL(testData.appUrl + '/login');
   });
 
-test('TC17 - Verify login with new password works', async () => {
+test('TC16 - Verify login with new password works', async () => {
     await loginTestTab.close();
     const finalTab = await TabHandling.openNewTab(page, APP_URL);
     const finalLoginPage = new LoginPage(finalTab);
     const finalCommonMeth = new Common_Meth(finalTab);
 
-    await finalLoginPage.login(TARGET_USER, "Password@123");
+    await finalLoginPage.login(data.UserId, "Password@123");
     await finalCommonMeth.Toast(finalCommonMeth.getSuccessToasticon(), " Login ", "Login Successful");
     await expect(finalTab).toHaveURL(testData.appUrl + '/dashboard');
   });

@@ -107,6 +107,7 @@ class Common_Meth {
   getSuccessToasticon() { return this.SuccessToasticon; }
   getCancelToasticon() { return this.CancelToasticon; }
   getWarningToasticon() { return this.WarningToasticon; }
+  getApproveButtonText() { return this.ApproveButtonText; }
 
   async Toast_approve_sameuser() {
     const toast = this.ToastContainer.last();
@@ -478,9 +479,36 @@ async ClickRecordAcrossPages(Recordname, maxPages = 20) {
     await this.closepopup.click();
   }
 
+async waitForRecordAndClick(Recordname, timeout = 15000) {
+    const record = this.page.locator(`//span[@data-testid='${Recordname}']`);
+
+    await expect.poll(async () => {
+        return await record.count();
+    }, { timeout, message: `Record '${Recordname}' never appeared in the list` })
+    .toBeGreaterThan(0);
+
+    // Guard against duplicate matches, same fix as the earlier data-testid issue
+    const matchCount = await record.count();
+    if (matchCount > 1) {
+        console.log(`Warning: ${matchCount} elements matched data-testid='${Recordname}', clicking the first`);
+    }
+
+    await record.first().click();
+}
+
   async Refresh() {
     await this.page.reload();
   }
+
+  async waitForShowingCountToMatch(expectedTotal, timeout = 10000) {
+    await expect.poll(async () => {
+        const text = await this.getShowingCountText();
+        const match = text.match(/of\s+(\d+)\s+records/i);
+        return match ? parseInt(match[1], 10) : null;
+    }, { timeout, message: `List never showed ${expectedTotal} total records` })
+    .toBe(expectedTotal);
 }
+}
+
 
 module.exports = { Common_Meth };

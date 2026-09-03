@@ -61,7 +61,7 @@ class Menus {
             page.locator("//span[normalize-space()='account_circle']");
 
         this.User =
-            page.locator("//div[normalize-space()='Users']");
+            page.locator("//span[text()=' account_circle ']/following-sibling::div[@data-testid='users-child']");
 
         this.Role_icon =
             page.locator("//span[normalize-space()='user_attributes']");
