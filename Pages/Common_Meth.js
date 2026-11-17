@@ -51,7 +51,7 @@ class Common_Meth {
     this.DeleteButtonicon = page.locator("//i[text()='delete']");
     this.Deletebutton = page.locator("//span[@data-testid='delete-btn']");
 
-    this.Submitbutton = page.locator("//span[@data-testid='submit-user-form']");
+    this.Submitbutton = page.locator("//span[contains(@data-testid,'submit')]");
     this.Submitpopup = page.locator("//div[contains(@class, 'p-dialog-content ng-star-inserted')]");
     this.PositiveConfirmationIcon = page.locator("//img[@src='assets/images/positive-confirmation.svg']");
     this.Affirmationtext = page.locator("//span[text()='Affirmation']");
@@ -322,18 +322,40 @@ async Clickpopup(locator, Choose, icon) {
 
   // Verifies "Showing X of Y" total matches expectedTotal,
   // and that the number of page buttons matches ceil(total / itemsPerPage)
+  // async VerifyPaginationMatchesRecordCount(expectedTotal) {
+  //   const showingText = await this.getShowingCountText();
+  //   const match = showingText.match(/of\s+(\d+)\s+records/i);
+  //   const totalFromText = match ? parseInt(match[1], 10) : null;
+  //   expect(totalFromText, `Could not parse total from "${showingText}"`).toBe(expectedTotal);
+
+  //   const itemsPerPage = parseInt(await this.Itemperpage.inputValue(), 10);
+  //   const expectedPages = Math.ceil(expectedTotal / itemsPerPage);
+  //   const actualPages = await this.getTotalPageButtonsCount();
+
+  //   expect(actualPages, `Expected ${expectedPages} page buttons for ${expectedTotal} records at ${itemsPerPage}/page, found ${actualPages}`).toBe(expectedPages);
+  // }
+
+  //Newlu added method to verify pagination matches record count, with polling to handle async updates
   async VerifyPaginationMatchesRecordCount(expectedTotal) {
-    const showingText = await this.getShowingCountText();
-    const match = showingText.match(/of\s+(\d+)\s+records/i);
-    const totalFromText = match ? parseInt(match[1], 10) : null;
-    expect(totalFromText, `Could not parse total from "${showingText}"`).toBe(expectedTotal);
+  const showingText = await this.getShowingCountText();
+  const match = showingText.match(/of\s+(\d+)\s+records/i);
+  const totalFromText = match ? parseInt(match[1], 10) : null;
+  expect(totalFromText, `Could not parse total from "${showingText}"`).toBe(expectedTotal);
 
-    const itemsPerPage = parseInt(await this.Itemperpage.inputValue(), 10);
-    const expectedPages = Math.ceil(expectedTotal / itemsPerPage);
-    const actualPages = await this.getTotalPageButtonsCount();
+  const itemsPerPage = parseInt(await this.Itemperpage.inputValue(), 10);
+  const expectedPages = Math.ceil(expectedTotal / itemsPerPage);
 
-    expect(actualPages, `Expected ${expectedPages} page buttons for ${expectedTotal} records at ${itemsPerPage}/page, found ${actualPages}`).toBe(expectedPages);
-  }
+  await expect.poll(() => this.getLastPageNumber(), {
+    message: `Expected last page ${expectedPages} for ${expectedTotal} records at ${itemsPerPage}/page`,
+  }).toBe(expectedPages);
+}
+
+// Returns the highest page number button currently displayed, or 1 if none are present
+async getLastPageNumber() {
+  const labels = await this.PageNumberButtons.allTextContents();
+  const nums = labels.map(t => parseInt(t.trim(), 10)).filter(n => !Number.isNaN(n));
+  return nums.length ? Math.max(...nums) : 1;
+}
 
    async Clickandselect_Itemperpage(value) {
     await expect(this.Itemperpage, 'Itemperpage is not displayed').toBeVisible();

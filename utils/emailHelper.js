@@ -1,7 +1,7 @@
 const { ImapFlow } = require('imapflow');
 const { simpleParser } = require('mailparser');
 
-async function getLatestResetPassword(email, appPassword, afterTimestamp, timeoutMs = 60000, pollIntervalMs = 3000) {
+async function getLatestResetPassword(email, appPassword, afterTimestamp, timeoutMs = 90000, pollIntervalMs = 3000) {
   const client = new ImapFlow({
     host: 'imap.gmail.com',
     port: 993,

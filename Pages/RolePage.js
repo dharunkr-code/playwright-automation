@@ -11,7 +11,7 @@ class RolePage {
     this.NewRole = page.locator("//span[text()=' New Role ']");
     this.newroleicon = page.locator("//i[text()='add']");
     this.RoleID = page.locator("//input[@data-testid='role-name-input']");
-    this.RoleType = page.locator("//select[@data-testid='select-role-type']");
+    this.roleTypeDropdown = page.locator("//select[@data-testid='select-role-type']");
     this.Description = page.locator("//textarea[@data-testid='role-description']");
     this.Selectall_Viewaccess = page.locator("//span[@data-testid='role-view-access-header-checkbox']");
     this.Selectall_Createaccess = page.locator("//span[@data-testid='role-create-access-header-checkbox']");
@@ -21,7 +21,7 @@ class RolePage {
 
 
     }
-async Create(rolename, roletype) {
+async Create(rolename, roleName) {
     await this.menus.clickUserManagement();
     await this.menus.Click_Role();
 
@@ -33,9 +33,15 @@ async Create(rolename, roletype) {
     await expect(this.RoleID).toBeVisible();
     await this.RoleID.fill(rolename);
 
-    await expect(this.RoleType).toBeVisible();
-    await this.RoleType.click();
-    await this.RoleType.selectOption({ label: roletype });
+    await expect(this.roleTypeDropdown, 'Role type dropdown is not displayed').toBeVisible();
+
+    // Wait for actual <option> elements to be populated before selecting
+    await expect.poll(async () => {
+        return await this.roleTypeDropdown.locator('option').count();
+    }, { timeout: 10000, message: 'Role type dropdown never populated with options' })
+    .toBeGreaterThan(1); // >1 because there's usually a disabled "Select" placeholder option too
+
+    await this.roleTypeDropdown.selectOption({ label: roleName });
 
     await expect(this.Description).toBeVisible();
     await this.Description.fill("Demo role for Testing");

@@ -142,23 +142,20 @@ test.describe.serial('User screen', () => { //Disable / Enable / Lock-Unlock Tes
 });
 
 test('TC09b - Pagination matches pending record count for each page-size option', async () => {
-  await page.waitForTimeout(1500);
-    await CommonMeth.ClickPendingRecordsStatuscard();
+  await CommonMeth.ClickPendingRecordsStatuscard();
+  const pendingCount = await CommonMeth.getPendingRecordsCount();
 
-    const pendingCount = await CommonMeth.getPendingRecordsCount();
+  await CommonMeth.waitForShowingCountToMatch(pendingCount);
 
-    if (pendingCount == 0) {
-      console.log('No pending records at this point in the suite — skipping pagination check');
-      return;
-    }
+  for (const size of [5, 10, 20, 50]) {
+    await CommonMeth.Clickandselect_Itemperpage(size);
 
-    await CommonMeth.waitForShowingCountToMatch(pendingCount);
+    const rangeEnd = Math.min(size, pendingCount);
+    await expect(CommonMeth.ShowingCountText)
+      .toContainText(new RegExp(`1\\s*-\\s*${rangeEnd}\\s+of\\s+${pendingCount}`));
 
-    for (const size of [5, 10, 20, 50]) {
-      await CommonMeth.Clickandselect_Itemperpage(size);
-      await CommonMeth.waitForShowingCountToMatch(pendingCount);
-      await CommonMeth.VerifyPaginationMatchesRecordCount(pendingCount);
-    }
+    await CommonMeth.VerifyPaginationMatchesRecordCount(pendingCount);
+  }
 });
 
 test('TC10 - Disable the user (maker) and approve (checker)', async () => {
@@ -255,6 +252,7 @@ test('TC15 - Unlock via admin, reset password from email, change password', asyn
       process.env.GMAIL_APP_PASSWORD,
       unlockRequestTime
     );
+    console.log(tempPassword);
 
     loginTestTab = await TabHandling.openNewTab(page, APP_URL);
     verifyLoginPage = new LoginPage(loginTestTab);
